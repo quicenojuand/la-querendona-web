@@ -32,7 +32,7 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      background: radial-gradient(circle at 50% 20%, #FFFFFF 0%, #FAF8F5 65%, #F2ECE4 100%);
+      background: radial-gradient(circle at 50% 18%, #FFFFFF 0%, #FAF8F5 62%, #F1E9DF 100%);
       color: #340B11;
       font-family: 'Inter', sans-serif;
       margin: 0;
@@ -52,13 +52,12 @@
 
     .logo-container {
       position: relative;
-      box-shadow: 0 10px 30px rgba(74, 18, 26, 0.14), 0 0 22px rgba(212, 175, 55, 0.28);
+      box-shadow: 0 10px 28px rgba(74, 18, 26, 0.14), 0 0 22px rgba(212, 175, 55, 0.3);
     }
 
     .gold-progress-bar {
-      background: linear-gradient(90deg, #C59B27 0%, #D4AF37 50%, #FFF5D1 100%);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.85);
-      transition: width 0.1s linear;
+      background: linear-gradient(90deg, #B5801D 0%, #D4AF37 55%, #FFF5D1 100%);
+      transition: width 0.12s linear;
     }
 
     @keyframes goldLightShimmer {
@@ -78,14 +77,14 @@
     .gift-gateway-card {
       position: relative;
       background: #FFFFFF;
-      border: 1.5px solid rgba(212, 175, 55, 0.78);
-      box-shadow: 0 10px 28px rgba(74, 18, 26, 0.12), 0 0 22px rgba(212, 175, 55, 0.2);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      border: 1.5px solid rgba(212, 175, 55, 0.8);
+      box-shadow: 0 10px 26px rgba(74, 18, 26, 0.12), 0 0 20px rgba(212, 175, 55, 0.2);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .gift-gateway-card:hover {
-      transform: translateY(-5px) scale(1.04);
+      transform: translateY(-4px) scale(1.03);
       border-color: #4A121A;
-      box-shadow: 0 16px 34px rgba(74, 18, 26, 0.22), 0 0 32px rgba(212, 175, 55, 0.45);
+      box-shadow: 0 16px 32px rgba(74, 18, 26, 0.2), 0 0 28px rgba(212, 175, 55, 0.42);
     }
 
     #tree-canvas {
@@ -101,26 +100,26 @@
 
   <canvas id="holiday-gifts-canvas"></canvas>
 
-  <main class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center justify-between py-4 px-4 min-h-[100dvh]">
+  <main class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center justify-between py-3 sm:py-4 px-4 min-h-[100dvh]">
 
     <!-- 1. LOGOTIPO SUPERIOR CON RECARGA DORADA -->
     <header class="w-full flex flex-col items-center justify-center pt-1">
-      <div class="logo-container relative p-1.5 bg-white rounded-full border-2 border-[#D4AF37]/70 flex items-center justify-center overflow-hidden">
+      <div class="logo-container relative p-1.5 bg-white rounded-full border-2 border-[#D4AF37]/80 flex items-center justify-center overflow-hidden">
         <img
           id="querendona-logo"
           src="./logo-navidad.JPG"
           alt="La Querendona Foods Logo"
           onerror="this.onerror=null; this.src='./logo.JPG';"
-          class="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-full shadow-inner transition-all duration-300"
+          class="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-full shadow-inner"
         />
-        <div id="logo-shine-overlay" class="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-[#FFF5D1]/50 to-[#D4AF37]/40 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+        <div id="logo-shine-overlay" class="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-[#FFF5D1]/55 to-[#D4AF37]/45 opacity-0 transition-opacity duration-200 pointer-events-none"></div>
       </div>
 
-      <p class="hecho-con-amor-text italic font-bold text-sm sm:text-lg tracking-[0.14em] uppercase mt-2">
+      <p class="hecho-con-amor-text italic font-bold text-sm sm:text-lg tracking-[0.14em] uppercase mt-1.5">
         Hecho con amor · Navidad 2026
       </p>
 
-      <div class="w-48 sm:w-56 mt-1.5 flex flex-col items-center">
+      <div class="w-48 sm:w-56 mt-1 flex flex-col items-center">
         <div class="w-full h-2 bg-[#E7E0D6] rounded-full overflow-hidden p-0.5 border border-[#D4AF37]/50">
           <div id="reload-progress" class="gold-progress-bar h-full rounded-full w-0"></div>
         </div>
@@ -131,11 +130,11 @@
       </div>
     </header>
 
-    <!-- 2. ÁRBOL NAVIDEÑO GIRATORIO 3D CON PRODUCTOS -->
+    <!-- 2. ÁRBOL NAVIDEÑO EDITORIAL 3D CON ESFERAS DE PRODUCTOS -->
     <section class="relative w-full flex flex-col items-center justify-center my-1">
-      <div class="relative w-full max-w-md h-[290px] sm:h-[340px] flex items-center justify-center">
+      <div class="relative w-full max-w-lg h-[330px] sm:h-[390px] flex items-center justify-center">
         <canvas id="tree-canvas" class="w-full h-full block"></canvas>
-        <div id="product-tooltip" class="absolute bottom-2 bg-white/95 border border-[#D4AF37] px-3.5 py-1.5 rounded-full shadow-lg text-center opacity-0 transition-opacity duration-200 pointer-events-none">
+        <div id="product-tooltip" class="absolute bottom-2 bg-white/95 border border-[#D4AF37] px-4 py-1.5 rounded-full shadow-lg text-center opacity-0 transition-opacity duration-200 pointer-events-none">
           <p id="tooltip-title" class="text-xs font-bold text-[#4A121A]"></p>
           <span class="text-[9px] text-[#C59B27] font-semibold uppercase tracking-wider">Toca para ver en catálogo</span>
         </div>
@@ -156,9 +155,11 @@
         >
           <div class="w-full aspect-[4/3] bg-white flex items-center justify-center overflow-hidden p-1.5">
             <img
-              src="./regalo-corporativos.gif"
+              src="./regalo-corporativos.GIF"
+              data-fallbacks="./regalo-corporativos.gif,./ref-02.JPG"
               alt="De La Querendona para Corporativos (Empresas y Eventos)"
-              onerror="this.onerror=null; this.src='./ref-02.JPG';"
+              onerror="tryGiftFallback(this)"
+              decoding="async"
               class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
             />
           </div>
@@ -175,9 +176,11 @@
         >
           <div class="w-full aspect-[4/3] bg-white flex items-center justify-center overflow-hidden p-1.5">
             <img
-              src="./regalo-unidades.gif"
+              src="./regalo-unidades.GIF"
+              data-fallbacks="./regalo-unidades.gif,./hero-bunuelos.JPG"
               alt="De La Querendona para Unidades (Pedidos Familiares)"
-              onerror="this.onerror=null; this.src='./hero-bunuelos.JPG';"
+              onerror="tryGiftFallback(this)"
+              decoding="async"
               class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
             />
           </div>
@@ -203,10 +206,23 @@
   </main>
 
   <script>
+    function tryGiftFallback(img) {
+      const list = (img.getAttribute("data-fallbacks") || "").split(",").filter(Boolean);
+      const idx = parseInt(img.getAttribute("data-fb-idx") || "0", 10);
+      if (idx < list.length) {
+        img.setAttribute("data-fb-idx", String(idx + 1));
+        img.src = list[idx];
+      } else {
+        img.onerror = null;
+      }
+    }
+
     (function initHolidayGifts() {
       const canvas = document.getElementById("holiday-gifts-canvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
       let width = 0, height = 0, gifts = [];
       const boxThemes = [
         { body: "#4A121A", lid: "#6E1A26", ribbon: "#D4AF37" },
@@ -215,7 +231,7 @@
       ];
 
       function resize() {
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = width * dpr;
@@ -224,18 +240,18 @@
       }
 
       function createGift(startRandomY = true) {
-        const size = Math.random() * 10 + 14;
+        const size = Math.random() * 8 + 11;
         const theme = boxThemes[Math.floor(Math.random() * boxThemes.length)];
         return {
           x: Math.random() * width,
           y: startRandomY ? Math.random() * height : -size - Math.random() * 100,
           size,
-          speedY: Math.random() * 0.6 + 0.4,
-          swayAmp: Math.random() * 12 + 6,
-          swayFreq: Math.random() * 0.015 + 0.008,
+          speedY: Math.random() * 0.45 + 0.35,
+          swayAmp: Math.random() * 10 + 5,
+          swayFreq: Math.random() * 0.012 + 0.006,
           phase: Math.random() * Math.PI * 2,
           angle: (Math.random() - 0.5) * 0.3,
-          opacity: Math.random() * 0.3 + 0.4,
+          opacity: Math.random() * 0.22 + 0.25,
           theme
         };
       }
@@ -257,22 +273,24 @@
       }
 
       function animate() {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < gifts.length; i++) {
-          gifts[i].y += gifts[i].speedY;
-          drawGift(gifts[i]);
-          if (gifts[i].y > height + 40) gifts[i] = createGift(false);
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < gifts.length; i++) {
+            gifts[i].y += gifts[i].speedY;
+            drawGift(gifts[i]);
+            if (gifts[i].y > height + 40) gifts[i] = createGift(false);
+          }
         }
         requestAnimationFrame(animate);
       }
 
       resize();
-      gifts = Array.from({ length: 12 }, () => createGift(true));
+      gifts = Array.from({ length: width < 640 ? 6 : 10 }, () => createGift(true));
       animate();
       window.addEventListener("resize", resize);
     })();
 
-    (function init3DTree() {
+    (function initEditorial3DTree() {
       const canvas = document.getElementById("tree-canvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
@@ -289,37 +307,50 @@
       let isDragging = false;
       let lastMouseX = 0;
       let hoverProduct = null;
+      let tick = 0;
 
+      // 6 piezas estrella: intenta primero tus piezas diseñadas (adorno-*.png / .JPG) y si aún no las subes usa la foto actual del catálogo
       const products = [
-        { name: "Tamal Antojito", src: "./ref-02.JPG", link: "./unidades.html" },
-        { name: "Cajita Tradición Pesebre", src: "./ref-03.JPG", link: "./unidades.html" },
-        { name: "Tamal Mini Personal", src: "./ref-05.JPG", link: "./corporativos.html" },
-        { name: "Combo Trío 3 en 1", src: "./ref-06.JPG", link: "./corporativos.html" },
-        { name: "Domo Natilla & Mora", src: "./ref-07.JPG", link: "./unidades.html" },
-        { name: "Buñuelos Crocantes", src: "./hero-bunuelos.JPG", link: "./unidades.html" },
-        { name: "Natilla Tradicional", src: "./hero-natilla.JPG", link: "./unidades.html" }
+
+        { name: "Domo Natilla &amp; Mora", sources: ["./adorno-domo.JPG", "./adorno-domo.jpg", "./adorno-domo.PNG", "./adorno-domo.png", "./ref-07.JPG"], link: "./unidades.html", heightRatio: 0.25 },
+
+        { name: "Tamal Antojito", sources: ["./adorno-tamal.JPG", "./adorno-tamal.jpg", "./adorno-tamal.PNG", "./adorno-tamal.png", "./ref-02.JPG"], link: "./unidades.html", heightRatio: 0.37 },
+
+        { name: "Cajita Tradición Pesebre", sources: ["./adorno-pesebre.JPG", "./adorno-pesebre.jpg", "./adorno-pesebre.PNG", "./adorno-pesebre.png", "./ref-03.JPG"], link: "./unidades.html", heightRatio: 0.49 },
+
+        { name: "Combo Trío 3 en 1", sources: ["./adorno-trio.JPG", "./adorno-trio.jpg", "./adorno-trio.PNG", "./adorno-trio.png", "./ref-06.JPG"], link: "./corporativos.html", heightRatio: 0.61 },
+
+        { name: "Buñuelos Crocantes", sources: ["./adorno-bunuelos.JPG", "./adorno-bunuelos.jpg", "./adorno-bunuelos.PNG", "./adorno-bunuelos.png", "./hero-bunuelos.JPG"], link: "./unidades.html", heightRatio: 0.72 },
+
+        { name: "Natilla Tradicional", sources: ["./adorno-natilla.JPG", "./adorno-natilla.jpg", "./adorno-natilla.PNG", "./adorno-natilla.png", "./hero-natilla.JPG"], link: "./unidades.html", heightRatio: 0.82 }
       ];
 
-      const productNodes = products.map((prod, idx) => {
+      function loadWithFallbacks(sources) {
         const img = new Image();
-        img.src = prod.src;
-        const angle = (idx / products.length) * Math.PI * 2;
-        const heightRatio = 0.2 + (idx / products.length) * 0.65;
-        return {
-          ...prod,
-          img,
-          baseAngle: angle,
-          heightRatio,
-          screenX: 0,
-          screenY: 0,
-          radius: 20,
-          scale: 1
+        let idx = 0;
+        img.onerror = function () {
+          idx++;
+          if (idx < sources.length) img.src = sources[idx];
         };
-      });
+        img.src = sources[0];
+        return img;
+      }
+
+      const productNodes = products.map((prod, idx) => ({
+        ...prod,
+        img: loadWithFallbacks(prod.sources),
+        baseAngle: (idx / products.length) * Math.PI * 2,
+        screenX: 0,
+        screenY: 0,
+
+        radius: 30,
+        scale: 1,
+        z: 0
+      }));
 
       function resize() {
         const rect = canvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = rect.width;
         height = rect.height;
         canvas.width = width * dpr;
@@ -332,100 +363,228 @@
         const percentage = Math.min(100, Math.floor((turns % 1) * 100));
         if (progressBar) progressBar.style.width = `${percentage}%`;
         if (progressText) progressText.textContent = `${percentage}%`;
-        if (logoShine) logoShine.style.opacity = percentage / 100;
+        if (logoShine) logoShine.style.opacity = (percentage / 100).toFixed(2);
+      }
+
+      function drawLayeredPine(centerX, treeTop, treeBottom, maxHalfW) {
+        const treeH = treeBottom - treeTop;
+
+        // Sombra elíptica suave en la base
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(centerX, treeBottom + 10, maxHalfW * 0.72, 11, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(74, 18, 26, 0.11)";
+        ctx.fill();
+        ctx.restore();
+
+        // Tronco dorado/madera sutil
+        const trunkW = maxHalfW * 0.14;
+        ctx.fillStyle = "#5C3A21";
+        ctx.fillRect(centerX - trunkW / 2, treeBottom - 4, trunkW, 16);
+
+        // 5 niveles estilizados de pino verde bijao con degradado editorial
+        const tiers = 5;
+        for (let i = tiers - 1; i >= 0; i--) {
+          const tTop = i / tiers;
+          const tBot = (i + 1.25) / tiers;
+          const y1 = treeTop + tTop * treeH * 0.86;
+          const y2 = Math.min(treeBottom, treeTop + tBot * treeH * 0.96);
+          const w = maxHalfW * (0.32 + (i / (tiers - 1)) * 0.68);
+
+          const grad = ctx.createLinearGradient(centerX - w, y1, centerX + w, y2);
+          grad.addColorStop(0, "#1D3626");
+          grad.addColorStop(0.45, "#2D4A36");
+          grad.addColorStop(1, "#162A1C");
+
+          ctx.beginPath();
+          ctx.moveTo(centerX, y1);
+          ctx.quadraticCurveTo(centerX + w * 0.55, (y1 + y2) * 0.55, centerX + w, y2);
+          ctx.quadraticCurveTo(centerX, y2 + 12, centerX - w, y2);
+          ctx.quadraticCurveTo(centerX - w * 0.55, (y1 + y2) * 0.55, centerX, y1);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Filo dorado fino en cada capa
+          ctx.strokeStyle = "rgba(212, 175, 55, 0.35)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      function drawGarlandAndLights(centerX, treeTop, treeBottom, maxHalfW, frontOnly) {
+        const treeH = treeBottom - treeTop;
+        const points = 110;
+
+        for (let i = 0; i < points; i++) {
+          const t = i / points;
+          const y = treeTop + 14 + t * (treeH - 22);
+          const r = t * maxHalfW * 0.94;
+          const angle = rotationAngle + t * Math.PI * 7.5;
+          const z = Math.sin(angle);
+          if (frontOnly && z < 0) continue;
+          if (!frontOnly && z >= 0) continue;
+
+          const x = centerX + Math.cos(angle) * r;
+          const twinkle = 0.55 + 0.45 * Math.sin(tick * 0.08 + i * 0.7);
+          const size = (frontOnly ? 2.6 : 1.7) + (i % 5 === 0 ? 1.4 : 0);
+
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, Math.PI * 2);
+          if (i % 7 === 0) {
+            ctx.fillStyle = `rgba(255, 245, 209, ${twinkle})`;
+          } else if (i % 11 === 0) {
+            ctx.fillStyle = `rgba(180, 35, 52, ${0.65 * twinkle})`;
+          } else {
+            ctx.fillStyle = `rgba(212, 175, 55, ${(frontOnly ? 0.92 : 0.45) * twinkle})`;
+          }
+          ctx.fill();
+        }
+      }
+
+      function drawStar(cx, cy) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const pulse = 1 + Math.sin(tick * 0.06) * 0.07;
+        ctx.scale(pulse, pulse);
+
+        // Halo dorado suave
+        const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 24);
+        halo.addColorStop(0, "rgba(255, 245, 209, 0.85)");
+        halo.addColorStop(0.5, "rgba(212, 175, 55, 0.3)");
+        halo.addColorStop(1, "rgba(212, 175, 55, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Estrella de 5 puntas
+        ctx.fillStyle = "#D4AF37";
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * 15, -Math.sin((18 + i * 72) * Math.PI / 180) * 15);
+          ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * 6.5, -Math.sin((54 + i * 72) * Math.PI / 180) * 6.5);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#FFF5D1";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+
+      function drawOrnament(node) {
+
+        ctx.save();
+
+        ctx.translate(node.screenX, node.screenY);
+
+        ctx.scale(node.scale, node.scale);
+
+
+
+        const r = node.radius;
+
+
+
+        // Hilo dorado sutil
+
+        ctx.beginPath();
+
+        ctx.moveTo(0, -r);
+
+        ctx.lineTo(0, -r - 11);
+
+        ctx.strokeStyle = "#D4AF37";
+
+        ctx.lineWidth = 1.2;
+
+        ctx.stroke();
+
+        // Base circular blanca limpia (evita esquinas cuadradas del .JPG sobre el pino)
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+
+        // Imagen del producto recortada en círculo
+        ctx.save();
+        ctx.beginPath();
+
+        ctx.arc(0, 0, r - 1, 0, Math.PI * 2);
+        ctx.clip();
+        if (node.img.complete && node.img.naturalWidth > 0) {
+          ctx.drawImage(node.img, -r, -r, r * 2, r * 2);
+        } else {
+          ctx.fillStyle = "#4A121A";
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+          ctx.fillStyle = "#FFF5D1";
+          ctx.font = "bold 11px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText("LQ", 0, 4);
+        }
+
+
+
+        // Aro dorado fino (resalta en borgoña al tocar/hover)
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+
+        ctx.lineWidth = hoverProduct === node ? 2.6 : 1.6;
+
+        ctx.strokeStyle = hoverProduct === node ? "#4A121A" : "rgba(212, 175, 55, 0.85)";
+        ctx.stroke();
+
+        ctx.restore();
       }
 
       function drawTree() {
         ctx.clearRect(0, 0, width, height);
         const centerX = width / 2;
         const treeTop = 34;
-        const treeBottom = height - 34;
-        const treeHeight = treeBottom - treeTop;
+        const treeBottom = height - 30;
+        const treeH = treeBottom - treeTop;
+        const maxHalfW = Math.min(width * 0.36, 150);
 
-        const numPoints = 120;
-        for (let i = 0; i < numPoints; i++) {
-          const t = i / numPoints;
-          const currY = treeTop + t * treeHeight;
-          const radius = t * (width * 0.35);
-          const angle = rotationAngle + t * Math.PI * 8;
-          const currX = centerX + Math.cos(angle) * radius;
-          const z = Math.sin(angle) * radius;
-          const alpha = (z + radius) / (radius * 2 || 1) * 0.7 + 0.3;
-          const dotSize = (z / (width * 0.35)) * 2 + 3.5;
-
-          ctx.beginPath();
-          ctx.arc(currX, currY, Math.max(1, dotSize), 0, Math.PI * 2);
-          ctx.fillStyle = i % 2 === 0 ? `rgba(212, 175, 55, ${alpha})` : `rgba(45, 74, 54, ${alpha})`;
-          ctx.fill();
-        }
-
-        ctx.save();
-        ctx.translate(centerX, treeTop - 4);
-        ctx.fillStyle = "#D4AF37";
-        ctx.beginPath();
-        for (let i = 0; i < 5; i++) {
-          ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * 14, -Math.sin((18 + i * 72) * Math.PI / 180) * 14);
-          ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * 6, -Math.sin((54 + i * 72) * Math.PI / 180) * 6);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
+        // Calcular posiciones 3D de las 6 esferas
         productNodes.forEach(node => {
-          const currY = treeTop + node.heightRatio * treeHeight;
-          const maxR = node.heightRatio * (width * 0.32);
+          const currY = treeTop + node.heightRatio * treeH;
+          const orbitR = (0.28 + node.heightRatio * 0.72) * maxHalfW * 1.04;
           const angle = rotationAngle + node.baseAngle;
-          node.screenX = centerX + Math.cos(angle) * maxR;
+          node.screenX = centerX + Math.cos(angle) * orbitR;
           node.screenY = currY;
-          const z = Math.sin(angle) * maxR;
-          node.scale = 0.7 + (z + maxR) / (maxR * 2 || 1) * 0.5;
+          const z = Math.sin(angle);
           node.z = z;
+          node.scale = 0.74 + ((z + 1) / 2) * 0.42;
         });
 
-        const sortedNodes = [...productNodes].sort((a, b) => a.z - b.z);
+        const backNodes = productNodes.filter(n => n.z < 0).sort((a, b) => a.z - b.z);
+        const frontNodes = productNodes.filter(n => n.z >= 0).sort((a, b) => a.z - b.z);
 
-        sortedNodes.forEach(node => {
-          ctx.save();
-          ctx.translate(node.screenX, node.screenY);
-          ctx.scale(node.scale, node.scale);
+        // 1. Esferas y guirnalda traseras
+        backNodes.forEach(drawOrnament);
+        drawGarlandAndLights(centerX, treeTop, treeBottom, maxHalfW, false);
 
-          ctx.beginPath();
-          ctx.moveTo(0, -node.radius);
-          ctx.lineTo(0, -node.radius - 12);
-          ctx.strokeStyle = "#D4AF37";
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+        // 2. Cuerpo del pino editorial
+        drawLayeredPine(centerX, treeTop, treeBottom, maxHalfW);
 
-          ctx.beginPath();
-          ctx.arc(0, 0, node.radius, 0, Math.PI * 2);
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = hoverProduct === node ? "#4A121A" : "#D4AF37";
-          ctx.stroke();
-
-          ctx.clip();
-          if (node.img.complete && node.img.naturalWidth > 0) {
-            ctx.drawImage(node.img, -node.radius, -node.radius, node.radius * 2, node.radius * 2);
-          } else {
-            ctx.fillStyle = "#4A121A";
-            ctx.fillRect(-node.radius, -node.radius, node.radius * 2, node.radius * 2);
-            ctx.fillStyle = "#FFF5D1";
-            ctx.font = "bold 9px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("LQ", 0, 3);
-          }
-          ctx.restore();
-        });
+        // 3. Guirnalda delantera, estrella y esferas frontales
+        drawGarlandAndLights(centerX, treeTop, treeBottom, maxHalfW, true);
+        drawStar(centerX, treeTop - 2);
+        frontNodes.forEach(drawOrnament);
       }
 
       function loop() {
-        if (!isDragging) {
-          rotationAngle += 0.012;
-          totalRotation += 0.012;
-          updateReloadProgress();
+        if (!document.hidden) {
+          tick++;
+          if (!isDragging) {
+            rotationAngle += 0.01;
+            totalRotation += 0.01;
+            updateReloadProgress();
+          }
+          drawTree();
         }
-        drawTree();
         requestAnimationFrame(loop);
       }
 
@@ -469,8 +628,16 @@
       canvas.addEventListener("touchmove", e => handleMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
       canvas.addEventListener("touchend", handleEnd);
 
-      canvas.addEventListener("click", () => {
-        if (hoverProduct) window.location.href = hoverProduct.link;
+      canvas.addEventListener("click", e => {
+        const rect = canvas.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+        const hit = productNodes.find(node => {
+          const dx = clickX - node.screenX;
+          const dy = clickY - node.screenY;
+          return Math.sqrt(dx * dx + dy * dy) < node.radius * node.scale;
+        });
+        if (hit) window.location.href = hit.link;
       });
 
       resize();
