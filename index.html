@@ -161,6 +161,20 @@
       animation: santaHatDrop 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
     }
   </style>
+
+    /* Botones-Regalo interactivos */
+    .gift-gateway-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), 0 0 22px rgba(212, 175, 55, 0.24);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .gift-gateway-card:hover {
+      transform: translateY(-5px) scale(1.04);
+      border-color: #FFF5D1;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.9), 0 0 32px rgba(212, 175, 55, 0.55);
+    }
 </head>
 <body class="bg-black text-white antialiased overflow-hidden select-none">
 
@@ -185,7 +199,8 @@
         preload="auto"
         disablePictureInPicture
 
-        class="flow-video-seamless w-full h-[82dvh] sm:h-[88dvh] object-contain object-top -mb-16 sm:-mb-24"
+
+        class="flow-video-seamless w-full h-[54dvh] sm:h-[62dvh] object-contain object-top -mb-8 sm:-mb-12"
       ></video>
 
       <!-- Frase "HECHO CON AMOR" -->
@@ -193,7 +208,8 @@
 
       <!-- Frase "HECHO CON AMOR" + Gorrito navideño sobre el 6 -->
 
-      <div class="relative z-30 text-center -mt-10 sm:-mt-14 pb-1">
+
+      <div class="relative z-30 text-center -mt-4 sm:-mt-6 pb-1">
 
         <div class="relative inline-block text-sm sm:text-lg md:text-xl">
 
@@ -241,22 +257,65 @@
     <!-- 3. Botones de Acción (Gemelos Blancos 3D + Botón Compartir WhatsApp) -->
     <div id="gateway-buttons" class="relative z-30 flex flex-col items-center justify-center gap-2.5 w-full max-w-xl opacity-0 translate-y-2 transition-all duration-700 pb-2 sm:pb-3">
 
-      <!-- Fila Principal: Dos Botones Blancos Gemelos 3D -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 w-full">
-        <!-- Botón 1: Clientes Corporativos -->
+
+      <!-- Fila Principal: Dos Regalos Navideños Animados (Accesos a Subpáginas) -->
+
+      <div class="flex flex-row items-center justify-center gap-3 sm:gap-5 w-full">
+
+        <!-- Regalo 1: Clientes Corporativos -->
+
         <a
+
           href="./corporativos.html"
-          class="w-52 sm:w-56 h-10 sm:h-11 px-6 rounded-full bg-gradient-to-b from-white via-neutral-100 to-neutral-300 text-black font-semibold text-[11px] uppercase tracking-[0.14em] whitespace-nowrap flex items-center justify-center border-b-[3px] border-neutral-400 shadow-[0_6px_16px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,1)] hover:scale-105 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(255,255,255,0.65)] active:border-b-0 active:translate-y-0.5 transition-all duration-200 ease-out cursor-pointer"
+
+          aria-label="Ingresar a Clientes Corporativos"
+
+          class="gift-gateway-card group w-36 sm:w-44 rounded-2xl overflow-hidden flex flex-col items-center cursor-pointer"
+
         >
-          Clientes Corporativos
+
+          <div class="w-full aspect-[4/3] bg-white flex items-center justify-center overflow-hidden p-1">
+
+            <img
+
+              src="./regalo-corporativos.gif"
+
+              alt="De La Querendona para Corporativos (Empresas y Eventos)"
+
+              onerror="this.style.display=&apos;none&apos;; this.nextElementSibling.classList.remove(&apos;hidden&apos;);"
+
+              class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+
+            />
+
+            <span class="hidden text-center text-[#4A121A] font-semibold text-xs px-2">Clientes Corporativos</span>
+
+          </div>
+
+          <div class="w-full py-1.5 px-2 bg-gradient-to-r from-[#340B11] via-[#4A121A] to-[#340B11] text-center border-t border-[#D4AF37]/50">
+
+            <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFF5D1]">Corporativos →</span>
+          </div>
         </a>
 
-        <!-- Botón 2: Unidades -->
+        <!-- Regalo 2: Unidades -->
         <a
           href="./unidades.html"
-          class="w-52 sm:w-56 h-10 sm:h-11 px-6 rounded-full bg-gradient-to-b from-white via-neutral-100 to-neutral-300 text-black font-semibold text-[11px] uppercase tracking-[0.14em] whitespace-nowrap flex items-center justify-center border-b-[3px] border-neutral-400 shadow-[0_6px_16px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,1)] hover:scale-105 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(255,255,255,0.65)] active:border-b-0 active:translate-y-0.5 transition-all duration-200 ease-out cursor-pointer"
+          aria-label="Ingresar a Unidades y Pedidos Familiares"
+          class="gift-gateway-card group w-36 sm:w-44 rounded-2xl overflow-hidden flex flex-col items-center cursor-pointer"
         >
-          Unidades
+          <div class="w-full aspect-[4/3] bg-white flex items-center justify-center overflow-hidden p-1">
+            <img
+              src="./regalo-unidades.gif"
+              alt="De La Querendona para Unidades (Pedidos Familiares)"
+              onerror="this.style.display=&apos;none&apos;; this.nextElementSibling.classList.remove(&apos;hidden&apos;);"
+              class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+            />
+            <span class="hidden text-center text-[#2D4A36] font-semibold text-xs px-2">Unidades</span>
+          </div>
+          <div class="w-full py-1.5 px-2 bg-gradient-to-r from-[#1D3324] via-[#2D4A36] to-[#1D3324] text-center border-t border-[#D4AF37]/50">
+            <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFF5D1]">Unidades →</span>
+          </div>
         </a>
       </div>
 
