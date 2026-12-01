@@ -2,621 +2,1381 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Unidades & Pedidos Familiares | La Querendona Foods</title>
-  <meta name="description" content="Catálogo por unidades de La Querendona Foods. Novenas, tamales, buñuelos, natilla con mora y clásicos artesanales en Pereira y Dosquebradas." />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Querendona Foods — Navidad &amp; Novenas 2026 | Catálogo Corporativo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+
+  <!-- DETECTOR INTELIGENTE DE IMÁGENES (.JPG / .jpg / .jpeg / .PNG / MAYÚSCULAS) -->
+  <script>
+    window.tryNextExt = function (img) {
+      if (!img) return;
+      const raw = img.getAttribute('data-base') || img.getAttribute('src') || '';
+      const cleanBase = raw.split('?')[0].replace(/\.(JPG|jpg|JPEG|jpeg|PNG|png|WEBP|webp)$/, '');
+      if (!cleanBase) return;
+      img.setAttribute('data-base', cleanBase);
+
+      const upperBase = cleanBase.toUpperCase();
+      const lowerBase = cleanBase.toLowerCase();
+      const candidates = [
+        lowerBase + '.JPG',
+        lowerBase + '.jpg',
+        upperBase + '.JPG',
+        upperBase + '.jpg',
+        lowerBase + '.jpeg',
+        lowerBase + '.JPEG',
+        upperBase + '.JPEG',
+        lowerBase + '.png',
+        lowerBase + '.PNG',
+
+      ];
+        upperBase + '.PNG'
+
+      let idx = parseInt(img.getAttribute('data-ext-idx') || '0', 10);
+      while (idx < candidates.length && img.src.endsWith('/' + candidates[idx])) {
+        idx++;
+      }
+      if (idx < candidates.length) {
+        img.setAttribute('data-ext-idx', String(idx + 1));
+        img.src = candidates[idx];
+      } else if (img.getAttribute('data-is-logo') === 'true') {
+        img.style.display = 'none';
+        const fallbackId = img.getAttribute('data-fallback-id');
+        if (fallbackId && document.getElementById(fallbackId)) {
+          document.getElementById(fallbackId).classList.remove('hidden');
+        }
+      }
+    };
+  </script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            marfil: '#FAF8F5',
-            crema: '#F4EFE6',
-            borgona: '#4A121A',
-            borgonaOscuro: '#340B11',
-            dorado: '#C59B27',
-            champana: '#F5E6C8',
-            bijao: '#2D4A36'
+            alabaster: '#FAF8F5',
+            travertine: '#F2ECE4',
+            stoneborder: '#E6E1DA',
+            ink: { 950: '#121211', 800: '#2C2B29', 600: '#575551', 400: '#8C8881' },
+            bijao: { 900: '#162A1C', 700: '#24442E', 500: '#3B6948', 100: '#EAF2EC' },
+            querendona: { 700: '#4A121A', 600: '#5B1D28', 100: '#F9EFF0' },
+            panela: { 600: '#B5801D', 400: '#D4AF37', 100: '#FBF6E8' }
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace']
           }
         }
       }
     };
   </script>
-
   <style>
-    html { scroll-behavior: smooth; }
     body {
-      background-color: #FAF8F5;
-      color: #1F1A17;
+      background-color: #FFFFFF;
+      color: #121211;
       font-family: 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .hairline-b { border-bottom: 1px solid #E6E1DA; }
+    .hairline-t { border-top: 1px solid #E6E1DA; }
+    .hairline-box { border: 1px solid #E6E1DA; }
+
+    .luxury-card {
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .luxury-card:hover {
+      box-shadow: 0 28px 60px -15px rgba(74, 18, 26, 0.16);
+    }
+    .luxury-card img, .luxury-card video {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .luxury-card:hover img, .luxury-card:hover video {
+      transform: scale(1.04);
     }
 
-    .card-hover {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    @keyframes marqueeEditorial {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
     }
-    .card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px -16px rgba(74, 18, 26, 0.14);
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeEditorial 36s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
     }
 
-    @keyframes bfShimmer {
+    @keyframes navidadShimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
     }
-    .bf-shimmer-bg {
-      background: linear-gradient(110deg, #09090B 0%, #1C0A0E 35%, #2B1217 50%, #1C0A0E 65%, #09090B 100%);
+    .navidad-banner-bg {
+      background: linear-gradient(110deg, #340B11 0%, #4A121A 35%, #661924 50%, #4A121A 65%, #340B11 100%);
       background-size: 200% 100%;
-      animation: bfShimmer 7s ease-in-out infinite;
+      animation: navidadShimmer 8s ease-in-out infinite;
     }
-    .bf-gold-text {
-      background: linear-gradient(90deg, #D4AF37 0%, #FFF3C4 50%, #D4AF37 100%);
+    .navidad-gold-text {
+      background: linear-gradient(90deg, #D4AF37 0%, #FFF5D1 50%, #D4AF37 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: bfShimmer 4s linear infinite;
+      animation: navidadShimmer 4.5s linear infinite;
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Lluvia de regalos navideños fija sobre toda la página sin bloquear clics */
+    #navidad-gifts-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    #brand-preloader {
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #brand-preloader.curtain-up {
+      transform: translateY(-100%);
+    }
+
+    /* Guirnalda de Luces Navideñas (Pure CSS Christmas Lights — Paleta La Querendona) */
+    .lightrope-wrap {
+      position: relative;
+      width: 100%;
+      height: 0;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 45;
+    }
+    .lightrope {
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      position: absolute;
+      top: -6px;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+    .lightrope li {
+      position: relative;
+      animation-fill-mode: both;
+      animation-iteration-count: infinite;
+      list-style: none;
+      margin: 0 14px;
+      padding: 0;
+      display: inline-block;
+      width: 9px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 1);
+      box-shadow: 0 3px 16px 2px rgba(212, 175, 55, 0.9);
+      animation-name: xmas-flash-gold;
+      animation-duration: 2.2s;
+    }
+    .lightrope li:nth-child(2n+1) {
+      background: rgba(220, 38, 38, 1);
+      box-shadow: 0 3px 16px 2px rgba(220, 38, 38, 0.75);
+      animation-name: xmas-flash-ruby;
+      animation-duration: 1.4s;
+    }
+    .lightrope li:nth-child(4n+2) {
+      background: rgba(52, 211, 153, 1);
+      box-shadow: 0 3px 16px 2px rgba(52, 211, 153, 0.75);
+      animation-name: xmas-flash-emerald;
+      animation-duration: 1.8s;
+    }
+    .lightrope li:nth-child(3n+1) {
+      animation-duration: 2.6s;
+    }
+    .lightrope li::before {
+      content: "";
+      position: absolute;
+      background: #2C2B29;
+      width: 7px;
+      height: 5px;
+      border-radius: 2px;
+      top: -3px;
+      left: 1px;
+    }
+    .lightrope li::after {
+      content: "";
+      top: -10px;
+      left: 5px;
+      position: absolute;
+      width: 40px;
+      height: 12px;
+      border-bottom: solid rgba(74, 18, 26, 0.65) 1.5px;
+      border-radius: 50%;
+    }
+    .lightrope li:last-child::after {
+      content: none;
+    }
+    @keyframes xmas-flash-gold {
+      0%, 100% { background: rgba(212, 175, 55, 1); box-shadow: 0 3px 16px 2px rgba(212, 175, 55, 0.95); }
+      50% { background: rgba(212, 175, 55, 0.35); box-shadow: 0 3px 10px 1px rgba(212, 175, 55, 0.2); }
+    }
+    @keyframes xmas-flash-ruby {
+      0%, 100% { background: rgba(220, 38, 38, 1); box-shadow: 0 3px 16px 2px rgba(220, 38, 38, 0.85); }
+      50% { background: rgba(220, 38, 38, 0.3); box-shadow: 0 3px 10px 1px rgba(220, 38, 38, 0.18); }
+    }
+    @keyframes xmas-flash-emerald {
+      0%, 100% { background: rgba(52, 211, 153, 1); box-shadow: 0 3px 16px 2px rgba(52, 211, 153, 0.8); }
+      50% { background: rgba(52, 211, 153, 0.3); box-shadow: 0 3px 10px 1px rgba(52, 211, 153, 0.18); }
+    }
+    @media (max-width: 640px) {
+      .lightrope li { margin: 0 10px; width: 7px; height: 13px; }
+    }
   </style>
 </head>
-<body class="bg-marfil text-[#1F1A17] selection:bg-borgona selection:text-white">
+<body class="bg-white text-ink-950 selection:bg-querendona-700 selection:text-white">
 
-  <!-- BARRA SUPERIOR FIJA (CON CONTADOR BLACK FRIDAY SIEMPRE VISIBLE AL BAJAR) -->
-  <header class="sticky top-0 z-40 bg-marfil/95 backdrop-blur-md border-b border-[#E8E0D5] shadow-xs">
-    <!-- Franja Fija Black Friday -->
-    <div id="bf-sticky-bar" class="bf-shimmer-bg text-white border-b border-dorado/40 px-3 sm:px-6 py-1.5">
+  <!-- LLUVIA DE REGALOS NAVIDEÑOS EN TODA LA PÁGINA -->
+  <canvas id="navidad-gifts-canvas"></canvas>
+
+  <!-- CORTINA DE ENTRADA NAVIDEÑA -->
+  <div id="brand-preloader" class="fixed inset-0 z-[100] bg-querendona-700 text-white flex flex-col justify-between p-6 sm:p-12">
+    <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.25em] text-panela-400 uppercase">
+      <span>LA QUERENDONA FOODS · NAVIDAD 2026</span>
+      <span>PEREIRA · DOSQUEBRADAS · ARMENIA</span>
+    </div>
+
+    <div class="my-auto text-center max-w-2xl mx-auto flex flex-col items-center">
+
+      <span class="px-4 py-1 rounded-full bg-white/10 border border-panela-400/60 text-panela-400 font-mono text-[10px] sm:text-xs uppercase tracking-[0.26em] mb-4">
+        ✦ ¡Llegó la Navidad a La Querendona! ✦
+      </span>
+      <img
+        src="logo-navidad.JPG"
+        alt="Logotipo Oficial Navidad La Querendona — Reconstruyendo el Sabor"
+        data-is-logo="true"
+        data-fallback-id="preloader-svg-logo"
+        onerror="tryNextExt(this)"
+        class="w-72 sm:w-96 h-auto rounded-3xl border border-panela-400/40 shadow-2xl mb-6 object-contain"
+      />
+
+      <div id="preloader-svg-logo" class="hidden mb-6 px-8 py-6 rounded-[2.5rem] border-2 border-panela-400 bg-querendona-700 shadow-2xl">
+        <span class="block font-serif text-3xl sm:text-5xl tracking-wider text-panela-400 font-bold mt-1">LA QUERENDONA®</span>
+        <span class="block font-sans text-xs tracking-[0.22em] text-panela-400/90 mt-1">Feliz Navidad · Reconstruyendo el sabor</span>
+      </div>
+
+      <div class="w-48 h-[1px] bg-white/25 mx-auto overflow-hidden mb-6">
+        <div id="preloader-fill" class="h-full bg-panela-400 w-0 transition-all duration-700"></div>
+      </div>
+
+      <button type="button" onclick="enterExperience()" class="px-8 py-3.5 rounded-full bg-panela-400 text-ink-950 font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-white transition shadow-lg">
+
+        Entrar a la Edición Navidad 2026 →
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between text-[10px] font-mono text-white/70 uppercase tracking-widest">
+      <span>WhatsApp Compras: +57 311 648 8685</span>
+      <span>Comercial@laquerendonafoods.com</span>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR FIJA CON BANNER NAVIDEÑO Y CONTADOR -->
+  <header class="sticky top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md hairline-b shadow-xs">
+    <div id="navidad-sticky-bar" class="navidad-banner-bg text-white border-b border-panela-400/50 px-3 sm:px-8 py-1.5">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 font-mono text-[10px] sm:text-xs">
         <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[9px] sm:text-[10px] uppercase tracking-wider shrink-0 animate-pulse">
-            BLACK FRIDAY
+          <span class="px-1.5 sm:px-2 py-0.5 rounded bg-panela-400 text-ink-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider shrink-0">
+            NAVIDAD 2026
           </span>
           <span class="truncate">
-            <strong class="text-[#D4AF37]">-6% EXTRA</strong>
-            <span class="hidden sm:inline text-white/85"> en todas tus compras · Solo esta semana</span>
+            <strong class="text-panela-400">NOVENAS &amp; EVENTOS CORPORATIVOS</strong>
+            <span class="hidden sm:inline text-white/85"> · Reserva con 8 días de anticipación · Escala 2 (-4%) desde 501 unds</span>
           </span>
         </div>
 
-        <a href="#armador" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-[#D4AF37]/50 rounded-full px-2.5 sm:px-3 py-0.5 shrink-0 transition">
-          <span class="hidden md:inline text-[10px] text-white/75 uppercase">Termina en:</span>
-          <span class="bf-countdown-val text-[#D4AF37] font-bold tracking-wider">--d:--h:--m:--s</span>
+        <a href="#calculador" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-panela-400/60 rounded-full px-2.5 sm:px-3 py-0.5 shrink-0 transition">
+          <span class="hidden md:inline text-[10px] text-white/80 uppercase">Nochebuena:</span>
+          <span id="navidad-countdown-top" class="text-panela-400 font-bold tracking-wider">--d:--h:--m:--s</span>
         </a>
       </div>
     </div>
 
-    <!-- Fila Principal -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-3 shrink-0 group">
-        <img src="./logo.JPG" alt="La Querendona Foods" onerror="this.style.display='none'" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-dorado/40 shadow-sm" />
-        <div class="leading-tight">
-          <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-borgona block">La Querendona</span>
-          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-dorado font-semibold block">Reconstruyendo el Sabor</span>
+    <!-- Guirnalda de Luces Navideñas (CSS Puro) -->
+    <div class="lightrope-wrap" aria-hidden="true">
+      <ul class="lightrope">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+      </ul>
+    </div>
+
+    <div class="hidden sm:flex bg-alabaster hairline-b px-8 py-1.5 text-[11px] font-mono text-ink-600 flex-wrap items-center justify-between gap-1.5">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-bijao-700 animate-pulse shrink-0"></span>
+        <span>TEMPORADA NAVIDEÑA · <strong>PEREIRA · DOSQUEBRADAS · ARMENIA</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="mailto:Comercial@laquerendonafoods.com" class="text-ink-600 hover:text-ink-950">Comercial@laquerendonafoods.com</a>
+        <a href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="text-querendona-700 font-semibold hover:underline">
+          📲 WhatsApp: +57 311 648 8685 ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="./index.html" class="text-left group flex items-center gap-2.5 sm:gap-3 min-w-0 shrink">
+        <img
+          src="logo-navidad.JPG"
+          alt="La Querendona Navidad"
+          data-is-logo="true"
+          data-fallback-id="header-fallback-badge"
+          onerror="tryNextExt(this)"
+          class="h-9 sm:h-12 w-auto rounded-xl object-contain shadow-sm shrink-0"
+        />
+        <div id="header-fallback-badge" class="hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-querendona-700 text-panela-400 border border-panela-400 flex items-center justify-center font-serif italic text-lg shadow-sm shrink-0">
+          Q
+        </div>
+        <div class="min-w-0">
+          <span class="block font-serif text-xl sm:text-2xl lg:text-3xl tracking-tight text-ink-950 leading-none truncate">La Querendona</span>
+          <span class="block font-mono text-[8px] sm:text-[9px] tracking-[0.2em] text-querendona-700 uppercase mt-0.5 truncate">Edición Navidad · Reconstruyendo el Sabor</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.16em] font-semibold text-[#5A4E47]">
-        <a href="#armador" class="hover:text-borgona transition-colors whitespace-nowrap">Cotizador Rápido</a>
-        <a href="#catalogo" class="hover:text-borgona transition-colors whitespace-nowrap">Catálogo</a>
-        <a href="./corporativos.html" class="text-borgona border-b border-dorado pb-0.5 hover:opacity-80 transition-opacity whitespace-nowrap">¿Más de 80 unds? Corporativos</a>
+      <nav aria-label="Menú Principal" class="hidden xl:flex items-center gap-1">
+        <a href="./index.html" class="px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider text-ink-600 hover:text-ink-950 hover:bg-alabaster transition whitespace-nowrap">← Inicio</a>
+        <a href="#catalogo" class="px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-querendona-700 text-white whitespace-nowrap">Navidad 2026</a>
+        <a href="#linea-hogar" class="px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider text-ink-600 hover:text-ink-950 transition whitespace-nowrap">Línea Hogar</a>
+        <a href="#calculador" class="px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider text-ink-600 hover:text-ink-950 transition whitespace-nowrap">Calculador</a>
+        <a href="./unidades.html" class="px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider text-bijao-700 bg-bijao-100 hover:bg-bijao-700 hover:text-white font-semibold transition whitespace-nowrap">Ver Unidades →</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="./index.html" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full border border-[#DDD3C5] text-[11px] uppercase tracking-[0.14em] font-semibold text-[#5A4E47] hover:border-borgona hover:text-borgona transition-colors">
-          Inicio
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="./index.html" class="hidden sm:inline-flex xl:hidden px-3 py-2 rounded-full bg-alabaster hairline-box text-ink-800 text-[11px] font-mono uppercase tracking-wider hover:border-ink-950 transition whitespace-nowrap">
+          ← Inicio
         </a>
-        <button onclick="openCart()" class="relative inline-flex items-center gap-2.5 bg-borgona hover:bg-borgonaOscuro text-white px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase shadow-md transition-all active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span class="hidden sm:inline">Mi Pedido</span>
-          <span id="header-cart-count" class="font-mono bg-dorado text-borgonaOscuro font-bold text-[11px] px-2 py-0.5 rounded-full">0</span>
+        <a href="./unidades.html" class="hidden sm:inline-flex xl:hidden px-3.5 py-2 rounded-full bg-bijao-100 text-bijao-700 text-[11px] font-mono uppercase tracking-wider font-semibold hover:bg-bijao-700 hover:text-white transition whitespace-nowrap">
+          Unidades
+        </a>
+        <button type="button" onclick="openCatalogLeadModal()" class="hidden md:inline-flex px-4 py-2 rounded-full bg-panela-100 border border-panela-400/70 text-ink-950 text-[11px] font-mono uppercase tracking-wider font-semibold hover:bg-panela-400 transition whitespace-nowrap">
+          ⬇ Catálogo PDF
+        </button>
+        <button type="button" onclick="toggleCartDrawer()" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-querendona-700 text-white text-[11px] sm:text-xs font-mono uppercase tracking-wider hover:bg-ink-950 transition flex items-center gap-1.5 sm:gap-2 shadow-sm whitespace-nowrap">
+          <span>Pedido</span>
+          <span id="cart-count-badge" class="px-2 py-0.5 rounded-full bg-panela-400 text-ink-950 font-bold text-[10px] sm:text-[11px]">0</span>
         </button>
       </div>
     </div>
+
+    <div class="md:hidden px-4 pb-2 pt-1 flex items-center justify-between gap-2 border-t border-stoneborder/60 bg-white">
+      <a href="./index.html" class="flex-1 text-center py-1.5 px-2 rounded-full bg-alabaster hairline-box text-ink-800 font-mono text-[10px] uppercase tracking-wider font-semibold whitespace-nowrap">
+        ← Inicio
+      </a>
+      <a href="./unidades.html" class="flex-1 text-center py-1.5 px-2 rounded-full bg-bijao-100 text-bijao-700 font-mono text-[10px] uppercase tracking-wider font-semibold whitespace-nowrap">
+        Ver Unidades
+      </a>
+      <button type="button" onclick="openCatalogLeadModal()" class="flex-1 text-center py-1.5 px-2 rounded-full bg-panela-100 border border-panela-400/70 text-ink-950 font-mono text-[10px] uppercase tracking-wider font-semibold whitespace-nowrap">
+        ⬇ Catálogo PDF
+      </button>
+    </div>
   </header>
 
-  <!-- BANNER DESTACADO BLACK FRIDAY WEEK -->
-  <section id="bf-hero-banner" class="bf-shimmer-bg text-white border-b border-dorado/40 px-4 sm:px-6 py-5 sm:py-6">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
-      <div class="flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
-        <div class="px-4 py-1.5 rounded-2xl bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-[0.2em] shadow-lg shrink-0 animate-pulse">
-          BLACK FRIDAY · -6% EXTRA
+  <main>
+    <!-- BANNER DESTACADO NAVIDAD 2026 -->
+    <section id="navidad-hero-banner" class="navidad-banner-bg text-white border-b border-panela-400/50 px-4 sm:px-8 py-5 sm:py-7">
+      <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-5">
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div class="px-4 py-2 rounded-2xl bg-panela-400 text-ink-950 font-mono font-bold text-xs sm:text-sm uppercase tracking-[0.2em] shadow-lg shrink-0">
+            ✦ NOVENAS &amp; NAVIDAD 2026
+          </div>
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl leading-tight">
+              Celebra las novenas de tu empresa con <span class="navidad-gold-text font-bold">sabor artesanal recién hecho</span>
+            </h2>
+            <p class="font-mono text-[11px] text-white/80 mt-0.5">
+              Tarifas corporativas desde 100 unidades · Escala 2 (-4% Dto.) desde 501 unidades combinadas.
+            </p>
+          </div>
         </div>
-        <div>
-          <h2 class="font-serif text-2xl sm:text-3xl leading-tight">
-            <span class="bf-gold-text font-bold">6% de descuento adicional</span> en todo nuestro catálogo por unidades
-          </h2>
-          <p class="font-mono text-[11px] text-white/75 mt-0.5">
-            Solo esta semana · Se aplica automáticamente en el Cotizador y en tu carrito.
-          </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <a href="#calculador" class="px-5 py-2.5 rounded-full bg-panela-400 text-ink-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition shadow-lg">
+            Cotizar Novenas →
+          </a>
+          <button type="button" onclick="openCatalogLeadModal()" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-panela-400/60 text-white font-mono text-xs font-semibold uppercase tracking-wider transition">
+            ⬇ Descargar PDF
+          </button>
         </div>
       </div>
+    </section>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-        <div class="flex items-center gap-1.5 bg-white/10 border border-[#D4AF37]/40 rounded-2xl px-4 py-2 font-mono text-xs">
-          <span class="text-white/70 text-[10px] uppercase mr-1">Termina en:</span>
-          <span class="bf-countdown-val text-[#D4AF37] font-bold tracking-wider">--d : --h : --m : --s</span>
+    <!-- PORTADA EDITORIAL -->
+    <section id="inicio" class="py-12 sm:py-20 px-4 sm:px-8 bg-white hairline-b overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="hero-anim flex flex-wrap items-center gap-2">
+              <span class="px-3.5 py-1 rounded-full bg-querendona-100 text-querendona-700 font-mono text-[11px] uppercase tracking-widest">
+                Edición Navidad &amp; Novenas 2026
+              </span>
+              <span class="px-3.5 py-1 rounded-full bg-bijao-100 text-bijao-700 font-mono text-[11px] uppercase tracking-widest">
+                Pereira · Dosquebradas · Armenia
+              </span>
+            </div>
+
+            <h1 class="hero-anim font-serif text-4xl sm:text-6xl lg:text-7xl text-ink-950 leading-[0.98] tracking-tight">
+              Tradición navideña con <span class="italic font-normal text-querendona-700">ejecución artesanal moderna.</span>
+            </h1>
+
+            <p class="hero-anim text-sm sm:text-lg text-ink-600 leading-relaxed">
+              En <strong>La Querendona Foods</strong> celebramos diciembre rescatando las recetas del Eje Cafetero para novenas, encuentros de fin de año y regalos corporativos. Elaboramos cada referencia en fresco con maíz trillado, carnes en cocción lenta, panela de trapiche, mora de Castilla y quesos regionales.
+            </p>
+
+            <div class="hero-anim flex flex-wrap items-center gap-3 pt-2">
+              <a href="#catalogo" class="px-6 py-3.5 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider hover:bg-ink-950 transition shadow-md">
+                Ver Portafolio Navidad →
+              </a>
+              <a href="./unidades.html" class="px-6 py-3.5 rounded-full bg-bijao-100 border border-bijao-500/30 text-bijao-900 font-mono text-xs uppercase tracking-wider font-semibold hover:bg-bijao-700 hover:text-white transition">
+                ¿Pides menos de 100? Ver Unidades →
+              </a>
+              <button type="button" onclick="openCatalogLeadModal()" class="px-6 py-3.5 rounded-full bg-panela-100 border border-panela-400 text-ink-950 font-mono text-xs uppercase tracking-wider font-semibold hover:bg-panela-400 transition">
+                ⬇ Descargar Catálogo PDF
+              </button>
+            </div>
+
+            <div class="hero-anim grid grid-cols-3 gap-4 pt-6 hairline-t">
+              <div>
+                <span class="font-serif text-2xl sm:text-4xl text-querendona-700 font-semibold block">100+</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ink-600">Unidades pedido mínimo corporativo</span>
+              </div>
+              <div>
+                <span class="font-serif text-2xl sm:text-4xl text-querendona-700 font-semibold block">-4% Dto.</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ink-600">En escala de 501+ unidades</span>
+              </div>
+              <div>
+                <span class="font-serif text-2xl sm:text-4xl text-querendona-700 font-semibold block">2 a 3 h</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ink-600">Conservación de calor en caja térmica</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="luxury-card relative rounded-[2rem] overflow-hidden bg-white p-2" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
+              <video
+                autoplay
+                loop
+                muted
+                playsinline
+                class="w-full h-auto rounded-[1.75rem] object-cover hidden"
+                onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');"
+              >
+                <source src="web-hero-bunuelos.mp4" type="video/mp4" />
+                <source src="web-hero-bunuelos.MP4" type="video/mp4" />
+              </video>
+              <img
+                src="hero-bunuelos.JPG"
+                alt="Buñuelos dorados y reducción de mora La Querendona"
+                onerror="tryNextExt(this)"
+                class="w-full h-auto rounded-[1.75rem] object-cover"
+              />
+            </div>
+          </div>
         </div>
-        <a href="#armador" class="px-5 py-2.5 rounded-full bg-[#D4AF37] text-[#121211] font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition shadow-lg">
-          Cotizar con -6% →
+      </div>
+    </section>
+
+    <!-- Cinta Editorial Navideña -->
+    <div class="py-4 hairline-b overflow-hidden bg-alabaster">
+      <div class="animate-marquee flex items-center gap-12 text-ink-800">
+        <span class="font-serif italic text-2xl">Feliz Navidad · Reconstruyendo el Sabor</span>
+        <span class="font-mono text-xs text-querendona-700">✦</span>
+        <span class="font-mono text-xs uppercase tracking-[0.25em]">Domo Natilla, Mora &amp; Buñuelos</span>
+        <span class="font-mono text-xs text-bijao-700">✦</span>
+        <span class="font-serif italic text-2xl">Cajita Tradición Pesebre</span>
+        <span class="font-mono text-xs text-querendona-700">✦</span>
+        <span class="font-mono text-xs uppercase tracking-[0.25em]">Tamal Antojito Caliente</span>
+        <span class="font-mono text-xs text-bijao-700">✦</span>
+        <span class="font-serif italic text-2xl">Combo Trío Tradición 3 en 1</span>
+        <span class="font-mono text-xs text-querendona-700">✦</span>
+        <span class="font-serif italic text-2xl">La Querendona Foods</span>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 1: ARTE CULINARIO -->
+    <section id="experiencia" class="py-16 sm:py-20 px-4 sm:px-8 bg-white hairline-b">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.28em] text-querendona-700">01 · Ingredientes de Origen en Alta Velocidad</span>
+            <h2 class="font-serif text-4xl sm:text-6xl text-ink-950 mt-2 leading-none">
+              La anatomía de nuestro sabor
+            </h2>
+            <p class="text-sm sm:text-base text-ink-600 mt-3 max-w-2xl">
+              Maíz trillado, carnes seleccionadas en cocción lenta, panela de trapiche, mora de Castilla, queso costeño y mantequilla batida artesanalmente.
+            </p>
+          </div>
+          <button type="button" onclick="openCatalogLeadModal()" class="shrink-0 self-start lg:self-auto px-6 py-3 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider hover:bg-ink-950 transition">
+            ⬇ Solicitar Catálogo Corporativo PDF
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="luxury-card rounded-3xl bg-white hairline-box p-5 sm:p-6 flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
+            <div class="aspect-video rounded-2xl overflow-hidden bg-white mb-5">
+              <video autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
+                <source src="web-hero-bunuelos.mp4" type="video/mp4" />
+                <source src="web-hero-bunuelos.MP4" type="video/mp4" />
+              </video>
+              <img src="hero-bunuelos.JPG" alt="Buñuelos dorados y reducción de mora" onerror="tryNextExt(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-querendona-700">Corteza Dorada &amp; Queso Costeño</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink-950 mt-1">Buñuelos Crocantes &amp; Reducción de Mora</h3>
+              </div>
+              <a href="#catalogo" class="shrink-0 self-start sm:self-auto px-4 py-2 rounded-full bg-alabaster hairline-box font-mono text-xs hover:bg-ink-950 hover:text-white transition">Ver en Catálogo →</a>
+            </div>
+          </div>
+
+          <div class="luxury-card rounded-3xl bg-white hairline-box p-5 sm:p-6 flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
+            <div class="aspect-video rounded-2xl overflow-hidden bg-white mb-5">
+              <video autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
+                <source src="web-tamal-3d.mp4" type="video/mp4" />
+                <source src="web-tamal-3d.MP4" type="video/mp4" />
+              </video>
+              <img src="hero-tamal.JPG" alt="Tamal Pereirano en hoja de bijao" onerror="tryNextExt(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-bijao-700">Cocción Lenta en Hoja de Bijao</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink-950 mt-1">Tamal Pereirano Caliente &amp; Línea al Vacío</h3>
+              </div>
+              <a href="#catalogo" class="shrink-0 self-start sm:self-auto px-4 py-2 rounded-full bg-alabaster hairline-box font-mono text-xs hover:bg-ink-950 hover:text-white transition">Ver en Catálogo →</a>
+            </div>
+          </div>
+
+          <div class="luxury-card rounded-3xl bg-white hairline-box p-5 sm:p-6 flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-white mb-5">
+              <video autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
+                <source src="web-mantequilla-3d.mp4" type="video/mp4" />
+                <source src="web-mantequilla-3d.MP4" type="video/mp4" />
+              </video>
+              <img src="hero-mantequilla.JPG" alt="Mantequilla Artesanal y Pan Aliñado Don Gerardo" onerror="tryNextExt(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-panela-600">Alianza Tradicional</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink-950 mt-1">Mantequilla Artesanal 250 g &amp; Pan Don Gerardo</h3>
+              </div>
+              <button type="button" onclick="addToCart('LQ-04', 1)" class="shrink-0 self-start sm:self-auto px-4 py-2 rounded-full bg-ink-950 text-white font-mono text-xs hover:bg-querendona-700 transition">+ Pedir ($14.000)</button>
+            </div>
+          </div>
+
+          <div class="luxury-card rounded-3xl bg-white hairline-box p-5 sm:p-6 flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-white mb-5">
+              <video autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
+                <source src="web-natilla-3d.mp4" type="video/mp4" />
+                <source src="web-natilla-3d.MP4" type="video/mp4" />
+              </video>
+              <img src="hero-natilla.JPG" alt="Natilla Imperial de panela con mora y mini buñuelos" onerror="tryNextExt(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-querendona-700">Panela de Trapiche &amp; Mora de Castilla</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink-950 mt-1">Natilla Imperial con Mora, Coco &amp; Buñuelos</h3>
+              </div>
+              <a href="#calculador" class="shrink-0 self-start sm:self-auto px-4 py-2 rounded-full bg-querendona-700 text-white font-mono text-xs hover:bg-ink-950 transition">Cotizar Novena →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: PORTAFOLIO CORPORATIVO NAVIDAD 2026 (REF-01 A REF-07) -->
+    <section id="catalogo" class="py-16 sm:py-20 px-4 sm:px-8 bg-alabaster hairline-b">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.28em] text-querendona-700">02 · Portafolio de Productos Corporativos Navidad 2026</span>
+            <h2 class="font-serif text-4xl sm:text-6xl text-ink-950 mt-1 leading-none">
+              Referencias Oficiales (REF-01 a REF-07)
+            </h2>
+            <p class="text-sm text-ink-600 mt-2 max-w-2xl">
+              Pedidos corporativos desde <strong>100 unidades</strong> (puedes combinar varias referencias). Alterna entre <strong>Escala 1 (100 a 500 unds)</strong> y <strong>Escala 2 (501+ unds, -4%)</strong>.
+            </p>
+          </div>
+
+          <div class="p-2 rounded-2xl bg-white hairline-box flex flex-wrap items-center gap-2 self-start lg:self-auto shadow-sm">
+            <button type="button" id="scale-btn-1" onclick="setCorporateScale(1)" class="px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider bg-querendona-700 text-white transition">
+              Escala 1: 100 a 500 unds (Base)
+            </button>
+            <button type="button" id="scale-btn-2" onclick="setCorporateScale(2)" class="px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition">
+              ★ Escala 2: 501+ unds (-4% Dto.)
+            </button>
+          </div>
+        </div>
+
+        <div id="corporate-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        <!-- Cuadro Resumen de Precios Simplificado con Miniatura -->
+        <div class="mt-14 rounded-3xl bg-white hairline-box p-5 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-querendona-700">Resumen Rápido</span>
+              <h3 class="font-serif text-3xl text-ink-950">Lista de Precios Corporativos</h3>
+            </div>
+            <button type="button" onclick="openCatalogLeadModal()" class="px-5 py-2.5 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider hover:bg-ink-950 transition shadow-sm">
+              ⬇ Catálogo PDF
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="hairline-b text-[10px] sm:text-[11px] font-mono uppercase text-ink-600">
+                  <th class="py-2.5 pr-3">Producto</th>
+                  <th class="py-2.5 px-2 text-right whitespace-nowrap">100–500 unds</th>
+                  <th class="py-2.5 pl-2 text-right whitespace-nowrap">501+ (-4%)</th>
+                </tr>
+              </thead>
+              <tbody id="corporate-price-table" class="divide-y divide-stoneborder text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: LÍNEA PERMANENTE HOGAR &amp; VACÍO (LQ-01 A LQ-06) -->
+    <section id="linea-hogar" class="py-16 sm:py-20 px-4 sm:px-8 bg-white hairline-b">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-[0.28em] text-bijao-700">03 · Línea Permanente para el Hogar y Puntos de Venta</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ink-950 mt-1 leading-none">
+            Tamales al Vacío, Fiambre, Mantequilla Artesanal &amp; Acompañantes
+          </h2>
+        </div>
+
+        <div id="permanent-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CALCULADOR MULTIPRODUCTO CON CHECKLIST EN TIEMPO REAL -->
+    <section id="calculador" class="py-16 sm:py-20 px-4 sm:px-8 bg-alabaster hairline-b">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <span class="px-3.5 py-1 rounded-full bg-querendona-100 text-querendona-700 font-mono text-[11px] uppercase tracking-widest inline-block">
+              Cotizador Multiproducto en Tiempo Real
+            </span>
+            <h2 class="font-serif text-4xl sm:text-6xl text-ink-950 leading-none">
+              Arma y Calcula tu Pedido Combinado
+            </h2>
+            <p class="text-sm sm:text-base text-ink-600 leading-relaxed">
+              Marca todos los productos que deseas incluir y ajusta la cantidad de cada uno. El total de unidades se suma entre todas las referencias para desbloquear la <strong>Escala 2 (-4% desde 501 unds)</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="calc-tier-pill" class="px-4 py-2 rounded-full bg-querendona-100 text-querendona-700 font-mono text-xs font-semibold">
+              Escala 1: 100 a 500 unds
+            </span>
+            <span class="px-4 py-2 rounded-full bg-bijao-100 text-bijao-700 font-mono text-xs font-bold">
+              ✦ Temporada Navidad 2026
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 rounded-[2rem] bg-white hairline-box p-5 sm:p-8 shadow-sm space-y-3">
+            <div class="flex items-center justify-between pb-3 hairline-b">
+              <span class="font-mono text-xs uppercase tracking-wider text-ink-600 font-semibold">1. Selecciona tus referencias y cantidades:</span>
+              <button type="button" onclick="clearChecklist()" class="font-mono text-[11px] text-ink-400 hover:text-querendona-700 underline">Limpiar selección</button>
+            </div>
+            <div id="checklist-products" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-5 lg:sticky lg:top-32 rounded-[2rem] bg-white hairline-box p-6 sm:p-8 shadow-xl space-y-5">
+            <div class="flex items-center justify-between pb-4 hairline-b">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-querendona-700">Resumen Corporativo</span>
+                <h3 class="font-serif text-3xl text-ink-950">Tu Cotización</h3>
+              </div>
+              <div class="text-right">
+                <span class="font-mono text-[10px] uppercase text-ink-400 block">Unidades totales</span>
+                <span id="calc-total-units" class="font-mono text-xl font-bold text-querendona-700">0 unds</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-alabaster hairline-box space-y-1.5">
+              <div class="flex justify-between font-mono text-[11px]">
+                <span id="calc-scale-msg" class="text-ink-800 font-medium">Suma 501 unds para activar Escala 2 (-4%)</span>
+                <span id="calc-scale-count" class="text-querendona-700 font-bold">0/501</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-stoneborder overflow-hidden">
+                <div id="calc-scale-bar" class="h-full bg-bijao-700 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="calc-selected-summary" class="space-y-2 max-h-52 overflow-y-auto pr-1 text-xs"></div>
+
+            <div class="p-5 rounded-2xl bg-alabaster hairline-box space-y-2 text-sm">
+              <div class="flex justify-between items-baseline">
+                <span class="font-semibold text-ink-950">Total Estimado</span>
+                <span id="calc-total" class="font-serif text-3xl font-bold text-querendona-700">$0 COP</span>
+              </div>
+              <div class="flex justify-between text-xs text-bijao-700 font-medium pt-1">
+                <span>Anticipo 50% (Reserva 8 días antes)</span>
+                <span id="calc-deposit" class="font-mono font-bold">$0 COP</span>
+              </div>
+            </div>
+
+            <div id="calc-min-alert" class="hidden p-3 rounded-2xl bg-panela-100 border border-panela-400/60 text-xs text-ink-800">
+              El pedido mínimo corporativo es de <strong>100 unidades combinadas</strong>. Si necesitas menos, puedes pedir desde 1 unidad en <a href="./unidades.html" class="underline font-bold text-querendona-700">Catálogo por Unidades</a>.
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <button type="button" onclick="addChecklistToCart()" class="w-full py-3.5 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-ink-950 transition shadow-md">
+                + Agregar Selección al Pedido
+              </button>
+              <a id="calc-wa-direct" href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-ink-950 text-white font-mono text-xs uppercase tracking-wider hover:bg-bijao-700 transition text-center">
+                📲 Cotizar esta Combinación por WhatsApp ↗
+              </a>
+            </div>
+
+            <p class="text-[11px] text-ink-400 leading-relaxed">
+              • Reserva con 50% de anticipo (8 días antes) y 50% el día anterior al despacho. Precios no incluyen IVA (régimen simplificado).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER PUENTE FINAL HACIA UNIDADES -->
+    <section class="py-12 px-4 sm:px-8 bg-white hairline-b">
+      <div class="max-w-7xl mx-auto rounded-3xl bg-alabaster hairline-box p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-bijao-700 font-semibold">Pedidos Familiares &amp; Desde 1 Unidad</span>
+          <h3 class="font-serif text-3xl sm:text-4xl text-ink-950 leading-tight">¿Buscas menos de 100 unidades o un pedido para casa?</h3>
+          <p class="text-sm text-ink-600">Explora nuestro catálogo por unidades con el Cotizador Rápido, domos sellados, bandejas de natilla y docenas de buñuelos.</p>
+        </div>
+        <a href="./unidades.html" class="shrink-0 inline-flex items-center gap-2 px-7 py-4 rounded-full bg-bijao-700 text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-ink-950 transition shadow-md">
+          Ir a Catálogo por Unidades →
         </a>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- HERO EDITORIAL CON VIDEO AMBIENTAL -->
-  <section class="relative overflow-hidden border-b border-[#E8E0D5] bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champana/60 border border-dorado/30 text-borgona text-[11px] uppercase tracking-[0.18em] font-semibold">
-          <span class="w-2 h-2 rounded-full bg-dorado"></span>
-          Catálogo por Unidades · Pereira & Dosquebradas
+  <!-- PIE DE PÁGINA OFICIAL -->
+  <footer class="bg-querendona-700 text-white hairline-t py-16 px-4 sm:px-8 pb-24">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+        <img
+          src="logo-navidad.JPG"
+          alt="Logotipo Oficial Navidad La Querendona"
+          data-is-logo="true"
+          data-fallback-id="footer-svg-logo"
+          onerror="tryNextExt(this)"
+          class="w-48 sm:w-56 h-auto rounded-2xl border border-panela-400/40 shadow-lg object-contain"
+        />
+        <div id="footer-svg-logo" class="hidden px-5 py-3 rounded-2xl border border-panela-400 text-center">
+          <span class="block font-serif text-2xl text-panela-400 font-bold">LA QUERENDONA®</span>
+          <span class="block font-mono text-[10px] text-panela-400/80 uppercase tracking-widest">Reconstruyendo el sabor</span>
         </div>
+        <div class="space-y-1">
+          <strong class="font-serif text-2xl sm:text-3xl text-panela-400 block">La Querendona Foods</strong>
+          <p class="text-xs text-white/80">Soluciones Gastronómicas Corporativas y Familiares · Pereira · Dosquebradas · Armenia</p>
+          <p class="font-mono text-[11px] text-panela-400">@laquerendonafoods · www.laquerendonafoods.com</p>
+        </div>
+      </div>
 
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-borgona leading-[1.06] tracking-tight">
-          Tradición artesanal <span class="italic font-normal text-dorado">servida en casa</span>, desde 1 unidad.
-        </h1>
-
-        <p class="text-sm sm:text-base text-[#5A4E47] max-w-xl leading-relaxed">
-          Novenas familiares, antojos de tarde y clásicos colombianos hechos al día. A partir de <strong class="text-borgona">50 unidades</strong> activas automáticamente el <strong class="text-bijao">Pack Familiar (-8%)</strong> y desde <strong class="text-borgona">$300.000</strong> tu domicilio es gratis. <span id="bf-hero-note" class="text-red-700 font-semibold">Además esta semana tienes -6% extra de Black Friday.</span>
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#armador" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-xs font-semibold uppercase tracking-[0.16em] shadow-lg shadow-borgona/20 transition-all">
-            Armar mi Pedido Rápido
+      <div class="flex flex-col sm:items-end gap-2.5 font-mono text-xs">
+        <div class="flex flex-wrap justify-center sm:justify-end gap-2">
+          <a href="./unidades.html" class="px-5 py-2.5 rounded-full bg-white/10 border border-panela-400/60 text-white font-semibold uppercase tracking-wider hover:bg-white hover:text-ink-950 transition">
+            Ver Unidades →
           </a>
-          <a href="#catalogo" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-marfil hover:bg-crema border border-[#D8CDBE] text-borgona text-xs font-semibold uppercase tracking-[0.16em] transition-all">
-            Ver Catálogo con Fotos
-          </a>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-[#EFE8DE] max-w-lg">
-          <div>
-            <p class="font-mono text-sm sm:text-base font-bold text-borgona">-8% / -6%</p>
-            <p class="text-[11px] text-[#6E625A]">Pack 50+ y Black Friday</p>
-          </div>
-          <div>
-            <p class="font-mono text-sm sm:text-base font-bold text-bijao">Gratis</p>
-            <p class="text-[11px] text-[#6E625A]">Envío desde $300.000</p>
-          </div>
-          <div>
-            <p class="font-mono text-sm sm:text-base font-bold text-dorado">100%</p>
-            <p class="text-[11px] text-[#6E625A]">Hecho con amor</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCCF] bg-borgonaOscuro aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
-          <video
-            src="./web-hero-bunuelos.mp4"
-            poster="./ref-01.JPG"
-            autoplay
-            muted
-            loop
-            playsinline
-            class="w-full h-full object-cover"
-          ></video>
-          <div class="absolute inset-0 bg-gradient-to-t from-borgonaOscuro/85 via-transparent to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 text-white">
-            <p class="text-[10px] uppercase tracking-[0.22em] text-champana font-semibold">Recién Salidos de Cocina</p>
-            <p class="font-serif italic text-2xl sm:text-3xl leading-tight mt-0.5">Buñuelos, Natilla & Tamales</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       COTIZADOR RÁPIDO CON CHECKLIST MULTIPRODUCTO
-       =================================================================== -->
-  <section id="armador" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
-      <div>
-        <span class="text-[11px] uppercase tracking-[0.2em] text-dorado font-semibold">Cotizador Interactivo</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-borgona mt-1">Arma y Cotiza tu Pedido Combinado</h2>
-        <p class="text-sm text-[#645850] mt-1 max-w-2xl">Marca los productos que quieres llevar y ajusta las unidades de cada uno. Todo se suma automáticamente para activar descuentos y domicilio gratis.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-bijao/10 text-bijao text-xs font-semibold">Pack -8% desde 50 unds</span>
-        <span id="planner-bf-pill" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#09090B] text-[#D4AF37] font-mono text-[11px] font-bold">★ -6% BLACK FRIDAY</span>
-      </div>
-    </div>
-
-    <div class="grid lg:grid-cols-12 gap-7 items-start">
-      <!-- Columna Izquierda: Checklist Multiproducto -->
-      <div class="lg:col-span-7 bg-white rounded-3xl border border-[#E6DCCF] shadow-sm p-5 sm:p-7 space-y-4">
-        <!-- Atajos rápidos + Limpiar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#EFE8DE]">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[10px] uppercase tracking-wider font-mono text-[#8A7D73] mr-1">Atajos:</span>
-            <button type="button" onclick="applyPreset('antojo')" class="px-3 py-1.5 rounded-full bg-marfil hover:bg-champana/60 border border-[#E6DCCF] text-[11px] font-semibold text-borgona transition">Antojo ×6</button>
-            <button type="button" onclick="applyPreset('novena')" class="px-3 py-1.5 rounded-full bg-marfil hover:bg-champana/60 border border-[#E6DCCF] text-[11px] font-semibold text-borgona transition">Novena ×15</button>
-            <button type="button" onclick="applyPreset('pack50')" class="px-3 py-1.5 rounded-full bg-bijao/10 hover:bg-bijao hover:text-white text-[11px] font-semibold text-bijao transition">Pack 50 (-8%)</button>
-          </div>
-          <button type="button" onclick="clearChecklist()" class="text-[11px] font-mono text-[#8A7D73] hover:text-borgona underline">Limpiar</button>
-        </div>
-
-        <!-- Pestañas de categoría dentro del Checklist -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" onclick="setChecklistTab('navidad')" data-ctab="navidad" class="ctab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-borgona text-white transition whitespace-nowrap">Navidad & Novenas (7)</button>
-          <button type="button" onclick="setChecklistTab('clasicos')" data-ctab="clasicos" class="ctab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-marfil border border-[#E6DCCF] text-[#5A4E47] hover:border-borgona transition whitespace-nowrap">Clásicos de la Casa (6)</button>
-          <button type="button" onclick="setChecklistTab('todos')" data-ctab="todos" class="ctab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-marfil border border-[#E6DCCF] text-[#5A4E47] hover:border-borgona transition whitespace-nowrap">Ver Todos (13)</button>
-        </div>
-
-        <!-- Lista de Productos con Checkbox -->
-        <div id="checklist-items" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
-      </div>
-
-      <!-- Columna Derecha: Resumen en Tiempo Real -->
-      <div class="lg:col-span-5 lg:sticky lg:top-32 bg-white rounded-3xl border border-[#E6DCCF] shadow-lg p-5 sm:p-7 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-[#EFE8DE]">
-          <div>
-            <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-dorado block">Resumen en Vivo</span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-borgona leading-tight">Tu Cotización</h3>
-          </div>
-          <div class="text-right">
-            <span class="text-[10px] uppercase font-mono text-[#8A7D73] block">Unidades</span>
-            <span id="calc-units-total" class="font-mono text-xl font-bold text-borgona">0</span>
-          </div>
-        </div>
-
-        <!-- Barras de Progreso (Pack -8% y Envío Gratis) -->
-        <div class="p-3.5 rounded-2xl bg-marfil border border-[#EFE8DE] space-y-2.5 text-xs">
-          <div>
-            <div class="flex justify-between mb-1">
-              <span id="calc-pack-text" class="font-medium text-borgona">Suma 50 unds para activar -8%</span>
-              <span id="calc-pack-count" class="font-mono font-bold text-borgona">0/50</span>
-            </div>
-            <div class="w-full h-1.5 bg-[#E6DCCF] rounded-full overflow-hidden">
-              <div id="calc-pack-bar" class="h-full bg-bijao transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1">
-              <span id="calc-ship-text" class="font-medium text-[#5A4E47]">Envío gratis desde $300.000</span>
-              <span id="calc-ship-pct" class="font-mono font-bold text-dorado">0%</span>
-            </div>
-            <div class="w-full h-1.5 bg-[#E6DCCF] rounded-full overflow-hidden">
-              <div id="calc-ship-bar" class="h-full bg-dorado transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lista resumida de productos seleccionados -->
-        <div id="calc-selected-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs"></div>
-
-        <!-- Totales -->
-        <div class="p-4 rounded-2xl bg-marfil border border-[#EFE8DE] space-y-1.5 text-sm">
-          <div class="flex justify-between text-xs text-[#6E625A]">
-            <span>Subtotal</span>
-            <span id="calc-subtotal" class="font-mono font-semibold text-borgona">$0</span>
-          </div>
-          <div id="calc-pack-row" class="hidden flex justify-between text-xs text-bijao font-semibold">
-            <span>Pack Familiar (-8%)</span>
-            <span id="calc-pack-discount" class="font-mono">-$0</span>
-          </div>
-          <div id="calc-bf-row" class="flex justify-between text-xs text-red-700 font-semibold">
-            <span>Black Friday (-6% extra)</span>
-            <span id="calc-bf-discount" class="font-mono">-$0</span>
-          </div>
-          <div class="flex justify-between text-xs text-[#6E625A]">
-            <span>Domicilio</span>
-            <span id="calc-shipping" class="font-mono font-semibold">Según zona</span>
-          </div>
-          <div class="flex justify-between items-baseline pt-2 border-t border-[#E6DCCF]">
-            <span class="font-semibold text-borgona">Total Estimado</span>
-            <span id="calc-total" class="font-mono text-2xl font-bold text-borgona">$0</span>
-          </div>
-        </div>
-
-        <!-- Aviso si supera 80 unds -->
-        <div id="calc-corp-hint" class="hidden p-3 rounded-2xl bg-borgona/5 border border-borgona/20 text-xs text-borgona">
-          <strong>¿Pides más de 80 unidades?</strong> También puedes ver tarifas mayoristas en <a href="./corporativos.html" class="underline font-bold">Clientes Corporativos</a>.
-        </div>
-
-        <!-- Botones de acción -->
-        <div class="flex flex-col gap-2.5">
-          <button type="button" onclick="addChecklistToCart()" class="w-full py-3.5 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-xs font-semibold uppercase tracking-[0.16em] shadow-md transition-all active:scale-95">
-            + Agregar Selección al Carrito
+          <button type="button" onclick="openCatalogLeadModal()" class="px-5 py-2.5 rounded-full bg-panela-400 text-ink-950 font-bold uppercase tracking-wider hover:bg-white transition">
+            ⬇ Descargar Catálogo PDF
           </button>
-          <a id="calc-wa-btn" href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-bijao hover:bg-[#223929] text-white text-xs font-bold uppercase tracking-[0.16em] shadow-md flex items-center justify-center gap-2 transition-all">
-            <span>Pedir esta Combinación por WhatsApp</span>
-          </a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CATÁLOGO PRINCIPAL -->
-  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-      <div>
-        <span class="text-[11px] uppercase tracking-[0.2em] text-dorado font-semibold">Selección Artesanal 2026</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-borgona mt-1">Catálogo por Unidades</h2>
-      </div>
-
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="setFilter('todos')" data-filter="todos" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-borgona text-white transition-all whitespace-nowrap">Todos (13)</button>
-        <button onclick="setFilter('navidad')" data-filter="navidad" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white border border-[#E2D8CA] text-[#5A4E47] hover:border-borgona transition-all whitespace-nowrap">Navidad & Novenas (7)</button>
-        <button onclick="setFilter('clasicos')" data-filter="clasicos" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white border border-[#E2D8CA] text-[#5A4E47] hover:border-borgona transition-all whitespace-nowrap">Clásicos de la Casa (6)</button>
-      </div>
-    </div>
-
-    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-    <div class="mt-14 rounded-3xl bg-borgona text-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-      <div class="space-y-2 max-w-xl">
-        <span class="text-[11px] uppercase tracking-[0.2em] text-champana font-semibold">Eventos & Empresas</span>
-        <h3 class="font-serif text-2xl sm:text-3xl font-semibold">¿Necesitas más de 80 o 100 unidades para tu empresa?</h3>
-        <p class="text-sm text-champana/85">Accede a tarifas preferenciales corporativas, facturación, programación anticipada y logística térmica garantizada.</p>
-      </div>
-      <a href="./corporativos.html" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-champana hover:bg-white text-borgonaOscuro text-xs font-bold uppercase tracking-[0.16em] transition-all">
-        Ir a Clientes Corporativos
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-[#E8E0D5] bg-white py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E625A]">
-      <div class="text-center sm:text-left">
-        <p class="font-serif font-bold text-base text-borgona">La Querendona Foods</p>
-        <p>Reconstruyendo el Sabor · Pereira & Dosquebradas, Risaralda</p>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
-        <a href="https://wa.me/573116488685" target="_blank" class="hover:text-borgona">WhatsApp +57 311 648 8685</a>
-        <span>·</span>
-        <a href="mailto:Comercial@laquerendonafoods.com" class="hover:text-borgona">Comercial@laquerendonafoods.com</a>
+        <a href="mailto:Comercial@laquerendonafoods.com" class="text-white/90 hover:text-panela-400 underline mt-1">Comercial@laquerendonafoods.com</a>
+        <a href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="text-panela-400 font-semibold hover:underline">
+          WhatsApp Compras: +57 311 648 8685 ↗
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL DE DETALLE -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#E6DCCF]">
-      <div class="relative aspect-[16/10] bg-crema overflow-hidden">
-        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
-        <div id="modal-soldout-overlay" class="hidden absolute inset-0 bg-borgonaOscuro/45 backdrop-blur-[1px] flex items-center justify-center">
-          <span class="px-6 py-2 rounded-full bg-borgona text-champana border-2 border-champana/80 text-sm font-bold uppercase tracking-[0.26em] shadow-xl">Agotado</span>
+  <!-- MODAL DE CAPTURA DE DATOS PARA DESCARGAR EL CATÁLOGO PDF -->
+  <div id="catalog-lead-modal" class="fixed inset-0 z-[110] bg-ink-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-[2rem] bg-white hairline-box p-6 sm:p-9 shadow-2xl relative">
+      <button type="button" onclick="closeCatalogLeadModal()" class="absolute top-5 right-5 px-3 py-1.5 rounded-full bg-alabaster hairline-box font-mono text-xs hover:bg-ink-950 hover:text-white transition">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-querendona-700 text-panela-400 flex items-center justify-center font-serif italic text-xl font-bold">
+          Q
         </div>
-        <button onclick="closeModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-borgona flex items-center justify-center shadow">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-        <span id="modal-badge" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-borgona/90 text-champana text-[10px] uppercase tracking-widest font-semibold"></span>
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-querendona-700 block">Catálogo Oficial Navidad 2026</span>
+          <h3 class="font-serif text-3xl text-ink-950 leading-none">Descarga Inmediata en PDF</h3>
+        </div>
       </div>
-      <div class="p-6 space-y-4">
-        <div class="flex items-start justify-between gap-4">
+
+      <p class="text-xs sm:text-sm text-ink-600 leading-relaxed mb-5">
+        Déjanos tus datos de contacto para iniciar la descarga directa de nuestro <strong>Catálogo Corporativo Navidad 2026</strong> y brindarte atención prioritaria en tus cotizaciones.
+      </p>
+
+      <form id="catalog-lead-form" onsubmit="submitCatalogLead(event)" class="space-y-3.5">
+        <div>
+          <label class="font-mono text-[11px] uppercase text-ink-600 block mb-1">Nombre Completo *</label>
+          <input id="lead-name" type="text" required placeholder="Ej. María Fernanda Gómez" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-box text-sm text-ink-950 focus:outline-none focus:border-querendona-700" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <p id="modal-code" class="font-mono text-[11px] text-dorado font-semibold"></p>
-            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-borgona leading-tight"></h3>
+            <label class="font-mono text-[11px] uppercase text-ink-600 block mb-1">Empresa o Entidad *</label>
+            <input id="lead-company" type="text" required placeholder="Nombre de tu empresa o Familia" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-box text-sm text-ink-950 focus:outline-none focus:border-querendona-700" />
           </div>
-          <div class="text-right shrink-0">
-            <p id="modal-price" class="font-mono text-xl font-bold text-borgona"></p>
-            <p id="modal-pack-price" class="font-mono text-[11px] text-bijao font-semibold"></p>
-            <p id="modal-bf-price" class="font-mono text-[11px] text-red-700 font-semibold"></p>
+          <div>
+            <label class="font-mono text-[11px] uppercase text-ink-600 block mb-1">WhatsApp / Celular *</label>
+            <input id="lead-phone" type="tel" required placeholder="Ej. 311 648 8685" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-box text-sm text-ink-950 focus:outline-none focus:border-querendona-700" />
           </div>
         </div>
-        <p id="modal-desc" class="text-sm text-[#5A4E47] leading-relaxed"></p>
-        <div id="modal-includes" class="bg-marfil rounded-2xl p-3.5 border border-[#EFE8DE] text-xs text-[#4A3F39]"></div>
-        <div class="flex items-center gap-3 pt-2">
-          <button id="modal-add-btn" class="flex-1 py-3.5 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all">
-            Agregar al Carrito
-          </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-mono text-[11px] uppercase text-ink-600 block mb-1">Correo Electrónico *</label>
+            <input id="lead-email" type="email" required placeholder="compras@empresa.com" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-box text-sm text-ink-950 focus:outline-none focus:border-querendona-700" />
+          </div>
+          <div>
+            <label class="font-mono text-[11px] uppercase text-ink-600 block mb-1">Cantidad Estimada</label>
+            <select id="lead-volume" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-box text-sm text-ink-950 focus:outline-none focus:border-querendona-700">
+              <option value="100 a 500 unidades (Escala 1)">100 a 500 unidades (Escala 1)</option>
+              <option value="501+ unidades (Escala 2 -4% Dto.)">501+ unidades (Escala 2 · -4%)</option>
+              <option value="Pedido Hogar / Familiar">Pedido Hogar / Familiar</option>
+            </select>
+          </div>
         </div>
+
+        <button id="lead-submit-btn" type="submit" class="w-full py-4 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-ink-950 transition shadow-lg mt-2">
+          ⬇ Registrar Datos y Descargar Catálogo PDF Ahora
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Carrito Lateral -->
+  <div id="cart-drawer" class="fixed inset-0 z-[95] bg-ink-950/40 backdrop-blur-sm hidden justify-end">
+    <div class="w-full max-w-md bg-white h-full hairline-box p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 hairline-b">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-querendona-700">Resumen de Solicitud</span>
+            <h3 class="font-serif text-3xl text-ink-950">Tu Pedido La Querendona</h3>
+          </div>
+          <button type="button" onclick="toggleCartDrawer()" class="px-3 py-1.5 rounded-full bg-alabaster hairline-box font-mono text-xs">Cerrar ✕</button>
+        </div>
+        <div id="cart-items-list" class="divide-y divide-stoneborder my-4"></div>
+      </div>
+
+      <div class="pt-4 hairline-t space-y-4">
+        <div class="p-4 rounded-2xl bg-alabaster hairline-box space-y-1.5">
+          <div class="flex justify-between text-xs text-ink-600">
+            <span>Cantidad Total:</span>
+            <span id="cart-total-units" class="font-mono font-semibold text-ink-950">0 unidades</span>
+          </div>
+          <div class="flex justify-between items-center pt-1.5 hairline-t">
+            <span class="text-xs font-semibold text-ink-950">Total Estimado:</span>
+            <span id="cart-total-price" class="font-serif text-2xl font-bold text-querendona-700">$0 COP</span>
+          </div>
+        </div>
+        <a id="wa-checkout-link" href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-4 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider hover:bg-ink-950 transition shadow-md">
+          Enviar Solicitud a WhatsApp (+57 311 648 8685) ↗
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- CARRITO DESLIZABLE -->
-  <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden"></div>
-  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="px-6 py-5 border-b border-[#EFE8DE] flex items-center justify-between bg-marfil">
-      <div>
-        <h3 class="font-serif text-2xl font-semibold text-borgona">Tu Pedido</h3>
-        <p class="text-[11px] text-[#7A6D64]">Despacho directo por WhatsApp</p>
-      </div>
-      <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-white border border-[#E6DCCF] flex items-center justify-center text-borgona hover:bg-crema">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="px-6 py-3.5 bg-crema/60 border-b border-[#EFE8DE] space-y-2.5 text-xs">
-      <div>
-        <div class="flex justify-between mb-1">
-          <span id="pack-progress-text" class="font-medium text-borgona">Agrega 50 unds para activar -8%</span>
-          <span id="pack-progress-count" class="font-mono font-semibold text-borgona">0/50</span>
-        </div>
-        <div class="w-full h-1.5 bg-[#E6DCCF] rounded-full overflow-hidden">
-          <div id="pack-progress-bar" class="h-full bg-bijao transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-      <div>
-        <div class="flex justify-between mb-1">
-          <span id="shipping-progress-text" class="font-medium text-[#5A4E47]">Envío gratis desde $300.000</span>
-          <span id="shipping-progress-pct" class="font-mono font-semibold text-dorado">0%</span>
-        </div>
-        <div class="w-full h-1.5 bg-[#E6DCCF] rounded-full overflow-hidden">
-          <div id="shipping-progress-bar" class="h-full bg-dorado transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="corp-bridge-alert" class="hidden mx-6 mt-3 p-3 rounded-2xl bg-borgona/5 border border-borgona/20 text-xs text-borgona">
-      <strong>¡Superas 80 unidades!</strong> Puedes cotizar con tarifa mayorista en <a href="./corporativos.html" class="underline font-bold">Clientes Corporativos</a>.
-    </div>
-
-    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-3"></div>
-
-    <div class="p-6 border-t border-[#EFE8DE] bg-marfil space-y-3">
-      <div class="space-y-1.5 text-sm">
-        <div class="flex justify-between text-[#6E625A]">
-          <span>Subtotal (<span id="cart-total-units">0</span> unds)</span>
-          <span id="cart-subtotal" class="font-mono">$0</span>
-        </div>
-        <div id="cart-discount-row" class="hidden flex justify-between text-bijao font-semibold">
-          <span>Pack Familiar (-8%)</span>
-          <span id="cart-discount" class="font-mono">-$0</span>
-        </div>
-        <div id="cart-bf-row" class="hidden flex justify-between text-red-700 font-semibold">
-          <span>Black Friday (-6% extra)</span>
-          <span id="cart-bf-discount" class="font-mono">-$0</span>
-        </div>
-        <div class="flex justify-between text-xs text-[#6E625A]">
-          <span>Domicilio (Pereira/Dosquebradas)</span>
-          <span id="cart-shipping" class="font-mono font-semibold">Por confirmar</span>
-        </div>
-        <div class="flex justify-between items-baseline pt-2 border-t border-[#E6DCCF]">
-          <span class="font-semibold text-borgona">Total a Pagar</span>
-          <span id="cart-total" class="font-mono text-2xl font-bold text-borgona">$0</span>
-        </div>
-      </div>
-
-      <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-full bg-bijao hover:bg-[#223929] text-white text-xs font-bold uppercase tracking-[0.16em] shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95">
-        <span>Pedir por WhatsApp</span>
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.734-.641-3.047-1.312-5.031-4.391-5.188-4.594-.156-.203-1.234-1.641-1.234-3.141s.781-2.234 1.062-2.531c.281-.297.609-.375.812-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.312.516-.156.172-.328.391-.469.516-.156.141-.312.297-.141.594.172.297.766 1.266 1.656 2.062 1.141 1.016 2.109 1.328 2.406 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.688-.156.281.094 1.781.844 2.094 1 .312.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
-      </button>
-    </div>
-  </aside>
-
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN BLACK FRIDAY (Cambia a false la próxima semana para apagarlo)
-    // =========================================================================
-    const BLACK_FRIDAY_ACTIVE = true;
-    const BLACK_FRIDAY_RATE = 0.06;
-    const BLACK_FRIDAY_END = new Date('2026-11-29T23:59:59-05:00').getTime();
+    const NOCHEBUENA_TARGET = new Date('2026-12-24T20:00:00-05:00').getTime();
 
-    // Reglas comerciales configurables
-    const PACK_THRESHOLD = 50;
-    const PACK_DISCOUNT = 0.08;
-    const FREE_SHIPPING_THRESHOLD = 300000;
-
-    function initBlackFridayUI() {
-      const stickyBar = document.getElementById('bf-sticky-bar');
-      const heroBanner = document.getElementById('bf-hero-banner');
-      const heroNote = document.getElementById('bf-hero-note');
-      const plannerPill = document.getElementById('planner-bf-pill');
-      const calcBfRow = document.getElementById('calc-bf-row');
-
-      if (!BLACK_FRIDAY_ACTIVE) {
-        [stickyBar, heroBanner, heroNote, plannerPill, calcBfRow].forEach(el => el && el.classList.add('hidden'));
-        return;
-      }
-
-      function tickCountdown() {
-        const diff = Math.max(0, BLACK_FRIDAY_END - Date.now());
+    function initNavidadCountdown() {
+      function tick() {
+        const diff = Math.max(0, NOCHEBUENA_TARGET - Date.now());
         const d = Math.floor(diff / (1000 * 60 * 60 * 24));
         const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
         const m = Math.floor((diff / (1000 * 60)) % 60);
         const s = Math.floor((diff / 1000) % 60);
-        const txt = `${String(d).padStart(2, '0')}d : ${String(h).padStart(2, '0')}h : ${String(m).padStart(2, '0')}m : ${String(s).padStart(2, '0')}s`;
-        document.querySelectorAll('.bf-countdown-val').forEach(el => { el.textContent = txt; });
+        const el = document.getElementById('navidad-countdown-top');
+        if (el) {
+          el.textContent = `${String(d).padStart(2, '0')}d:${String(h).padStart(2, '0')}h:${String(m).padStart(2, '0')}m:${String(s).padStart(2, '0')}s`;
+        }
       }
-      tickCountdown();
-      setInterval(tickCountdown, 1000);
+      tick();
+      setInterval(tick, 1000);
     }
 
-    const IMAGE_CONFIG = {
-      "REF-01": "./ref-01.JPG",
-      "REF-02": "./ref-02.JPG",
-      "REF-03": "./ref-03.JPG",
-      "REF-04": "./ref-04.JPG",
-      "REF-05": "./ref-05.JPG",
-      "REF-06": "./ref-06.JPG",
-      "REF-07": "./ref-07.JPG",
-      "CLA-01": "./lq-02.JPG",
-      "CLA-02": "./natilla-bandeja.JPG",
-      "CLA-03": "./bunuelos-kraft.JPG",
-      "CLA-04": "./lq-04.JPG",
-      "CLA-05": "./lq-05.JPG",
-      "CLA-06": "./lq-03.JPG"
-    };
+    // Lluvia de regalos navideños (borgoña, dorado, marfil, bijao) en toda la página
+    (function initNavidadGifts() {
+      const canvas = document.getElementById('navidad-gifts-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    function getFallbackSVG(title) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450' viewBox='0 0 600 450'>
-        <rect width='600' height='450' fill='#F4EFE6'/>
-        <rect x='24' y='24' width='552' height='402' rx='18' fill='none' stroke='#C59B27' stroke-width='1.5' stroke-opacity='0.5'/>
-        <text x='300' y='215' text-anchor='middle' font-family='Georgia, serif' font-size='26' fill='#4A121A' font-style='italic'>La Querendona Foods</text>
-        <text x='300' y='250' text-anchor='middle' font-family='sans-serif' font-size='14' fill='#7A6D64'>${title}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      let width = 0, height = 0, gifts = [];
+      const themes = [
+        { body: '#6E1A26', lid: '#8A2232', ribbon: '#E5BE52' },
+        { body: '#C59B27', lid: '#DFB848', ribbon: '#FAF8F5' },
+        { body: '#F4EFE6', lid: '#FAF8F5', ribbon: '#C59B27' },
+        { body: '#2D4A36', lid: '#3A5E46', ribbon: '#E5BE52' }
+      ];
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createGift(randomY = true) {
+        const size = Math.random() * 10 + 14;
+        const theme = themes[Math.floor(Math.random() * themes.length)];
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -size - Math.random() * 140,
+          size,
+          speedY: Math.random() * 0.65 + 0.45,
+          swayAmp: Math.random() * 14 + 6,
+          swayFreq: Math.random() * 0.012 + 0.006,
+          phase: Math.random() * Math.PI * 2,
+          angle: (Math.random() - 0.5) * 0.35,
+          spin: (Math.random() - 0.5) * 0.006,
+          opacity: Math.random() * 0.25 + 0.35,
+          theme
+        };
+      }
+
+      function drawGift(g) {
+        ctx.save();
+        const swayX = g.x + Math.sin(g.y * g.swayFreq + g.phase) * g.swayAmp;
+        ctx.translate(swayX, g.y);
+        ctx.rotate(g.angle);
+        ctx.globalAlpha = g.opacity;
+
+        const s = g.size;
+        const half = s / 2;
+        const lidH = s * 0.26;
+        const ribW = Math.max(2, s * 0.14);
+
+        ctx.fillStyle = g.theme.body;
+        ctx.fillRect(-half, -half + lidH * 0.6, s, s - lidH * 0.6);
+
+        ctx.fillStyle = g.theme.lid;
+        ctx.fillRect(-half - 1, -half, s + 2, lidH);
+
+        ctx.fillStyle = g.theme.ribbon;
+        ctx.fillRect(-ribW / 2, -half, ribW, s);
+        ctx.fillRect(-half - 1, -half + lidH * 0.35, s + 2, ribW * 0.85);
+
+        ctx.strokeStyle = g.theme.ribbon;
+        ctx.lineWidth = Math.max(1.5, s * 0.08);
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.16, -half - lidH * 0.25, s * 0.16, lidH * 0.32, -0.35, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(s * 0.16, -half - lidH * 0.25, s * 0.16, lidH * 0.32, 0.35, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function initPool() {
+        const count = width < 640 ? 8 : 14;
+        gifts = Array.from({ length: count }, () => createGift(true));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < gifts.length; i++) {
+          const g = gifts[i];
+          g.y += g.speedY;
+          g.angle += g.spin;
+          drawGift(g);
+          if (g.y > height + g.size * 2) gifts[i] = createGift(false);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      initPool();
+      animate();
+      window.addEventListener('resize', () => { resize(); initPool(); });
+    })();
+
+    function enterExperience() {
+      const pre = document.getElementById('brand-preloader');
+      if (pre) {
+        pre.classList.add('curtain-up');
+        setTimeout(() => pre.classList.add('hidden'), 900);
+      }
+    }
+    setTimeout(() => {
+      const f = document.getElementById('preloader-fill');
+      if (f) f.style.width = '100%';
+    }, 80);
+    setTimeout(() => {
+      const p = document.getElementById('brand-preloader');
+      if (p && !p.classList.contains('curtain-up')) enterExperience();
+    }, 1800);
+
+    try {
+      const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.hero-anim', { y: 24, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out', delay: 0.25 });
+      }
+    } catch (e) {}
+
+    function tiltCard3D(e, el) {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(900px) rotateY(${(x * 6).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg) translateY(-4px)`;
+    }
+    function resetCard3D(el) {
+      el.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
     }
 
-    // REF-02 actualizado a $8.200 (Pack 50+: $7.544) · REF-01 y REF-04 agotados
-    const PRODUCTS = [
-      // NAVIDAD & NOVENAS 2026
-      { id: "REF-01", soldOut: true,  category: "navidad", badge: "Favorito Novenas", name: "Cono Gourmet Novena", price: 7600, shortDesc: "3 buñuelos artesanales de 15 g + 45 g de natilla con mora y coco en cono gourmet.", includes: "Incluye: 3 buñuelos (15 g c/u), porción de 45 g de natilla artesanal con mora y coco, y empaque cono gourmet." },
-      { id: "REF-02", soldOut: false, category: "navidad", badge: "Antojo Rápido", name: "Tamal Antojito", price: 8200, shortDesc: "1 Tamal Antojito tradicional acompañado de 1 buñuelo artesanal de 15 g.", includes: "Incluye: 1 Tamal Antojito tradicional, 1 buñuelo artesanal (15 g) y empaque individual." },
-      { id: "REF-03", soldOut: false, category: "navidad", badge: "Edición Pesebre", name: "Cajita Tradición Pesebre", price: 8600, shortDesc: "3 buñuelos artesanales de 15 g + 60 g de natilla con mora y coco en cajita de regalo.", includes: "Incluye: 3 buñuelos (15 g c/u), 60 g de natilla artesanal con mora y coco, y cajita temática Pesebre." },
-      { id: "REF-04", soldOut: true,  category: "navidad", badge: "Día de Velitas", name: "Cajita Farolito Día de Velitas", price: 11600, shortDesc: "3 buñuelos de 15 g + 60 g de natilla en cajita farolito con vela LED incluida.", includes: "Incluye: 3 buñuelos (15 g c/u), 60 g de natilla artesanal, cajita farolito iluminable y vela LED." },
-      { id: "REF-05", soldOut: false, category: "navidad", badge: "Caja Térmica", name: "Tamal Mini Personal", price: 12700, shortDesc: "1 Tamal Mini Personal de receta tradicional servido en caja térmica conservadora.", includes: "Incluye: 1 Tamal Mini Personal en hoja de bijao y caja térmica para mantener temperatura." },
-      { id: "REF-06", soldOut: false, category: "navidad", badge: "Más Completo", name: "Combo Trío Tradición 3 en 1", price: 13100, shortDesc: "1 Tamal Antojito + 2 buñuelos de 15 g + 60 g de natilla en caja térmica.", includes: "Incluye: 1 Tamal Antojito, 2 buñuelos (15 g c/u), 60 g de natilla artesanal y caja térmica." },
-      { id: "REF-07", soldOut: false, category: "navidad", badge: "Nuevo · Sellado", name: "Domo Natilla, Mora & Buñuelos", price: 7600, shortDesc: "Natilla artesanal en domo sellado con 2 buñuelitos de 15 g y vasito independiente de mermelada de mora.", includes: "Incluye: Porción individual de natilla tradicional, 2 buñuelos artesanales (15 g c/u), vasito de mermelada de mora y doble sello de seguridad La Querendona." },
-
-      // CLÁSICOS DE LA CASA
-      { id: "CLA-01", soldOut: false, category: "clasicos", badge: "Receta de Casa", name: "Tamal Tradicional (500 g)", price: 17500, shortDesc: "Tamal colombiano completo en hoja de bijao, jugoso y empacado al vacío listo para calentar.", includes: "Presentación: 500 g empacado al vacío. Conservación en refrigeración o congelación." },
-      { id: "CLA-02", soldOut: false, category: "clasicos", badge: "Para Compartir", name: "Bandeja Familiar de Natilla (500 g)", price: 16500, shortDesc: "Natilla artesanal cremosa con dulce de mora en práctico empaque de aluminio, rinde 6 a 8 porciones.", includes: "Presentación: Bandeja práctica de aluminio sellada de 500 g con dulce artesanal de mora." },
-      { id: "CLA-03", soldOut: false, category: "clasicos", badge: "Crocantes", name: "Docena de Buñuelos Artesanales", price: 21900, shortDesc: "12 buñuelos medianos (35 g c/u) con queso costeño y dorado parejo en bolsa kraft.", includes: "Presentación: Bolsa de papel kraft sellada con 12 buñuelos recién hechos." },
-      { id: "CLA-04", soldOut: false, category: "clasicos", badge: "Gourmet", name: "Mantequilla de Ajo Artesanal (200 g)", price: 13900, shortDesc: "Mantequilla batida con ajo rostizado y hierbas finas, ideal para pan y carnes.", includes: "Presentación: Frasco/envase de 200 g refrigerado." },
-      { id: "CLA-05", soldOut: false, category: "clasicos", badge: "Fresco del Día", name: "Guacamole de la Casa (250 g)", price: 11500, shortDesc: "Aguacate Hass machacado al momento con cilantro, cebolla roja y toque cítrico.", includes: "Presentación: Envase hermético de 250 g." },
-      { id: "CLA-06", soldOut: false, category: "clasicos", badge: "Tradición Paisa", name: "Fiambre en Hoja de Bijao", price: 24900, shortDesc: "Fiambre tradicional envuelto en hoja de bijao con arroz, carnes, huevo, plátano y arepa.", includes: "Presentación: Porción generosa envuelta en hoja natural de bijao." }
+    const CORPORATE_REFS = [
+      {
+        sku: 'REF-01',
+        soldOut: true,
+        shortName: 'Cono Gourmet Novena',
+        name: 'Producto 1 (REF-01): Cono Gourmet Novena',
+        specs: '3 Buñuelos (45 g) + Natilla (45 g) + Cucharita de madera.',
+        scale1Price: 5900,
+        scale2Price: 5664,
+        img: 'ref-01.JPG'
+      },
+      {
+        sku: 'REF-02',
+        soldOut: false,
+        shortName: 'Tamal Antojito Caliente',
+        name: 'Producto 2 (REF-02): Tamal Antojito (Se Entrega Caliente)',
+        specs: 'Tamal caliente (150 g) + 1 Buñuelo (15 g) + Tenedor de madera.',
+        scale1Price: 6500,
+        scale2Price: 6240,
+        img: 'ref-02.JPG'
+      },
+      {
+        sku: 'REF-03',
+        soldOut: false,
+        shortName: 'Cajita Tradición Pesebre',
+        name: 'Producto 3 (REF-03): Cajita Tradición Pesebre',
+        specs: '3 Buñuelos (45 g) + Natilla (60 g) + Cucharita de madera.',
+        scale1Price: 6500,
+        scale2Price: 6240,
+        img: 'ref-03.JPG'
+      },
+      {
+        sku: 'REF-04',
+        soldOut: true,
+        shortName: 'Cajita Farolito Día de Velitas',
+        name: 'Producto 4 (REF-04): Cajita Farolito Día de Velitas (Vela LED)',
+        specs: '3 Buñuelos (45 g) + Natilla (60 g) + Cucharita + Vela LED incluida.',
+        scale1Price: 8850,
+        scale2Price: 8500,
+        img: 'ref-04.JPG'
+      },
+      {
+        sku: 'REF-05',
+        soldOut: false,
+        shortName: 'Tamal Mini Personal Caliente',
+        name: 'Producto 5 (REF-05): Tamal Mini Personal Caliente',
+        specs: 'Tamal caliente + Tenedor de madera.',
+        scale1Price: 9800,
+        scale2Price: 9408,
+        img: 'ref-05.JPG'
+      },
+      {
+        sku: 'REF-06',
+        soldOut: false,
+        shortName: 'Combo Trío Tradición 3 en 1',
+        name: 'Producto 6 (REF-06): Combo Trío Tradición 3 en 1',
+        specs: 'Tamal Antojito (150 g) + 2 Buñuelos (15 g c/u) + Natilla (60 g) + Tenedor de madera.',
+        scale1Price: 10000,
+        scale2Price: 9600,
+        img: 'ref-06.JPG'
+      },
+      {
+        sku: 'REF-07',
+        soldOut: false,
+        isNew: true,
+        shortName: 'Domo Natilla, Mora &amp; Buñuelos',
+        name: 'Producto 7 (REF-07): Domo Natilla, Mora &amp; Buñuelos',
+        specs: 'Natilla artesanal en domo sellado + 2 buñuelitos (15 g c/u) + vasito independiente de mermelada de mora y sello de seguridad.',
+        scale1Price: 6700,
+        scale2Price: 6432,
+        img: 'ref-07.JPG'
+      }
     ];
 
-    let activeFilter = "todos";
-    let checklistTab = "navidad";
+    const PERMANENT_SKUS = [
+      { sku: 'LQ-01', soldOut: false, shortName: 'Pack ×3 Tamales al Vacío', name: 'Pack ×3 Tamales al Vacío', specs: '3 tamales pereiranos en hoja de bijao empacados al vacío listos en 8 minutos.', scale1Price: 28000, scale2Price: 28000, img: 'lq-01.JPG' },
+      { sku: 'LQ-02', soldOut: false, shortName: 'Tamal Individual Caliente', name: 'Tamal Individual Caliente', specs: 'Tamal pereirano tradicional recién salido de vaporera.', scale1Price: 16000, scale2Price: 16000, img: 'lq-02.JPG' },
+      { sku: 'LQ-03', soldOut: false, shortName: 'Fiambre Tradicional en Hoja', name: 'Fiambre Tradicional en Hoja', specs: 'Auténtico fiambre montañero en hoja de bijao con arroz blanco, carne en hogao, mazorca, yuca y papa.', scale1Price: 25000, scale2Price: 25000, img: 'lq-03.JPG' },
+      { sku: 'LQ-04', soldOut: false, shortName: 'Mantequilla Artesanal 250 g', name: 'Mantequilla Artesanal 250 g', specs: 'Tarrina de 250 g de mantequilla batida artesanalmente.', scale1Price: 14000, scale2Price: 14000, img: 'lq-04.JPG' },
+      { sku: 'LQ-05', soldOut: false, shortName: 'Guacamole Rústico 250 g', name: 'Guacamole Rústico 250 g', specs: 'Aguacate Hass del Eje Cafetero en textura rústica.', scale1Price: 12000, scale2Price: 12000, img: 'lq-05.JPG' },
+      { sku: 'LQ-06', soldOut: false, shortName: 'Pan Aliñado (Don Gerardo)', name: 'Pan Aliñado (Don Gerardo)', specs: 'Horneado artesanal en colaboración con Panadería Don Gerardo.', scale1Price: 12000, scale2Price: 12000, img: 'lq-06.JPG' }
+    ];
+
+    const ALL_PRODUCTS = [...CORPORATE_REFS, ...PERMANENT_SKUS];
+    let currentCorporateScale = 1;
+    let cart = {};
+
     let checklistState = {
-      "REF-07": { checked: true, qty: 6 },
-      "REF-03": { checked: true, qty: 4 }
+      'REF-07': { checked: true, qty: 100 },
+      'REF-03': { checked: true, qty: 100 }
     };
-    let cart = JSON.parse(localStorage.getItem("lq_unidades_cart_v2") || "{}");
 
-    PRODUCTS.forEach(p => { if (p.soldOut && cart[p.id]) delete cart[p.id]; });
-    localStorage.setItem("lq_unidades_cart_v2", JSON.stringify(cart));
+    function formatCOP(n) {
+      return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' COP';
+    }
 
-    const COP = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
-    const fmt = (n) => COP.format(Math.round(n));
+    function formatShortCOP(n) {
+      return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
 
-    // =========================================================================
-    // COTIZADOR RÁPIDO CON CHECKLIST MULTIPRODUCTO
-    // =========================================================================
-    function setChecklistTab(tab) {
-      checklistTab = tab;
-      document.querySelectorAll(".ctab-btn").forEach(btn => {
-        const active = btn.dataset.ctab === tab;
-        btn.className = active
-          ? "ctab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-borgona text-white transition whitespace-nowrap"
-          : "ctab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-marfil border border-[#E6DCCF] text-[#5A4E47] hover:border-borgona transition whitespace-nowrap";
+    function setCorporateScale(scale) {
+      currentCorporateScale = scale;
+      document.getElementById('scale-btn-1').className = scale === 1
+        ? 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider bg-querendona-700 text-white transition'
+        : 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
+      document.getElementById('scale-btn-2').className = scale === 2
+        ? 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider bg-querendona-700 text-white transition'
+        : 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
+      renderCatalogs();
+    }
+
+    function renderCatalogs() {
+      const corpGrid = document.getElementById('corporate-catalog-grid');
+      if (corpGrid) {
+        corpGrid.innerHTML = CORPORATE_REFS.map(item => {
+          const activePrice = currentCorporateScale === 2 ? item.scale2Price : item.scale1Price;
+          const isSoldOut = !!item.soldOut;
+          return `
+            <article class="${isSoldOut ? 'opacity-85' : 'luxury-card'} rounded-3xl bg-white hairline-box overflow-hidden flex flex-col justify-between" ${isSoldOut ? '' : 'onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)"'}>
+              <div>
+                <div class="aspect-[4/5] overflow-hidden bg-alabaster relative">
+                  <img src="${item.img}" alt="${item.name}" onerror="tryNextExt(this)" class="w-full h-full object-cover ${isSoldOut ? 'grayscale-[45%] brightness-75' : ''}" />
+                  ${isSoldOut ? `
+                    <div class="absolute inset-0 bg-querendona-700/35 flex items-center justify-center p-4">
+                      <div class="px-6 py-2.5 rounded-full bg-querendona-700 text-panela-400 border-2 border-panela-400/90 shadow-xl font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.26em]">
+                        Agotado
+                      </div>
+                    </div>
+                  ` : ''}
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full ${isSoldOut ? 'bg-querendona-700 text-panela-400' : (item.isNew ? 'bg-bijao-700 text-white' : 'bg-white/95 text-querendona-700')} font-mono text-[10px] uppercase font-bold shadow-sm">
+                    ${isSoldOut ? item.sku + ' · AGOTADO' : (item.isNew ? item.sku + ' · NUEVO' : item.sku)}
+                  </span>
+                  <span class="absolute bottom-3 right-3 px-4 py-1.5 rounded-full ${isSoldOut ? 'bg-ink-600 line-through' : 'bg-querendona-700'} text-white font-mono text-xs font-semibold shadow-md">
+                    ${formatCOP(activePrice)}
+                  </span>
+                </div>
+                <div class="p-6 pb-3">
+                  <h3 class="font-serif text-2xl text-ink-950 leading-snug">${item.name}</h3>
+                  <p class="text-xs text-ink-600 mt-2 leading-relaxed"><strong>Especificación:</strong> ${item.specs}</p>
+                  <div class="mt-3 pt-3 hairline-t font-mono text-[11px] text-ink-600 space-y-1">
+                    ${isSoldOut ? `
+                      <div class="text-querendona-700 font-semibold">• Temporalmente sin existencias</div>
+                    ` : `
+                      <div>• Escala 1 (100 a 500 unds): <strong>${formatCOP(item.scale1Price)}</strong></div>
+                      <div class="text-bijao-700">• Escala 2 (501+ unds, -4% Dto.): <strong>${formatCOP(item.scale2Price)}</strong></div>
+                    `}
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-3 flex flex-col gap-2">
+                ${isSoldOut ? `
+                  <button type="button" disabled class="w-full py-3 rounded-full bg-stoneborder text-ink-600 font-mono text-xs uppercase tracking-wider font-bold cursor-not-allowed">
+                    Producto Agotado
+                  </button>
+                ` : `
+                  <button type="button" onclick="addToCart('${item.sku}', 100)" class="w-full py-3 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider hover:bg-ink-950 transition">
+                    + Agregar 100 Unidades al Pedido
+                  </button>
+                  <a href="https://wa.me/573116488685?text=${encodeURIComponent('Hola La Querendona Foods, quiero solicitar cotización navideña de ' + item.name)}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-full bg-alabaster hairline-box text-center text-ink-950 font-mono text-[11px] uppercase hover:border-ink-950 transition">
+                    📲 Solicitar ${item.sku} por WhatsApp
+                  </a>
+                `}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const tableBody = document.getElementById('corporate-price-table');
+      if (tableBody) {
+        tableBody.innerHTML = CORPORATE_REFS.map(item => {
+          const isSoldOut = !!item.soldOut;
+          return `
+            <tr class="${isSoldOut ? 'bg-alabaster/60 opacity-70' : 'hover:bg-alabaster/40 transition-colors'}">
+              <td class="py-3 pr-3">
+                <div class="flex items-center gap-3">
+                  <img
+                    src="${item.img}"
+                    alt="${item.shortName}"
+                    onerror="tryNextExt(this)"
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-stoneborder shrink-0 ${isSoldOut ? 'grayscale' : ''}"
+                  />
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-mono text-[10px] font-bold ${isSoldOut ? 'text-ink-400' : 'text-querendona-700'}">${item.sku}</span>
+                      ${isSoldOut ? '<span class="px-1.5 py-0.5 rounded-full bg-querendona-700 text-panela-400 font-mono text-[8px] uppercase tracking-wider">Agotado</span>' : ''}
+                      ${item.isNew ? '<span class="px-1.5 py-0.5 rounded-full bg-bijao-700 text-white font-mono text-[8px] uppercase tracking-wider">Nuevo</span>' : ''}
+                    </div>
+                    <span class="font-serif text-lg sm:text-xl ${isSoldOut ? 'text-ink-600' : 'text-ink-950'} font-semibold leading-tight block">
+                      ${item.shortName}
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-2 text-right font-mono whitespace-nowrap ${isSoldOut ? 'line-through text-ink-400' : 'font-semibold text-ink-950'}">
+                ${formatShortCOP(item.scale1Price)}
+              </td>
+              <td class="py-3 pl-2 text-right font-mono whitespace-nowrap ${isSoldOut ? 'line-through text-ink-400' : 'font-bold text-bijao-700'}">
+                ${formatShortCOP(item.scale2Price)}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const permGrid = document.getElementById('permanent-catalog-grid');
+      if (permGrid) {
+        permGrid.innerHTML = PERMANENT_SKUS.map(item => `
+          <article class="luxury-card rounded-3xl bg-alabaster/70 hairline-box overflow-hidden flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
+            <div>
+              <div class="aspect-[16/11] overflow-hidden bg-white relative">
+                <img src="${item.img}" alt="${item.name}" onerror="tryNextExt(this)" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 right-3 px-3.5 py-1 rounded-full bg-ink-950 text-white font-mono text-xs font-semibold">
+                  ${formatCOP(item.scale1Price)}
+                </span>
+              </div>
+              <div class="p-6 pb-2">
+                <h3 class="font-serif text-2xl text-ink-950">${item.name}</h3>
+                <p class="text-xs text-ink-600 mt-2 leading-relaxed">${item.specs}</p>
+              </div>
+            </div>
+            <div class="p-6 pt-4">
+              <button type="button" onclick="addToCart('${item.sku}', 1)" class="w-full py-2.5 rounded-full bg-ink-950 text-white font-mono text-xs uppercase tracking-wider hover:bg-querendona-700 transition">
+                + Agregar a mi Pedido
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-products');
+      if (!container) return;
+
+      let combinedUnits = 0;
+      CORPORATE_REFS.forEach(item => {
+        const st = checklistState[item.sku];
+        if (!item.soldOut && st && st.checked && st.qty > 0) combinedUnits += st.qty;
       });
+      const isScale2 = combinedUnits >= 501;
+
+      container.innerHTML = CORPORATE_REFS.map(item => {
+        const isSoldOut = !!item.soldOut;
+        const st = checklistState[item.sku] || { checked: false, qty: 100 };
+        const active = !isSoldOut && st.checked;
+        const unitPrice = isScale2 ? item.scale2Price : item.scale1Price;
+
+        return `
+          <div class="p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isSoldOut ? 'bg-alabaster/60 border-stoneborder opacity-65' : (active ? 'bg-querendona-100/40 border-querendona-700 shadow-xs' : 'bg-white border-stoneborder hover:border-ink-400')}">
+            <label class="flex items-center gap-3 flex-1 min-w-0 ${isSoldOut ? 'cursor-not-allowed' : 'cursor-pointer'}">
+              <input
+                type="checkbox"
+                ${active ? 'checked' : ''}
+                ${isSoldOut ? 'disabled' : ''}
+                onchange="toggleChecklistItem('${item.sku}', this.checked)"
+                class="w-5 h-5 accent-querendona-700 rounded cursor-pointer shrink-0"
+              />
+              <img src="${item.img}" alt="${item.shortName}" onerror="tryNextExt(this)" class="w-12 h-12 rounded-xl object-cover shrink-0 ${isSoldOut ? 'grayscale' : ''}" />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-bold text-querendona-700">${item.sku}</span>
+                  ${isSoldOut ? '<span class="px-2 py-0.5 rounded-full bg-querendona-700 text-panela-400 font-mono text-[9px] uppercase">Agotado</span>' : ''}
+                  ${item.isNew ? '<span class="px-2 py-0.5 rounded-full bg-bijao-700 text-white font-mono text-[9px] uppercase">Nuevo</span>' : ''}
+                </div>
+                <p class="font-serif text-lg sm:text-xl text-ink-950 leading-tight truncate">${item.shortName}</p>
+                <p class="font-mono text-[11px] text-ink-600">${formatCOP(unitPrice)} c/u ${isScale2 && !isSoldOut ? '<span class="text-bijao-700 font-bold">(Escala 2)</span>' : ''}</p>
+              </div>
+            </label>
+
+            ${isSoldOut ? `
+              <span class="font-mono text-[11px] text-ink-400 uppercase px-3">Sin stock</span>
+            ` : `
+              <div class="flex items-center justify-between sm:justify-end gap-2 ${active ? '' : 'opacity-40 pointer-events-none'}">
+                <div class="inline-flex items-center bg-white border border-stoneborder rounded-full p-1">
+                  <button type="button" onclick="adjustChecklistQty('${item.sku}', -25)" class="w-7 h-7 rounded-full hover:bg-alabaster font-mono text-xs font-bold text-ink-800">−</button>
+                  <input
+                    type="number"
+                    min="10"
+                    step="10"
+                    value="${st.qty}"
+                    onchange="setChecklistQty('${item.sku}', this.value)"
+                    class="w-14 text-center font-mono text-xs font-bold text-ink-950 focus:outline-none bg-transparent"
+                  />
+                  <button type="button" onclick="adjustChecklistQty('${item.sku}', 25)" class="w-7 h-7 rounded-full bg-querendona-700 text-white font-mono text-xs font-bold">+</button>
+                </div>
+                <span class="font-mono text-xs font-bold text-querendona-700 min-w-[84px] text-right">
+                  ${active ? formatCOP(unitPrice * st.qty) : '$0'}
+                </span>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      updateChecklistSummary();
+    }
+
+    function toggleChecklistItem(sku, isChecked) {
+      if (!checklistState[sku]) checklistState[sku] = { checked: isChecked, qty: 100 };
+      else checklistState[sku].checked = isChecked;
+      if (isChecked && (!checklistState[sku].qty || checklistState[sku].qty < 10)) checklistState[sku].qty = 100;
       renderChecklist();
     }
 
-    function applyPreset(preset) {
-      if (preset === "antojo") {
-        checklistState = { "REF-07": { checked: true, qty: 4 }, "REF-02": { checked: true, qty: 2 } };
-        setChecklistTab("navidad");
-      } else if (preset === "novena") {
-        checklistState = { "REF-07": { checked: true, qty: 10 }, "REF-03": { checked: true, qty: 5 } };
-        setChecklistTab("navidad");
-      } else if (preset === "pack50") {
-        checklistState = { "REF-07": { checked: true, qty: 25 }, "REF-03": { checked: true, qty: 15 }, "REF-02": { checked: true, qty: 10 } };
-        setChecklistTab("navidad");
-      }
+    function adjustChecklistQty(sku, delta) {
+      if (!checklistState[sku]) checklistState[sku] = { checked: true, qty: 100 };
+      checklistState[sku].checked = true;
+      checklistState[sku].qty = Math.max(10, (checklistState[sku].qty || 0) + delta);
+      renderChecklist();
+    }
+
+    function setChecklistQty(sku, rawVal) {
+      const val = Math.max(10, parseInt(rawVal, 10) || 10);
+      if (!checklistState[sku]) checklistState[sku] = { checked: true, qty: val };
+      else checklistState[sku].qty = val;
+      renderChecklist();
     }
 
     function clearChecklist() {
@@ -624,451 +1384,227 @@
       renderChecklist();
     }
 
-    function toggleChecklistItem(id, checked) {
-      if (!checklistState[id]) checklistState[id] = { checked, qty: 1 };
-      else checklistState[id].checked = checked;
-      if (checked && (!checklistState[id].qty || checklistState[id].qty < 1)) checklistState[id].qty = 1;
-      renderChecklist();
-    }
-
-    function adjustChecklistQty(id, delta) {
-      if (!checklistState[id]) checklistState[id] = { checked: true, qty: 1 };
-      checklistState[id].checked = true;
-      const next = (checklistState[id].qty || 0) + delta;
-      if (next <= 0) {
-        checklistState[id].checked = false;
-        checklistState[id].qty = 1;
-      } else {
-        checklistState[id].qty = next;
-      }
-      renderChecklist();
-    }
-
-    function setChecklistQty(id, rawVal) {
-      const val = Math.max(1, parseInt(rawVal, 10) || 1);
-      if (!checklistState[id]) checklistState[id] = { checked: true, qty: val };
-      else { checklistState[id].checked = true; checklistState[id].qty = val; }
-      renderChecklist();
-    }
-
-    function renderChecklist() {
-      const container = document.getElementById("checklist-items");
-      if (!container) return;
-
-      const list = checklistTab === "todos" ? PRODUCTS : PRODUCTS.filter(p => p.category === checklistTab);
-
-      container.innerHTML = list.map(p => {
-        const isSoldOut = !!p.soldOut;
-        const st = checklistState[p.id] || { checked: false, qty: 1 };
-        const active = !isSoldOut && st.checked;
-        const imgSrc = IMAGE_CONFIG[p.id] || getFallbackSVG(p.name);
-
-        return `
-          <div class="p-3 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isSoldOut ? 'bg-marfil/60 border-[#EFE8DE] opacity-60' : (active ? 'bg-borgona/[0.04] border-borgona shadow-xs' : 'bg-white border-[#EFE8DE] hover:border-[#D4C7B8]')}">
-            <label class="flex items-center gap-3 flex-1 min-w-0 ${isSoldOut ? 'cursor-not-allowed' : 'cursor-pointer'}">
-              <input
-                type="checkbox"
-                ${active ? 'checked' : ''}
-                ${isSoldOut ? 'disabled' : ''}
-                onchange="toggleChecklistItem('${p.id}', this.checked)"
-                class="w-5 h-5 accent-[#4A121A] rounded cursor-pointer shrink-0"
-              />
-              <img src="${imgSrc}" alt="${p.name}" onerror="this.onerror=null; this.src='${getFallbackSVG(p.name)}';" class="w-12 h-12 rounded-xl object-cover border border-[#EFE8DE] shrink-0 ${isSoldOut ? 'grayscale' : ''}" />
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-mono text-[10px] font-bold text-dorado">${p.id}</span>
-                  ${isSoldOut ? '<span class="px-1.5 py-0.5 rounded-full bg-borgona text-champana font-mono text-[8px] uppercase">Agotado</span>' : ''}
-                </div>
-                <p class="font-serif text-lg font-semibold text-borgona leading-tight truncate">${p.name}</p>
-                <p class="font-mono text-[11px] text-[#6E625A]">${fmt(p.price)} c/u</p>
-              </div>
-            </label>
-
-            ${isSoldOut ? `
-              <span class="font-mono text-[10px] text-[#8A7D73] uppercase px-2">Sin stock</span>
-            ` : `
-              <div class="flex items-center justify-between sm:justify-end gap-2.5 ${active ? '' : 'opacity-40 pointer-events-none'}">
-                <div class="inline-flex items-center bg-marfil border border-[#DDD3C5] rounded-full p-0.5">
-                  <button type="button" onclick="adjustChecklistQty('${p.id}', -1)" class="w-7 h-7 rounded-full bg-white text-borgona font-bold hover:bg-crema">−</button>
-                  <input
-                    type="number"
-                    min="1"
-                    value="${st.qty}"
-                    onchange="setChecklistQty('${p.id}', this.value)"
-                    class="w-11 text-center font-mono text-xs font-bold text-borgona bg-transparent focus:outline-none"
-                  />
-                  <button type="button" onclick="adjustChecklistQty('${p.id}', 1)" class="w-7 h-7 rounded-full bg-borgona text-white font-bold hover:bg-borgonaOscuro">+</button>
-                </div>
-                <span class="font-mono text-xs font-bold text-borgona min-w-[74px] text-right">
-                  ${active ? fmt(p.price * st.qty) : '$0'}
-                </span>
-              </div>
-            `}
-          </div>
-        `;
-      }).join("");
-
-      updateChecklistSummary();
-    }
-
     function updateChecklistSummary() {
-      let totalUnits = 0, subtotal = 0;
-      const selected = [];
+      let totalUnits = 0;
+      const selectedItems = [];
 
-      PRODUCTS.forEach(p => {
-        const st = checklistState[p.id];
-        if (!p.soldOut && st && st.checked && st.qty > 0) {
+      CORPORATE_REFS.forEach(item => {
+        const st = checklistState[item.sku];
+        if (!item.soldOut && st && st.checked && st.qty > 0) {
           totalUnits += st.qty;
-          subtotal += p.price * st.qty;
-          selected.push({ p, qty: st.qty });
+          selectedItems.push({ item, qty: st.qty });
         }
       });
 
-      const hasPack = totalUnits >= PACK_THRESHOLD;
-      const packDiscount = hasPack ? Math.round(subtotal * PACK_DISCOUNT) : 0;
-      const afterPack = subtotal - packDiscount;
-      const bfDiscount = BLACK_FRIDAY_ACTIVE ? Math.round(afterPack * BLACK_FRIDAY_RATE) : 0;
-      const total = afterPack - bfDiscount;
-      const freeShipping = total >= FREE_SHIPPING_THRESHOLD;
+      const isScale2 = totalUnits >= 501;
+      let total = 0;
+      const summaryLines = [];
+      const waLines = ['Hola La Querendona Foods, quiero solicitar esta cotización navideña corporativa combinada:'];
 
-      document.getElementById("calc-units-total").textContent = `${totalUnits}`;
-      document.getElementById("calc-subtotal").textContent = fmt(subtotal);
-      document.getElementById("calc-pack-row").classList.toggle("hidden", !hasPack);
-      document.getElementById("calc-pack-discount").textContent = "-" + fmt(packDiscount);
-      document.getElementById("calc-bf-row").classList.toggle("hidden", !(BLACK_FRIDAY_ACTIVE && bfDiscount > 0));
-      document.getElementById("calc-bf-discount").textContent = "-" + fmt(bfDiscount);
-      document.getElementById("calc-shipping").textContent = total === 0 ? "Por confirmar" : (freeShipping ? "GRATIS" : "Según zona");
-      document.getElementById("calc-total").textContent = fmt(total);
+      selectedItems.forEach(({ item, qty }) => {
+        const unit = isScale2 ? item.scale2Price : item.scale1Price;
+        const lineSub = unit * qty;
+        total += lineSub;
+        summaryLines.push(`
+          <div class="flex justify-between items-center py-1.5 border-b border-stoneborder/60">
+            <span class="truncate pr-2"><strong class="font-mono text-querendona-700">${qty}×</strong> ${item.shortName}</span>
+            <span class="font-mono font-semibold text-ink-950 shrink-0">${formatCOP(lineSub)}</span>
+          </div>
+        `);
+        waLines.push(`• ${qty}× ${item.shortName} (${item.sku}) a ${formatCOP(unit)} = ${formatCOP(lineSub)}`);
+      });
 
-      // Barras de progreso
-      const packPct = Math.min(100, (totalUnits / PACK_THRESHOLD) * 100);
-      document.getElementById("calc-pack-bar").style.width = packPct + "%";
-      document.getElementById("calc-pack-count").textContent = `${Math.min(totalUnits, PACK_THRESHOLD)}/${PACK_THRESHOLD}`;
-      document.getElementById("calc-pack-text").textContent = hasPack
-        ? "¡Pack Familiar (-8%) desbloqueado!"
-        : `Suma ${PACK_THRESHOLD - totalUnits} unds más para activar -8%`;
+      const deposit = Math.round(total * 0.5);
 
-      const shipPct = Math.min(100, Math.round((total / FREE_SHIPPING_THRESHOLD) * 100));
-      document.getElementById("calc-ship-bar").style.width = shipPct + "%";
-      document.getElementById("calc-ship-pct").textContent = shipPct + "%";
-      document.getElementById("calc-ship-text").textContent = freeShipping
-        ? "¡Tienes Domicilio Gratis en Pereira/Dosquebradas!"
-        : `Te faltan ${fmt(FREE_SHIPPING_THRESHOLD - total)} para Domicilio Gratis`;
+      document.getElementById('calc-total-units').textContent = `${totalUnits} unds`;
+      document.getElementById('calc-total').textContent = formatCOP(total);
+      document.getElementById('calc-deposit').textContent = formatCOP(deposit);
 
-      document.getElementById("calc-corp-hint").classList.toggle("hidden", totalUnits < 80);
+      document.getElementById('calc-selected-summary').innerHTML = summaryLines.length
+        ? summaryLines.join('')
+        : '<p class="text-xs text-ink-400 text-center py-4">Marca uno o más productos en la lista para calcular tu cotización.</p>';
 
-      // Desglose y enlace WhatsApp
-      const listEl = document.getElementById("calc-selected-list");
-      const waLines = ["*COTIZACIÓN POR UNIDADES — LA QUERENDONA FOODS*", "--------------------------------"];
+      const pct = Math.min(100, Math.round((totalUnits / 501) * 100));
+      document.getElementById('calc-scale-bar').style.width = pct + '%';
+      document.getElementById('calc-scale-count').textContent = `${Math.min(totalUnits, 501)}/501`;
+      document.getElementById('calc-scale-msg').textContent = isScale2
+        ? '★ ¡Escala 2 (-4%) activa en toda tu selección!'
+        : `Te faltan ${501 - totalUnits} unds para activar Escala 2 (-4%)`;
 
-      if (selected.length === 0) {
-        listEl.innerHTML = '<p class="text-center text-[#8A7D73] py-3">Marca uno o más productos en la lista para calcular tu pedido.</p>';
-      } else {
-        listEl.innerHTML = selected.map(({ p, qty }) => {
-          waLines.push(`• ${qty}× ${p.name} (${p.id}) — ${fmt(p.price * qty)}`);
-          return `<div class="flex justify-between items-center py-1 border-b border-[#EFE8DE]/70">
-            <span class="truncate pr-2"><strong class="font-mono text-borgona">${qty}×</strong> ${p.name}</span>
-            <span class="font-mono font-semibold text-[#5A4E47] shrink-0">${fmt(p.price * qty)}</span>
-          </div>`;
-        }).join("");
-      }
+      document.getElementById('calc-tier-pill').textContent = isScale2
+        ? '★ Escala 2 Activa: 501+ unds (-4% Dto.)'
+        : 'Escala 1: 100 a 500 unds (Precio Base)';
 
-      waLines.push("--------------------------------");
-      waLines.push(`Unidades totales: ${totalUnits}`);
-      waLines.push(`Subtotal: ${fmt(subtotal)}`);
-      if (hasPack) waLines.push(`Descuento Pack Familiar (-8%): -${fmt(packDiscount)}`);
-      if (BLACK_FRIDAY_ACTIVE && bfDiscount > 0) waLines.push(`Descuento Black Friday (-6% adicional): -${fmt(bfDiscount)}`);
-      waLines.push(`*TOTAL ESTIMADO: ${fmt(total)}*`);
-      if (freeShipping) waLines.push("Beneficio: Domicilio GRATIS (Pereira/Dosquebradas)");
-      waLines.push("", "Hola, quiero confirmar disponibilidad y entrega para esta combinación.");
+      document.getElementById('calc-min-alert').classList.toggle('hidden', totalUnits === 0 || totalUnits >= 100);
 
-      document.getElementById("calc-wa-btn").href = "https://wa.me/573116488685?text=" + encodeURIComponent(waLines.join("\n"));
+      waLines.push('--------------------------------');
+      waLines.push(`Unidades combinadas: ${totalUnits} (${isScale2 ? 'Escala 2 -4%' : 'Escala 1'})`);
+      waLines.push(`Total estimado: ${formatCOP(total)} (Anticipo 50%: ${formatCOP(deposit)})`);
+
+      document.getElementById('calc-wa-direct').href = 'https://wa.me/573116488685?text=' + encodeURIComponent(waLines.join('\n'));
     }
 
     function addChecklistToCart() {
       let added = 0;
-      PRODUCTS.forEach(p => {
-        const st = checklistState[p.id];
-        if (!p.soldOut && st && st.checked && st.qty > 0) {
-          cart[p.id] = (cart[p.id] || 0) + st.qty;
+      CORPORATE_REFS.forEach(item => {
+        const st = checklistState[item.sku];
+        if (!item.soldOut && st && st.checked && st.qty > 0) {
+          cart[item.sku] = (cart[item.sku] || 0) + st.qty;
           added++;
         }
       });
       if (added === 0) {
-        alert("Marca al menos un producto disponible en la lista.");
+        alert('Marca al menos un producto disponible en la lista.');
         return;
       }
-      saveAndRenderCart();
-      openCart();
+      updateCartUI();
+      toggleCartDrawer();
     }
 
-    // =========================================================================
-    // CATÁLOGO PRINCIPAL, CARRITO Y MODAL
-    // =========================================================================
-    function renderCatalog() {
-      const grid = document.getElementById("catalog-grid");
-      const list = activeFilter === "todos" ? PRODUCTS : PRODUCTS.filter(p => p.category === activeFilter);
-
-      grid.innerHTML = list.map(p => {
-        const qty = cart[p.id] || 0;
-        const packPrice = Math.round(p.price * (1 - PACK_DISCOUNT));
-        const bfPrice = Math.round(p.price * (1 - BLACK_FRIDAY_RATE));
-        const imgSrc = IMAGE_CONFIG[p.id] || getFallbackSVG(p.name);
-        const isSoldOut = !!p.soldOut;
-
-        return `
-          <article class="${isSoldOut ? 'opacity-85' : 'card-hover'} bg-white rounded-3xl border border-[#E6DCCF] overflow-hidden flex flex-col">
-            <div class="relative aspect-[4/3] bg-crema overflow-hidden cursor-pointer group" onclick="openModal('${p.id}')">
-              <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.src='${getFallbackSVG(p.name)}';" class="w-full h-full object-cover ${isSoldOut ? 'grayscale-[45%] brightness-75' : 'group-hover:scale-105'} transition-transform duration-500" />
-
-              ${isSoldOut ? `
-                <div class="absolute inset-0 bg-borgonaOscuro/35 flex items-center justify-center p-4">
-                  <div class="px-6 py-2 rounded-full bg-borgona text-champana border-2 border-champana/85 shadow-xl text-xs sm:text-sm font-bold uppercase tracking-[0.26em]">
-                    Agotado
-                  </div>
-                </div>
-              ` : ''}
-
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full ${isSoldOut ? 'bg-borgona text-champana' : 'bg-white/95 text-borgona'} text-[10px] uppercase tracking-[0.14em] font-bold shadow-sm">
-                ${isSoldOut ? 'Temporalmente Agotado' : p.badge}
-              </span>
-              ${!isSoldOut && BLACK_FRIDAY_ACTIVE ? `
-                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#09090B] text-[#D4AF37] border border-[#D4AF37]/60 font-mono text-[9px] uppercase font-bold shadow-sm">
-                  -6% BF
-                </span>
-              ` : ''}
-              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-borgonaOscuro/80 text-champana font-mono text-[10px] font-semibold backdrop-blur-xs">${p.id}</span>
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-              <div>
-                <h3 onclick="openModal('${p.id}')" class="font-serif text-2xl font-semibold text-borgona leading-snug cursor-pointer hover:text-dorado transition-colors">${p.name}</h3>
-                <p class="text-xs text-[#645850] mt-1.5 leading-relaxed">${p.shortDesc}</p>
-              </div>
-              <div class="pt-3 border-t border-[#F0E9DF] flex items-end justify-between gap-2">
-                <div>
-                  <p class="font-mono text-lg font-bold ${isSoldOut ? 'text-[#8A7D73] line-through' : 'text-borgona'} leading-none">${fmt(p.price)}</p>
-                  ${isSoldOut ? `
-                    <p class="text-[11px] text-[#8A7D73] font-semibold mt-1">Sin existencias</p>
-                  ` : `
-                    <p class="text-[11px] text-bijao font-semibold mt-1">Pack 50+: ${fmt(packPrice)}</p>
-                    ${BLACK_FRIDAY_ACTIVE ? `<p class="text-[11px] text-red-700 font-semibold">Black Friday: ${fmt(bfPrice)}</p>` : ''}
-                  `}
-                </div>
-
-                ${isSoldOut ? `
-                  <button type="button" disabled class="px-4 py-2.5 rounded-full bg-[#E8E0D5] text-[#7A6D64] text-[11px] font-bold uppercase tracking-wider cursor-not-allowed">
-                    Agotado
-                  </button>
-                ` : (qty === 0 ? `
-                  <button onclick="updateQty('${p.id}', 1)" class="px-4 py-2.5 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-[11px] font-semibold uppercase tracking-wider transition-all active:scale-95">+ Agregar</button>
-                ` : `
-                  <div class="inline-flex items-center gap-2 bg-marfil border border-[#DDD3C5] rounded-full p-1">
-                    <button onclick="updateQty('${p.id}', -1)" class="w-7 h-7 rounded-full bg-white text-borgona font-bold hover:bg-crema">−</button>
-                    <span class="font-mono text-xs font-bold text-borgona min-w-[20px] text-center">${qty}</span>
-                    <button onclick="updateQty('${p.id}', 1)" class="w-7 h-7 rounded-full bg-borgona text-white font-bold hover:bg-borgonaOscuro">+</button>
-                  </div>
-                `)}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+    function openCatalogLeadModal() {
+      const m = document.getElementById('catalog-lead-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function closeCatalogLeadModal() {
+      const m = document.getElementById('catalog-lead-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
     }
 
-    function setFilter(filter) {
-      activeFilter = filter;
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        const active = btn.dataset.filter === filter;
-        btn.className = active
-          ? "filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-borgona text-white transition-all whitespace-nowrap"
-          : "filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white border border-[#E2D8CA] text-[#5A4E47] hover:border-borgona transition-all whitespace-nowrap";
-      });
-      renderCatalog();
-    }
-
-    function updateQty(id, delta) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p || p.soldOut) return;
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) delete cart[id];
-      else cart[id] = next;
-      saveAndRenderCart();
-    }
-
-    function saveAndRenderCart() {
-      localStorage.setItem("lq_unidades_cart_v2", JSON.stringify(cart));
-      renderCatalog();
-      renderCartDrawer();
-    }
-
-    function renderCartDrawer() {
-      const entries = Object.entries(cart).filter(([id, q]) => {
-        const p = PRODUCTS.find(x => x.id === id);
-        return q > 0 && p && !p.soldOut;
-      });
-      let totalUnits = 0, subtotal = 0;
-      const container = document.getElementById("cart-items");
-
-      if (entries.length === 0) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-[#8A7D73]">
-            <p class="font-serif text-2xl text-borgona mb-1">Tu carrito está vacío</p>
-            <p class="text-xs max-w-[220px]">Agrega unidades del catálogo o arma tu combinación en el cotizador rápido.</p>
-          </div>`;
-      } else {
-        container.innerHTML = entries.map(([id, qty]) => {
-          const p = PRODUCTS.find(x => x.id === id);
-          if (!p) return "";
-          totalUnits += qty;
-          subtotal += p.price * qty;
-          const imgSrc = IMAGE_CONFIG[p.id] || getFallbackSVG(p.name);
-
-          return `
-            <div class="flex items-center gap-3 p-3 rounded-2xl border border-[#EFE8DE] bg-marfil/60">
-              <img src="${imgSrc}" onerror="this.onerror=null; this.src='${getFallbackSVG(p.name)}';" class="w-14 h-14 rounded-xl object-cover shrink-0" />
-              <div class="flex-1 min-w-0">
-                <p class="font-semibold text-xs text-borgona truncate">${p.name}</p>
-                <p class="font-mono text-xs text-[#6E625A]">${fmt(p.price)} c/u</p>
-              </div>
-              <div class="inline-flex items-center gap-1.5 bg-white border border-[#E2D8CA] rounded-full p-1">
-                <button onclick="updateQty('${p.id}', -1)" class="w-6 h-6 rounded-full text-borgona font-bold hover:bg-crema">−</button>
-                <span class="font-mono text-xs font-bold min-w-[18px] text-center">${qty}</span>
-                <button onclick="updateQty('${p.id}', 1)" class="w-6 h-6 rounded-full bg-borgona text-white font-bold">+</button>
-              </div>
-            </div>`;
-        }).join("");
+    async function triggerVercelPdfDownload() {
+      const pdfCandidates = [
+        'catalogo.pdf',
+        'Catalogo_Corporativo_Navidad_2026_La_Querendona.pdf',
+        'CATALOGO.PDF',
+        'catalogo-la-querendona.pdf'
+      ];
+      for (const candidate of pdfCandidates) {
+        try {
+          const res = await fetch(candidate, { method: 'HEAD' });
+          if (res.ok) {
+            const a = document.createElement('a');
+            a.href = candidate;
+            a.download = 'Catalogo_Corporativo_Navidad_2026_La_Querendona.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            return;
+          }
+        } catch (err) {}
       }
-
-      const hasPack = totalUnits >= PACK_THRESHOLD;
-      const packDiscount = hasPack ? Math.round(subtotal * PACK_DISCOUNT) : 0;
-      const afterPack = subtotal - packDiscount;
-      const bfDiscount = BLACK_FRIDAY_ACTIVE ? Math.round(afterPack * BLACK_FRIDAY_RATE) : 0;
-      const total = afterPack - bfDiscount;
-      const freeShipping = total >= FREE_SHIPPING_THRESHOLD;
-
-      document.getElementById("header-cart-count").textContent = totalUnits;
-      document.getElementById("pack-progress-bar").style.width = Math.min(100, (totalUnits / PACK_THRESHOLD) * 100) + "%";
-      document.getElementById("pack-progress-count").textContent = `${Math.min(totalUnits, PACK_THRESHOLD)}/${PACK_THRESHOLD}`;
-      document.getElementById("pack-progress-text").textContent = hasPack ? "¡Pack Familiar (-8%) desbloqueado!" : `Agrega ${PACK_THRESHOLD - totalUnits} unds más para activar -8%`;
-
-      const shipPct = Math.min(100, Math.round((total / FREE_SHIPPING_THRESHOLD) * 100));
-      document.getElementById("shipping-progress-bar").style.width = shipPct + "%";
-      document.getElementById("shipping-progress-pct").textContent = shipPct + "%";
-      document.getElementById("shipping-progress-text").textContent = freeShipping ? "¡Tienes Domicilio Gratis en Pereira/Dosquebradas!" : `Te faltan ${fmt(FREE_SHIPPING_THRESHOLD - total)} para Domicilio Gratis`;
-
-      document.getElementById("corp-bridge-alert").classList.toggle("hidden", totalUnits < 80);
-      document.getElementById("cart-total-units").textContent = totalUnits;
-      document.getElementById("cart-subtotal").textContent = fmt(subtotal);
-      document.getElementById("cart-discount-row").classList.toggle("hidden", !hasPack);
-      document.getElementById("cart-discount").textContent = "-" + fmt(packDiscount);
-      document.getElementById("cart-bf-row").classList.toggle("hidden", !(BLACK_FRIDAY_ACTIVE && bfDiscount > 0));
-      document.getElementById("cart-bf-discount").textContent = "-" + fmt(bfDiscount);
-      document.getElementById("cart-shipping").textContent = total === 0 ? "Por confirmar" : (freeShipping ? "GRATIS" : "Según zona");
-      document.getElementById("cart-total").textContent = fmt(total);
+      window.open('https://docs.google.com/document/d/1T-wUzzqyEzWGar2O5vy_1Oo8UnEZBEiC-zRvlUzHUDo/export?format=pdf', '_blank');
     }
 
-    function openCart() {
-      document.getElementById("cart-backdrop").classList.remove("hidden");
-      document.getElementById("cart-drawer").classList.remove("translate-x-full");
+    async function submitCatalogLead(e) {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value.trim();
+      const company = document.getElementById('lead-company').value.trim();
+      const phone = document.getElementById('lead-phone').value.trim();
+      const email = document.getElementById('lead-email').value.trim();
+      const volume = document.getElementById('lead-volume').value;
+      const btn = document.getElementById('lead-submit-btn');
+
+      if (btn) btn.textContent = 'Procesando y Descargando PDF...';
+
+      try {
+        const leads = JSON.parse(localStorage.getItem('lq_catalog_leads') || '[]');
+        leads.push({ fecha: new Date().toISOString(), name, company, phone, email, volume });
+        localStorage.setItem('lq_catalog_leads', JSON.stringify(leads));
+      } catch (err) {}
+
+      try {
+        fetch('https://formsubmit.co/ajax/Comercial@laquerendonafoods.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'Nuevo Cliente Descargó el Catálogo Navidad 2026 — ' + company,
+            Nombre: name, Empresa: company, WhatsApp: phone, Correo: email, Volumen_Estimado: volume
+          })
+        });
+      } catch (err) {}
+
+      await triggerVercelPdfDownload();
+
+      const waLeadText = `Hola La Querendona Foods, acabo de descargar el Catálogo Corporativo Navidad 2026 desde la web:\n• Nombre: ${name}\n• Empresa: ${company}\n• WhatsApp: ${phone}\n• Correo: ${email}\n• Volumen estimado: ${volume}`;
+      window.open('https://wa.me/573116488685?text=' + encodeURIComponent(waLeadText), '_blank');
+
+      if (btn) btn.textContent = '✓ Catálogo Descargado';
+      setTimeout(() => {
+        closeCatalogLeadModal();
+        if (btn) btn.textContent = '⬇ Registrar Datos y Descargar Catálogo PDF Ahora';
+      }, 1200);
     }
 
-    function closeCart() {
-      document.getElementById("cart-backdrop").classList.add("hidden");
-      document.getElementById("cart-drawer").classList.add("translate-x-full");
+    function addToCart(sku, qtyToAdd) {
+      const item = ALL_PRODUCTS.find(x => x.sku === sku);
+      if (!item || item.soldOut) return;
+      cart[sku] = (cart[sku] || 0) + (qtyToAdd || 1);
+      updateCartUI();
     }
 
-    function sendWhatsAppOrder() {
-      const entries = Object.entries(cart).filter(([id, q]) => {
-        const p = PRODUCTS.find(x => x.id === id);
-        return q > 0 && p && !p.soldOut;
+    function changeCartQty(sku, delta) {
+      const next = (cart[sku] || 0) + delta;
+      if (next <= 0) delete cart[sku];
+      else cart[sku] = next;
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      let units = 0, corpUnits = 0, total = 0, rows = [];
+      const waLines = ['Hola La Querendona Foods, quiero realizar el siguiente pedido navideño:'];
+
+      Object.keys(cart).forEach(sku => {
+        if (sku.startsWith('REF-')) corpUnits += cart[sku] || 0;
       });
-      if (entries.length === 0) { alert("Agrega al menos un producto a tu pedido."); return; }
+      const isScale2 = corpUnits >= 501;
 
-      let totalUnits = 0, subtotal = 0;
-      let lines = ["*PEDIDO POR UNIDADES — LA QUERENDONA FOODS*", "--------------------------------"];
-
-      entries.forEach(([id, qty]) => {
-        const p = PRODUCTS.find(x => x.id === id);
-        if (!p) return;
-        totalUnits += qty;
-        subtotal += p.price * qty;
-        lines.push(`• ${qty}× ${p.name} (${p.id}) — ${fmt(p.price * qty)}`);
+      Object.keys(cart).forEach(sku => {
+        const qty = cart[sku];
+        const item = ALL_PRODUCTS.find(x => x.sku === sku);
+        if (!item || item.soldOut || qty <= 0) return;
+        const unitPrice = (sku.startsWith('REF-') && isScale2) ? item.scale2Price : item.scale1Price;
+        const sub = unitPrice * qty;
+        units += qty;
+        total += sub;
+        waLines.push(`• ${qty}× ${item.shortName} (${item.sku}) a ${formatCOP(unitPrice)} = ${formatCOP(sub)}`);
+        rows.push(`
+          <div class="py-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] text-querendona-700 block">${item.sku} ${sku.startsWith('REF-') && isScale2 ? '· ★ ESCALA 2 (-4%)' : ''}</span>
+              <h4 class="font-serif text-lg text-ink-950 truncate">${item.shortName}</h4>
+              <span class="font-mono text-xs text-ink-600">${formatCOP(unitPrice)} c/u · <strong>${formatCOP(sub)}</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeCartQty('${item.sku}', -10)" class="w-7 h-7 rounded-full bg-alabaster hairline-box font-mono text-xs">-</button>
+              <span class="font-mono text-xs w-10 text-center">${qty}</span>
+              <button type="button" onclick="changeCartQty('${item.sku}', 10)" class="w-7 h-7 rounded-full bg-alabaster hairline-box font-mono text-xs">+</button>
+            </div>
+          </div>
+        `);
       });
 
-      const hasPack = totalUnits >= PACK_THRESHOLD;
-      const packDiscount = hasPack ? Math.round(subtotal * PACK_DISCOUNT) : 0;
-      const afterPack = subtotal - packDiscount;
-      const bfDiscount = BLACK_FRIDAY_ACTIVE ? Math.round(afterPack * BLACK_FRIDAY_RATE) : 0;
-      const total = afterPack - bfDiscount;
+      waLines.push('--------------------------------');
+      waLines.push(`Total Estimado: ${formatCOP(total)}`);
 
-      lines.push("--------------------------------");
-      lines.push(`Unidades totales: ${totalUnits}`);
-      lines.push(`Subtotal: ${fmt(subtotal)}`);
-      if (hasPack) lines.push(`Descuento Pack Familiar (-8%): -${fmt(packDiscount)}`);
-      if (BLACK_FRIDAY_ACTIVE && bfDiscount > 0) lines.push(`Descuento Black Friday (-6% adicional): -${fmt(bfDiscount)}`);
-      lines.push(`*TOTAL ESTIMADO: ${fmt(total)}*`);
-      if (total >= FREE_SHIPPING_THRESHOLD) lines.push("Beneficio: Domicilio GRATIS (Pereira/Dosquebradas)");
-      lines.push("", "Hola, quiero confirmar disponibilidad y horario de entrega para este pedido.");
-
-      window.open("https://wa.me/573116488685?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+      document.getElementById('cart-count-badge').textContent = String(units);
+      document.getElementById('cart-total-units').textContent = `${units} unidades`;
+      document.getElementById('cart-total-price').textContent = formatCOP(total);
+      document.getElementById('cart-items-list').innerHTML = rows.join('') || '<p class="text-xs text-ink-400 py-8 text-center">Tu solicitud está vacía.</p>';
+      document.getElementById('wa-checkout-link').href = 'https://wa.me/573116488685?text=' + encodeURIComponent(waLines.join('\n'));
     }
 
-    function openModal(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      const isSoldOut = !!p.soldOut;
-      const img = document.getElementById("modal-img");
-      img.src = IMAGE_CONFIG[p.id] || getFallbackSVG(p.name);
-      img.onerror = () => { img.src = getFallbackSVG(p.name); };
-      img.className = isSoldOut ? "w-full h-full object-cover grayscale-[45%] brightness-75" : "w-full h-full object-cover";
-
-      document.getElementById("modal-soldout-overlay").classList.toggle("hidden", !isSoldOut);
-      document.getElementById("modal-badge").textContent = isSoldOut ? "Temporalmente Agotado" : p.badge;
-      document.getElementById("modal-code").textContent = p.id;
-      document.getElementById("modal-title").textContent = p.name;
-      document.getElementById("modal-price").textContent = fmt(p.price);
-      document.getElementById("modal-pack-price").textContent = isSoldOut
-        ? "Sin existencias"
-        : `Pack 50+ (-8%): ${fmt(p.price * (1 - PACK_DISCOUNT))}`;
-      document.getElementById("modal-bf-price").textContent = (!isSoldOut && BLACK_FRIDAY_ACTIVE)
-        ? `Black Friday (-6%): ${fmt(p.price * (1 - BLACK_FRIDAY_RATE))}`
-        : "";
-      document.getElementById("modal-desc").textContent = p.shortDesc;
-      document.getElementById("modal-includes").textContent = p.includes;
-
-      const btn = document.getElementById("modal-add-btn");
-      if (isSoldOut) {
-        btn.disabled = true;
-        btn.textContent = "Producto Agotado";
-        btn.className = "flex-1 py-3.5 rounded-full bg-[#E8E0D5] text-[#7A6D64] text-xs font-bold uppercase tracking-[0.16em] cursor-not-allowed";
-        btn.onclick = null;
-      } else {
-        btn.disabled = false;
-        btn.textContent = "Agregar al Carrito";
-        btn.className = "flex-1 py-3.5 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all";
-        btn.onclick = () => {
-          updateQty(p.id, 1);
-          closeModal();
-          openCart();
-        };
-      }
-
-      const modal = document.getElementById("product-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+    function toggleCartDrawer() {
+      const d = document.getElementById('cart-drawer');
+      if (!d) return;
+      d.classList.toggle('hidden');
+      d.classList.toggle('flex');
     }
 
-    function closeModal() {
-      const modal = document.getElementById("product-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    initBlackFridayUI();
-    renderChecklist();
-    renderCatalog();
-    renderCartDrawer();
+    window.onload = function () {
+      initNavidadCountdown();
+      renderCatalogs();
+      renderChecklist();
+      updateCartUI();
+    };
   </script>
 </body>
 </html>
