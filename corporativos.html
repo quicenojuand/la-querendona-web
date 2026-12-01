@@ -33,10 +33,11 @@
         upperBase + '.JPEG',
         lowerBase + '.png',
         lowerBase + '.PNG',
-
-      ];
         upperBase + '.PNG'
-
+      ];
+      if (img.getAttribute('data-is-logo') === 'true') {
+        candidates.push('logo.JPG', 'logo.jpg');
+      }
       let idx = parseInt(img.getAttribute('data-ext-idx') || '0', 10);
       while (idx < candidates.length && img.src.endsWith('/' + candidates[idx])) {
         idx++;
@@ -149,95 +150,20 @@
       transform: translateY(-100%);
     }
 
-    /* Guirnalda de Luces Navideñas (Pure CSS Christmas Lights — Paleta La Querendona) */
-    .lightrope-wrap {
-      position: relative;
-      width: 100%;
-      height: 0;
-      overflow: visible;
-      pointer-events: none;
-      z-index: 45;
+    @keyframes santaSleighFly {
+      0% { transform: translateX(-180px) translateY(4px) rotate(-2deg); opacity: 0; }
+      8% { opacity: 0.92; }
+      50% { transform: translateX(50vw) translateY(-6px) rotate(1deg); opacity: 0.95; }
+      92% { opacity: 0.92; }
+      100% { transform: translateX(calc(100vw + 180px)) translateY(2px) rotate(-1deg); opacity: 0; }
     }
-    .lightrope {
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
+    .santa-sleigh-runner {
       position: absolute;
-      top: -6px;
+      top: 10px;
       left: 0;
-      width: 100%;
-      margin: 0;
-      padding: 0;
       pointer-events: none;
-    }
-    .lightrope li {
-      position: relative;
-      animation-fill-mode: both;
-      animation-iteration-count: infinite;
-      list-style: none;
-      margin: 0 14px;
-      padding: 0;
-      display: inline-block;
-      width: 9px;
-      height: 16px;
-      border-radius: 50%;
-      background: rgba(212, 175, 55, 1);
-      box-shadow: 0 3px 16px 2px rgba(212, 175, 55, 0.9);
-      animation-name: xmas-flash-gold;
-      animation-duration: 2.2s;
-    }
-    .lightrope li:nth-child(2n+1) {
-      background: rgba(220, 38, 38, 1);
-      box-shadow: 0 3px 16px 2px rgba(220, 38, 38, 0.75);
-      animation-name: xmas-flash-ruby;
-      animation-duration: 1.4s;
-    }
-    .lightrope li:nth-child(4n+2) {
-      background: rgba(52, 211, 153, 1);
-      box-shadow: 0 3px 16px 2px rgba(52, 211, 153, 0.75);
-      animation-name: xmas-flash-emerald;
-      animation-duration: 1.8s;
-    }
-    .lightrope li:nth-child(3n+1) {
-      animation-duration: 2.6s;
-    }
-    .lightrope li::before {
-      content: "";
-      position: absolute;
-      background: #2C2B29;
-      width: 7px;
-      height: 5px;
-      border-radius: 2px;
-      top: -3px;
-      left: 1px;
-    }
-    .lightrope li::after {
-      content: "";
-      top: -10px;
-      left: 5px;
-      position: absolute;
-      width: 40px;
-      height: 12px;
-      border-bottom: solid rgba(74, 18, 26, 0.65) 1.5px;
-      border-radius: 50%;
-    }
-    .lightrope li:last-child::after {
-      content: none;
-    }
-    @keyframes xmas-flash-gold {
-      0%, 100% { background: rgba(212, 175, 55, 1); box-shadow: 0 3px 16px 2px rgba(212, 175, 55, 0.95); }
-      50% { background: rgba(212, 175, 55, 0.35); box-shadow: 0 3px 10px 1px rgba(212, 175, 55, 0.2); }
-    }
-    @keyframes xmas-flash-ruby {
-      0%, 100% { background: rgba(220, 38, 38, 1); box-shadow: 0 3px 16px 2px rgba(220, 38, 38, 0.85); }
-      50% { background: rgba(220, 38, 38, 0.3); box-shadow: 0 3px 10px 1px rgba(220, 38, 38, 0.18); }
-    }
-    @keyframes xmas-flash-emerald {
-      0%, 100% { background: rgba(52, 211, 153, 1); box-shadow: 0 3px 16px 2px rgba(52, 211, 153, 0.8); }
-      50% { background: rgba(52, 211, 153, 0.3); box-shadow: 0 3px 10px 1px rgba(52, 211, 153, 0.18); }
-    }
-    @media (max-width: 640px) {
-      .lightrope li { margin: 0 10px; width: 7px; height: 13px; }
+      animation: santaSleighFly 18s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.7));
     }
   </style>
 </head>
@@ -307,15 +233,6 @@
           <span id="navidad-countdown-top" class="text-panela-400 font-bold tracking-wider">--d:--h:--m:--s</span>
         </a>
       </div>
-    </div>
-
-    <!-- Guirnalda de Luces Navideñas (CSS Puro) -->
-    <div class="lightrope-wrap" aria-hidden="true">
-      <ul class="lightrope">
-        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-      </ul>
     </div>
 
     <div class="hidden sm:flex bg-alabaster hairline-b px-8 py-1.5 text-[11px] font-mono text-ink-600 flex-wrap items-center justify-between gap-1.5">
@@ -389,29 +306,42 @@
   </header>
 
   <main>
-    <!-- BANNER DESTACADO NAVIDAD 2026 -->
-    <section id="navidad-hero-banner" class="navidad-banner-bg text-white border-b border-panela-400/50 px-4 sm:px-8 py-5 sm:py-7">
-      <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-5">
-        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-          <div class="px-4 py-2 rounded-2xl bg-panela-400 text-ink-950 font-mono font-bold text-xs sm:text-sm uppercase tracking-[0.2em] shadow-lg shrink-0">
-            ✦ NOVENAS &amp; NAVIDAD 2026
+    <!-- BANNER DESTACADO NAVIDAD 2026 CON TRINEO DE SANTA -->
+    <section id="navidad-hero-banner" class="relative overflow-hidden navidad-banner-bg text-white border-b-2 border-panela-400/60 px-4 sm:px-8 py-9 sm:py-12">
+      <!-- Trineo de Santa y Renos cruzando suavemente -->
+      <div class="santa-sleigh-runner" aria-hidden="true">
+        <svg width="150" height="36" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 26 C18 26, 26 20, 34 20 L48 20 C52 20, 56 14, 60 14 L64 14 C62 20, 58 26, 52 28 L12 28 C8 28, 6 27, 6 26 Z" fill="#D4AF37"/>
+          <path d="M12 31 L56 31 C60 31, 63 29, 65 26" stroke="#FFF5D1" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="38" cy="14" r="4.5" fill="#DC2626"/>
+          <circle cx="38" cy="10" r="2.2" fill="#FFF5D1"/>
+          <path d="M62 21 L92 18 M62 23 L120 17" stroke="#D4AF37" stroke-width="0.9" stroke-opacity="0.7"/>
+          <path d="M90 22 C93 16, 100 15, 104 19 L106 14 L109 12 M106 14 L103 11 M92 22 L90 29 M101 22 L103 29" stroke="#FFF5D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M116 20 C119 14, 126 13, 130 17 L132 12 L135 10 M132 12 L129 9 M118 20 L116 27 M127 20 L129 27" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="136" cy="15" r="1.8" fill="#EF4444"/>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="space-y-3 text-center lg:text-left max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-panela-400/20 border border-panela-400/70 text-panela-400 font-mono font-bold text-[11px] sm:text-xs uppercase tracking-[0.22em]">
+            <span>❄</span>
+            <span>Temporada Navideña &amp; Novenas 2026</span>
+            <span>❄</span>
           </div>
-          <div>
-            <h2 class="font-serif text-2xl sm:text-3xl leading-tight">
-              Celebra las novenas de tu empresa con <span class="navidad-gold-text font-bold">sabor artesanal recién hecho</span>
-            </h2>
-            <p class="font-mono text-[11px] text-white/80 mt-0.5">
-              Tarifas corporativas desde 100 unidades · Escala 2 (-4% Dto.) desde 501 unidades combinadas.
-            </p>
-          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl leading-[1.06]">
+            Celebra la magia de la Navidad con <span class="navidad-gold-text font-bold">sabor artesanal recién hecho</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
+            Tamales calientes, buñuelos dorados y natilla con reducción de mora para tus novenas empresariales y eventos de fin de año. Tarifas desde 100 unidades y <strong>-4% en Escala 2</strong> desde 501 unidades combinadas.
+          </p>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-          <a href="#calculador" class="px-5 py-2.5 rounded-full bg-panela-400 text-ink-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition shadow-lg">
-            Cotizar Novenas →
-          </a>
-          <button type="button" onclick="openCatalogLeadModal()" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-panela-400/60 text-white font-mono text-xs font-semibold uppercase tracking-wider transition">
-            ⬇ Descargar PDF
+          <a href="#calculador" class="px-6 py-3.5 rounded-full bg-panela-400 text-ink-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition shadow-xl">
+            Cotizar Novenas Ahora →</a>
+          <button type="button" onclick="openCatalogLeadModal()" class="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-panela-400/70 text-white font-mono text-xs font-semibold uppercase tracking-wider transition">
+            ⬇ Catálogo Navidad PDF
           </button>
         </div>
       </div>
@@ -924,15 +854,15 @@
       setInterval(tick, 1000);
     }
 
-    // Lluvia de regalos navideños (borgoña, dorado, marfil, bijao) en toda la página
+    // Efecto mágico de Nieve Navideña Brillante & Regalos La Querendona
     (function initNavidadGifts() {
       const canvas = document.getElementById('navidad-gifts-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      let width = 0, height = 0, gifts = [];
-      const themes = [
+      let width = 0, height = 0, items = [];
+      const giftThemes = [
         { body: '#6E1A26', lid: '#8A2232', ribbon: '#E5BE52' },
         { body: '#C59B27', lid: '#DFB848', ribbon: '#FAF8F5' },
         { body: '#F4EFE6', lid: '#FAF8F5', ribbon: '#C59B27' },
@@ -948,22 +878,52 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function createGift(randomY = true) {
-        const size = Math.random() * 10 + 14;
-        const theme = themes[Math.floor(Math.random() * themes.length)];
+      function createParticle(randomY = true) {
+        const isSnowflake = Math.random() > 0.25;
+        const size = isSnowflake ? (Math.random() * 6 + 4) : (Math.random() * 8 + 12);
         return {
+          type: isSnowflake ? 'snowflake' : 'gift',
           x: Math.random() * width,
-          y: randomY ? Math.random() * height : -size - Math.random() * 140,
+          y: randomY ? Math.random() * height : -size - Math.random() * 100,
           size,
-          speedY: Math.random() * 0.65 + 0.45,
-          swayAmp: Math.random() * 14 + 6,
-          swayFreq: Math.random() * 0.012 + 0.006,
+          speedY: isSnowflake ? (Math.random() * 0.7 + 0.3) : (Math.random() * 0.5 + 0.4),
+          swayAmp: Math.random() * 16 + 4,
+          swayFreq: Math.random() * 0.01 + 0.005,
           phase: Math.random() * Math.PI * 2,
-          angle: (Math.random() - 0.5) * 0.35,
-          spin: (Math.random() - 0.5) * 0.006,
-          opacity: Math.random() * 0.25 + 0.35,
-          theme
+          angle: (Math.random() - 0.5) * 0.4,
+          spin: (Math.random() - 0.5) * 0.01,
+          opacity: isSnowflake ? (Math.random() * 0.4 + 0.5) : (Math.random() * 0.25 + 0.35),
+          color: Math.random() > 0.3 ? '#FFF5D1' : '#FFFFFF',
+          giftTheme: giftThemes[Math.floor(Math.random() * giftThemes.length)]
         };
+      }
+
+      function drawSnowflake(p) {
+        ctx.save();
+        const swayX = p.x + Math.sin(p.y * p.swayFreq + p.phase) * p.swayAmp;
+        ctx.translate(swayX, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = p.opacity;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 1.2;
+        ctx.shadowColor = '#D4AF37';
+        ctx.shadowBlur = 6;
+
+        const r = p.size;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -r);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.5);
+          ctx.lineTo(-r * 0.25, -r * 0.7);
+          ctx.moveTo(0, -r * 0.5);
+          ctx.lineTo(r * 0.25, -r * 0.7);
+          ctx.stroke();
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
       }
 
       function drawGift(g) {
@@ -972,48 +932,31 @@
         ctx.translate(swayX, g.y);
         ctx.rotate(g.angle);
         ctx.globalAlpha = g.opacity;
-
-        const s = g.size;
-        const half = s / 2;
-        const lidH = s * 0.26;
-        const ribW = Math.max(2, s * 0.14);
-
-        ctx.fillStyle = g.theme.body;
+        const s = g.size, half = s / 2, lidH = s * 0.26, ribW = Math.max(2, s * 0.14);
+        ctx.fillStyle = g.giftTheme.body;
         ctx.fillRect(-half, -half + lidH * 0.6, s, s - lidH * 0.6);
-
-        ctx.fillStyle = g.theme.lid;
+        ctx.fillStyle = g.giftTheme.lid;
         ctx.fillRect(-half - 1, -half, s + 2, lidH);
-
-        ctx.fillStyle = g.theme.ribbon;
+        ctx.fillStyle = g.giftTheme.ribbon;
         ctx.fillRect(-ribW / 2, -half, ribW, s);
         ctx.fillRect(-half - 1, -half + lidH * 0.35, s + 2, ribW * 0.85);
-
-        ctx.strokeStyle = g.theme.ribbon;
-        ctx.lineWidth = Math.max(1.5, s * 0.08);
-        ctx.beginPath();
-        ctx.ellipse(-s * 0.16, -half - lidH * 0.25, s * 0.16, lidH * 0.32, -0.35, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.ellipse(s * 0.16, -half - lidH * 0.25, s * 0.16, lidH * 0.32, 0.35, 0, Math.PI * 2);
-        ctx.stroke();
-
         ctx.restore();
       }
 
       function initPool() {
-        const count = width < 640 ? 8 : 14;
-        gifts = Array.from({ length: count }, () => createGift(true));
+        const count = width < 640 ? 25 : 45;
+        items = Array.from({ length: count }, () => createParticle(true));
       }
 
       function animate() {
         ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < gifts.length; i++) {
-          const g = gifts[i];
-          g.y += g.speedY;
-          g.angle += g.spin;
-          drawGift(g);
-          if (g.y > height + g.size * 2) gifts[i] = createGift(false);
+        for (let i = 0; i < items.length; i++) {
+          const p = items[i];
+          p.y += p.speedY;
+          p.angle += p.spin;
+          if (p.type === 'snowflake') drawSnowflake(p);
+          else drawGift(p);
+          if (p.y > height + p.size * 2) items[i] = createParticle(false);
         }
         requestAnimationFrame(animate);
       }
@@ -1583,7 +1526,7 @@
       });
 
       waLines.push('--------------------------------');
-      waLines.push(`Total Estimado: ${formatCOP(total)}`);
+      waLines.push(`Total Estimated: ${formatCOP(total)}`);
 
       document.getElementById('cart-count-badge').textContent = String(units);
       document.getElementById('cart-total-units').textContent = `${units} unidades`;
