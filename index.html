@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>La Querendona Foods | Reconstruyendo el Sabor</title>
-  <meta name="description" content="Comida tradicional colombiana artesanal: tamales, buñuelos, fiambre y delicias de temporada. Conoce nuestro catálogo individual y corporativo." />
+  <title>La Querendona Foods | Reconstruyendo el Sabor · Navidad 2026</title>
+  <meta name="description" content="Comida tradicional colombiana artesanal: tamales, buñuelos, fiambre y delicias navideñas de temporada. Conoce nuestro catálogo individual y corporativo." />
 
   <!-- Vista Previa Interactiva para WhatsApp y Redes Sociales (Open Graph) -->
   <meta property="og:site_name" content="La Querendona Foods" />
@@ -30,12 +30,12 @@
   <!-- Google Fonts: Cormorant Garamond + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet" />
 
   <style>
     body {
       background-color: #000000;
-      font-family: 'Inter', sans-serif;
+      font-family: &apos;Inter&apos;, sans-serif;
       margin: 0;
       padding: 0;
       overflow: hidden;
@@ -89,7 +89,7 @@
     }
 
     .hecho-con-amor-reveal {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: &apos;Cormorant Garamond&apos;, serif;
       background: linear-gradient(
         90deg,
         #C5A059 0%,
@@ -111,9 +111,22 @@
         sweepLeftToRight 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
         goldLightShimmer 4.5s linear 1.5s infinite;
     }
+
+    /* Canvas de regalos navideños cayendo desde arriba */
+    #holiday-gifts-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-black text-white antialiased overflow-hidden select-none">
+
+  <!-- LLUVIA DE REGALOS NAVIDEÑOS DESDE LA PARTE SUPERIOR -->
+  <canvas id="holiday-gifts-canvas"></canvas>
 
   <!-- PORTADA PRINCIPAL -->
   <main class="relative h-[100dvh] w-full bg-black flex flex-col items-center justify-between py-2 sm:py-3 overflow-hidden px-4">
@@ -121,11 +134,11 @@
     <!-- 1. Contenedor Superior: Video (90dvh / 100dvh) + Frase "HECHO CON AMOR" -->
     <div class="relative z-25 w-full max-w-5xl flex flex-col items-center justify-start pointer-events-none">
 
-      <!-- Video con poster corregido a .JPG en mayúscula para GitHub Pages -->
+      <!-- Video con poster navideño -->
       <video
         id="querendona-intro-video"
         src="./logo-intro.mp4"
-        poster="./logo-dorado.JPG"
+        poster="./logo-navidad.JPG"
         autoplay
         muted
         playsinline
@@ -138,7 +151,7 @@
       <!-- Frase "HECHO CON AMOR" -->
       <div class="relative z-30 text-center -mt-16 sm:-mt-22">
         <p id="hecho-con-amor-text" class="hecho-con-amor-reveal italic font-semibold text-sm sm:text-lg md:text-xl tracking-[0.14em] uppercase">
-          Hecho con amor
+          Hecho con amor · Navidad 2026
         </p>
       </div>
 
@@ -196,7 +209,7 @@
 
   </main>
 
-  <!-- Script de Sincronización (Frase a 7.0s) y Partículas -->
+  <!-- Script de Sincronización (Frase a 7.0s), Partículas y Lluvia de Regalos -->
   <script>
     (function syncAndForcePlay() {
       const video = document.getElementById("querendona-intro-video");
@@ -264,6 +277,116 @@
       // Respaldo por temporizador
       setTimeout(triggerStageAndButtons, 2300);
       setTimeout(triggerPhrase, 7100);
+    })();
+
+    // Lluvia de regalos navideños en la paleta de La Querendona (borgoña, dorado, marfil, bijao)
+    (function initHolidayGifts() {
+      const canvas = document.getElementById("holiday-gifts-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) return;
+
+      let width = 0, height = 0, gifts = [];
+      const boxThemes = [
+        { body: "#6E1A26", lid: "#8A2232", ribbon: "#E5BE52" },
+        { body: "#C59B27", lid: "#DFB848", ribbon: "#FAF8F5" },
+        { body: "#F4EFE6", lid: "#FAF8F5", ribbon: "#C59B27" },
+        { body: "#2D4A36", lid: "#3A5E46", ribbon: "#E5BE52" }
+      ];
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createGift(startRandomY = true) {
+        const size = Math.random() * 12 + 16;
+        const theme = boxThemes[Math.floor(Math.random() * boxThemes.length)];
+        return {
+          x: Math.random() * width,
+          y: startRandomY ? Math.random() * height : -size - Math.random() * 140,
+          size,
+          speedY: Math.random() * 0.75 + 0.55,
+          swayAmp: Math.random() * 16 + 8,
+          swayFreq: Math.random() * 0.015 + 0.008,
+          phase: Math.random() * Math.PI * 2,
+          angle: (Math.random() - 0.5) * 0.4,
+          spin: (Math.random() - 0.5) * 0.008,
+          opacity: Math.random() * 0.35 + 0.55,
+          theme
+        };
+      }
+
+      function drawGift(g) {
+        ctx.save();
+        const swayX = g.x + Math.sin(g.y * g.swayFreq + g.phase) * g.swayAmp;
+        ctx.translate(swayX, g.y);
+        ctx.rotate(g.angle);
+        ctx.globalAlpha = g.opacity;
+
+        const s = g.size;
+        const half = s / 2;
+        const lidH = s * 0.26;
+        const ribW = Math.max(2.2, s * 0.14);
+
+        ctx.shadowColor = "rgba(212, 175, 55, 0.25)";
+        ctx.shadowBlur = 8;
+
+        ctx.fillStyle = g.theme.body;
+        ctx.fillRect(-half, -half + lidH * 0.6, s, s - lidH * 0.6);
+
+        ctx.fillStyle = g.theme.lid;
+        ctx.fillRect(-half - 1.5, -half, s + 3, lidH);
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = g.theme.ribbon;
+        ctx.fillRect(-ribW / 2, -half, ribW, s);
+        ctx.fillRect(-half - 1.5, -half + lidH * 0.35, s + 3, ribW * 0.85);
+
+        ctx.strokeStyle = g.theme.ribbon;
+        ctx.lineWidth = Math.max(1.6, s * 0.08);
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.16, -half - lidH * 0.25, s * 0.16, lidH * 0.32, -0.35, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(s * 0.16, -half - lidH * 0.25, s * 0.16, lidH * 0.32, 0.35, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function initPool() {
+        const count = width < 640 ? 10 : 18;
+        gifts = Array.from({ length: count }, () => createGift(true));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < gifts.length; i++) {
+          const g = gifts[i];
+          g.y += g.speedY;
+          g.angle += g.spin;
+          drawGift(g);
+          if (g.y > height + g.size * 2) {
+            gifts[i] = createGift(false);
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      initPool();
+      animate();
+      window.addEventListener("resize", () => {
+        resize();
+        initPool();
+      });
     })();
 
     // Motor Sparkles Core
