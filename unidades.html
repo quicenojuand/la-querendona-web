@@ -6,10 +6,8 @@
   <title>Unidades &amp; Pedidos Familiares | Navidad 2026 · La Querendona Foods</title>
   <meta name="description" content="Catálogo por unidades de La Querendona Foods en Navidad 2026. Novenas, tamales, buñuelos, natilla con mora y clásicos artesanales en Pereira y Dosquebradas." />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
@@ -87,7 +85,7 @@
       animation: santaSleighFly 18s linear infinite;
       filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.7));
     }
-    /* Lluvia de regalos navideños fija sobre toda la página sin bloquear clics */
+
     #navidad-gifts-canvas {
       position: fixed;
       inset: 0;
@@ -99,52 +97,12 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Cortinilla breve de entrada navideña */
-
-    #xmas-welcome-curtain {
-
-      z-index: 9999;
-
-      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
-
-    }
-
-    #xmas-welcome-curtain.curtain-hide {
-
-      transform: translateY(-120%) !important;
-
-      opacity: 0 !important;
-
-      pointer-events: none !important;
-
-      visibility: hidden !important;
-      display: none !important;
-
   </style>
 </head>
 <body class="bg-marfil text-[#1F1A17] selection:bg-borgona selection:text-white">
 
-  <!-- LLUVIA DE REGALOS NAVIDEÑOS EN TODA LA PÁGINA -->
-
   <canvas id="navidad-gifts-canvas"></canvas>
 
-  <!-- CORTINILLA BREVE DE BIENVENIDA NAVIDAD 2026 -->
-
-
-<div id="xmas-welcome-curtain" onclick="closeXmasCurtain()" class="fixed top-4 right-4 z-[90] max-w-sm bg-borgona/95 text-white flex flex-col items-center justify-center p-5 text-center rounded-3xl border border-dorado/60 shadow-2xl backdrop-blur-md cursor-pointer transition-all duration-500">
-    <span class="px-4 py-1 rounded-full bg-white/10 border border-dorado/60 text-champana font-mono text-[10px] sm:text-xs uppercase tracking-[0.26em] mb-5">
-      ✦ ¡Llegó la Navidad a La Querendona! ✦
-    </span>
-    <img src="./logo-navidad.JPG" alt="La Querendona Navidad 2026" onerror="this.onerror=null; this.src='./logo.JPG';" class="w-48 sm:w-64 h-auto rounded-3xl border border-dorado/50 shadow-2xl mb-5 object-contain" />
-    <h2 class="font-serif italic text-3xl sm:text-4xl text-champana">Edición Novenas &amp; Familia 2026</h2>
-    <p class="font-mono text-[11px] text-white/75 mt-1 mb-6">Pide desde 1 unidad · Pereira &amp; Dosquebradas</p>
-    <button type="button" onclick="closeXmasCurtain()" class="px-7 py-3 rounded-full bg-dorado text-borgonaOscuro font-mono text-xs font-bold uppercase tracking-[0.18em] hover:bg-white transition shadow-lg">
-      Ver Catálogo Navideño →
-    </button>
-  </div>
-
-  <!-- BARRA SUPERIOR FIJA (CON BANNER NAVIDEÑO SIEMPRE VISIBLE AL BAJAR) -->
   <header class="sticky top-0 z-40 bg-marfil/95 backdrop-blur-md border-b border-[#E8E0D5] shadow-xs">
     <div id="navidad-sticky-bar" class="navidad-banner-bg text-white border-b border-dorado/50 px-3 sm:px-6 py-1.5">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 font-mono text-[10px] sm:text-xs">
@@ -163,7 +121,6 @@
           <span id="navidad-countdown-top" class="text-[#F5E6C8] font-bold tracking-wider">--d:--h:--m:--s</span>
         </a>
       </div>
-
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
@@ -194,9 +151,7 @@
     </div>
   </header>
 
-  <!-- BANNER DESTACADO NAVIDAD 2026 CON TRINEO DE SANTA -->
   <section id="navidad-hero-banner" class="relative overflow-hidden navidad-banner-bg text-white border-b-2 border-dorado/60 px-4 sm:px-6 py-9 sm:py-12">
-    <!-- Trineo de Santa y Renos cruzando suavemente -->
     <div class="santa-sleigh-runner" aria-hidden="true">
       <svg width="150" height="36" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M6 26 C18 26, 26 20, 34 20 L48 20 C52 20, 56 14, 60 14 L64 14 C62 20, 58 26, 52 28 L12 28 C8 28, 6 27, 6 26 Z" fill="#D4AF37"/>
@@ -236,7 +191,6 @@
     </div>
   </section>
 
-  <!-- HERO EDITORIAL CON VIDEO AMBIENTAL -->
   <section class="relative overflow-hidden border-b border-[#E8E0D5] bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <div class="lg:col-span-7 space-y-5">
@@ -299,7 +253,6 @@
     </div>
   </section>
 
-  <!-- COTIZADOR RÁPIDO CON CHECKLIST MULTIPRODUCTO -->
   <section id="armador" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
       <div>
@@ -404,7 +357,6 @@
     </div>
   </section>
 
-  <!-- CATÁLOGO PRINCIPAL -->
   <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
@@ -434,7 +386,6 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="border-t border-[#E8E0D5] bg-white py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E625A]">
       <div class="text-center sm:text-left">
@@ -449,7 +400,6 @@
     </div>
   </footer>
 
-  <!-- MODAL DE DETALLE -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#E6DCCF]">
       <div class="relative aspect-[16/10] bg-crema overflow-hidden">
@@ -484,7 +434,6 @@
     </div>
   </div>
 
-  <!-- CARRITO DESLIZABLE -->
   <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden"></div>
   <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
     <div class="px-6 py-5 border-b border-[#EFE8DE] flex items-center justify-between bg-marfil">
@@ -573,7 +522,6 @@
       setInterval(tick, 1000);
     }
 
-    // Lluvia mágica de copos de nieve brillantes y regalos navideños en toda la página
     (function initNavidadGifts() {
       const canvas = document.getElementById('navidad-gifts-canvas');
       if (!canvas) return;
@@ -724,7 +672,6 @@
     }
 
     const PRODUCTS = [
-      // NAVIDAD &amp; NOVENAS 2026
       { id: "REF-01", soldOut: true,  category: "navidad", badge: "Favorito Novenas", name: "Cono Gourmet Novena", price: 7600, shortDesc: "3 buñuelos artesanales de 15 g + 45 g de natilla con mora y coco en cono gourmet.", includes: "Incluye: 3 buñuelos (15 g c/u), porción de 45 g de natilla artesanal con mora y coco, y empaque cono gourmet." },
       { id: "REF-02", soldOut: false, category: "navidad", badge: "Antojo Rápido", name: "Tamal Antojito", price: 8200, shortDesc: "1 Tamal Antojito tradicional acompañado de 1 buñuelo artesanal de 15 g.", includes: "Incluye: 1 Tamal Antojito tradicional, 1 buñuelo artesanal (15 g) y empaque individual." },
       { id: "REF-03", soldOut: false, category: "navidad", badge: "Edición Pesebre", name: "Cajita Tradición Pesebre", price: 8600, shortDesc: "3 buñuelos artesanales de 15 g + 60 g de natilla con mora y coco en cajita de regalo.", includes: "Incluye: 3 buñuelos (15 g c/u), 60 g de natilla artesanal con mora y coco, y cajita temática Pesebre." },
@@ -733,7 +680,6 @@
       { id: "REF-06", soldOut: false, category: "navidad", badge: "Más Completo", name: "Combo Trío Tradición 3 en 1", price: 13100, shortDesc: "1 Tamal Antojito + 2 buñuelos de 15 g + 60 g de natilla en caja térmica.", includes: "Incluye: 1 Tamal Antojito, 2 buñuelos (15 g c/u), 60 g de natilla artesanal y caja térmica." },
       { id: "REF-07", soldOut: false, category: "navidad", badge: "Nuevo · Sellado", name: "Domo Natilla, Mora &amp; Buñuelos", price: 7600, shortDesc: "Natilla artesanal en domo sellado con 2 buñuelitos de 15 g y vasito independiente de mermelada de mora.", includes: "Incluye: Porción individual de natilla tradicional, 2 buñuelos artesanales (15 g c/u), vasito de mermelada de mora y doble sello de seguridad La Querendona." },
 
-      // CLÁSICOS DE LA CASA
       { id: "CLA-01", soldOut: false, category: "clasicos", badge: "Receta de Casa", name: "Tamal Tradicional (500 g)", price: 17500, shortDesc: "Tamal colombiano completo en hoja de bijao, jugoso y empacado al vacío listo para calentar.", includes: "Presentación: 500 g empacado al vacío. Conservación en refrigeración o congelación." },
       { id: "CLA-02", soldOut: false, category: "clasicos", badge: "Para Compartir", name: "Bandeja Familiar de Natilla (500 g)", price: 16500, shortDesc: "Natilla artesanal cremosa con dulce de mora en práctico empaque de aluminio, rinde 6 a 8 porciones.", includes: "Presentación: Bandeja práctica de aluminio sellada de 500 g con dulce artesanal de mora." },
       { id: "CLA-03", soldOut: false, category: "clasicos", badge: "Crocantes", name: "Docena de Buñuelos Artesanales", price: 21900, shortDesc: "12 buñuelos medianos (35 g c/u) con queso costeño y dorado parejo en bolsa kraft.", includes: "Presentación: Bolsa de papel kraft sellada con 12 buñuelos recién hechos." },
@@ -750,7 +696,7 @@
     };
     let cart = JSON.parse(localStorage.getItem("lq_unidades_cart_v2") || "{}");
 
-    PRODUCTS.forEach(p => { if (p.soldOut &amp;&amp; cart[p.id]) delete cart[p.id]; });
+    PRODUCTS.forEach(p => { if (p.soldOut && cart[p.id]) delete cart[p.id]; });
     localStorage.setItem("lq_unidades_cart_v2", JSON.stringify(cart));
 
     const COP = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
@@ -788,7 +734,7 @@
     function toggleChecklistItem(id, checked) {
       if (!checklistState[id]) checklistState[id] = { checked, qty: 1 };
       else checklistState[id].checked = checked;
-      if (checked &amp;&amp; (!checklistState[id].qty || checklistState[id].qty < 1)) checklistState[id].qty = 1;
+      if (checked && (!checklistState[id].qty || checklistState[id].qty < 1)) checklistState[id].qty = 1;
       renderChecklist();
     }
 
@@ -821,7 +767,7 @@
       container.innerHTML = list.map(p => {
         const isSoldOut = !!p.soldOut;
         const st = checklistState[p.id] || { checked: false, qty: 1 };
-        const active = !isSoldOut &amp;&amp; st.checked;
+        const active = !isSoldOut && st.checked;
         const imgSrc = IMAGE_CONFIG[p.id] || getFallbackSVG(p.name);
 
         return `
@@ -878,7 +824,7 @@
 
       PRODUCTS.forEach(p => {
         const st = checklistState[p.id];
-        if (!p.soldOut &amp;&amp; st &amp;&amp; st.checked &amp;&amp; st.qty > 0) {
+        if (!p.soldOut && st && st.checked && st.qty > 0) {
           totalUnits += st.qty;
           subtotal += p.price * st.qty;
           selected.push({ p, qty: st.qty });
@@ -943,7 +889,7 @@
       let added = 0;
       PRODUCTS.forEach(p => {
         const st = checklistState[p.id];
-        if (!p.soldOut &amp;&amp; st &amp;&amp; st.checked &amp;&amp; st.qty > 0) {
+        if (!p.soldOut && st && st.checked && st.qty > 0) {
           cart[p.id] = (cart[p.id] || 0) + st.qty;
           added++;
         }
@@ -1049,7 +995,7 @@
     function renderCartDrawer() {
       const entries = Object.entries(cart).filter(([id, q]) => {
         const p = PRODUCTS.find(x => x.id === id);
-        return q > 0 &amp;&amp; p &amp;&amp; !p.soldOut;
+        return q > 0 && p && !p.soldOut;
       });
       let totalUnits = 0, subtotal = 0;
       const container = document.getElementById("cart-items");
@@ -1121,7 +1067,7 @@
     function sendWhatsAppOrder() {
       const entries = Object.entries(cart).filter(([id, q]) => {
         const p = PRODUCTS.find(x => x.id === id);
-        return q > 0 &amp;&amp; p &amp;&amp; !p.soldOut;
+        return q > 0 && p && !p.soldOut;
       });
       if (entries.length === 0) { alert("Agrega al menos un producto a tu pedido."); return; }
 
@@ -1199,32 +1145,6 @@
       modal.classList.remove("flex");
     }
 
-
-
-
-    function closeXmasCurtain() {
-
-      const c = document.getElementById('xmas-welcome-curtain');
-
-      if (!c) return;
-
-      c.classList.add('curtain-hide');
-
-      c.style.transform = 'translateY(-120%)';
-
-      c.style.opacity = '0';
-
-      c.style.pointerEvents = 'none';
-
-      c.style.display = 'none';
-
-    }
-
-    setTimeout(closeXmasCurtain, 1100);
-
-    document.addEventListener('DOMContentLoaded', () => setTimeout(closeXmasCurtain, 1200));
-
-    window.addEventListener('load', () => setTimeout(closeXmasCurtain, 1200));
     initNavidadCountdown();
     renderChecklist();
     renderCatalog();
