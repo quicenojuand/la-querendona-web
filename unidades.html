@@ -101,14 +101,25 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* Cortinilla breve de entrada navideña */
+
     #xmas-welcome-curtain {
+
+      z-index: 9999;
+
       transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+
     }
+
     #xmas-welcome-curtain.curtain-hide {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
+
+      transform: translateY(-120%) !important;
+
+      opacity: 0 !important;
+
+      pointer-events: none !important;
+
+      visibility: hidden !important;
+      display: none !important;
 
   </style>
 </head>
@@ -119,7 +130,9 @@
   <canvas id="navidad-gifts-canvas"></canvas>
 
   <!-- CORTINILLA BREVE DE BIENVENIDA NAVIDAD 2026 -->
-  <div id="xmas-welcome-curtain" class="fixed inset-0 z-[90] bg-borgona text-white flex flex-col items-center justify-center p-6 text-center">
+
+
+<div id="xmas-welcome-curtain" onclick="closeXmasCurtain()" class="fixed top-4 right-4 z-[90] max-w-sm bg-borgona/95 text-white flex flex-col items-center justify-center p-5 text-center rounded-3xl border border-dorado/60 shadow-2xl backdrop-blur-md cursor-pointer transition-all duration-500">
     <span class="px-4 py-1 rounded-full bg-white/10 border border-dorado/60 text-champana font-mono text-[10px] sm:text-xs uppercase tracking-[0.26em] mb-5">
       ✦ ¡Llegó la Navidad a La Querendona! ✦
     </span>
@@ -1187,15 +1200,31 @@
     }
 
 
-    function closeXmasCurtain() {
-      const c = document.getElementById('xmas-welcome-curtain');
-      if (c &amp;&amp; !c.classList.contains('curtain-hide')) {
-        c.classList.add('curtain-hide');
-        setTimeout(() => c.classList.add('hidden'), 850);
-      }
-    }
-    setTimeout(closeXmasCurtain, 1500);
 
+
+    function closeXmasCurtain() {
+
+      const c = document.getElementById('xmas-welcome-curtain');
+
+      if (!c) return;
+
+      c.classList.add('curtain-hide');
+
+      c.style.transform = 'translateY(-120%)';
+
+      c.style.opacity = '0';
+
+      c.style.pointerEvents = 'none';
+
+      c.style.display = 'none';
+
+    }
+
+    setTimeout(closeXmasCurtain, 1100);
+
+    document.addEventListener('DOMContentLoaded', () => setTimeout(closeXmasCurtain, 1200));
+
+    window.addEventListener('load', () => setTimeout(closeXmasCurtain, 1200));
     initNavidadCountdown();
     renderChecklist();
     renderCatalog();
