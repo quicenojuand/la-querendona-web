@@ -234,7 +234,17 @@
 
       <div class="lg:col-span-5">
         <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCCF] bg-borgonaOscuro aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
+
           <video
+            src="./web-hero-bunuelos.mp4"
+            poster="./ref-01.JPG"
+            preload="metadata"
+            autoplay
+            muted
+            loop
+            playsinline
+            class="w-full h-full object-cover"
+          ></video>
             src="./web-hero-bunuelos.mp4"
             poster="./ref-01.JPG"
             autoplay
@@ -536,7 +546,15 @@
         { body: '#2D4A36', lid: '#3A5E46', ribbon: '#E5BE52' }
       ];
 
+
       function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
         const dpr = window.devicePixelRatio || 1;
         width = window.innerWidth;
         height = window.innerHeight;
@@ -621,12 +639,30 @@
         ctx.restore();
       }
 
+
       function initPool() {
+        const count = width < 640 ? 12 : 20;
+        elements = Array.from({ length: count }, () => createElement(true));
+      }
         const count = width < 640 ? 20 : 38;
         elements = Array.from({ length: count }, () => createElement(true));
       }
 
+
       function animate() {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < elements.length; i++) {
+            const el = elements[i];
+            el.y += el.speedY;
+            el.angle += el.spin;
+            if (el.type === 'snowflake') drawSnowflake(el);
+            else drawGift(el);
+            if (el.y > height + el.size * 2) elements[i] = createElement(false);
+          }
+        }
+        requestAnimationFrame(animate);
+      }
         ctx.clearRect(0, 0, width, height);
         for (let i = 0; i < elements.length; i++) {
           const el = elements[i];
@@ -780,7 +816,8 @@
                 onchange="toggleChecklistItem('${p.id}', this.checked)"
                 class="w-5 h-5 accent-[#4A121A] rounded cursor-pointer shrink-0"
               />
-              <img src="${imgSrc}" alt="${p.name}" onerror="this.onerror=null; this.src='${getFallbackSVG(p.name)}';" class="w-12 h-12 rounded-xl object-cover border border-[#EFE8DE] shrink-0 ${isSoldOut ? 'grayscale' : ''}" />
+
+              <img src="${imgSrc}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${getFallbackSVG(p.name)}';" class="w-12 h-12 rounded-xl object-cover border border-[#EFE8DE] shrink-0 ${isSoldOut ? 'grayscale' : ''}" />
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-mono text-[10px] font-bold text-dorado">${p.id}</span>
@@ -915,7 +952,8 @@
         return `
           <article class="${isSoldOut ? 'opacity-85' : 'card-hover'} bg-white rounded-3xl border border-[#E6DCCF] overflow-hidden flex flex-col">
             <div class="relative aspect-[4/3] bg-crema overflow-hidden cursor-pointer group" onclick="openModal('${p.id}')">
-              <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.src='${getFallbackSVG(p.name)}';" class="w-full h-full object-cover ${isSoldOut ? 'grayscale-[45%] brightness-75' : 'group-hover:scale-105'} transition-transform duration-500" />
+
+              <img src="${imgSrc}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${getFallbackSVG(p.name)}';" class="w-full h-full object-cover ${isSoldOut ? 'grayscale-[45%] brightness-75' : 'group-hover:scale-105'} transition-transform duration-500" />
 
               ${isSoldOut ? `
                 <div class="absolute inset-0 bg-borgonaOscuro/35 flex items-center justify-center p-4">
@@ -1145,7 +1183,25 @@
       modal.classList.remove("flex");
     }
 
+
     initNavidadCountdown();
+    renderChecklist();
+    renderCatalog();
+    renderCartDrawer();
+
+    const heroVideo = document.querySelector('#navidad-hero-banner video');
+    if (heroVideo && 'IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            heroVideo.play().catch(() => {});
+          } else {
+            heroVideo.pause();
+          }
+        });
+      }, { threshold: 0.2 });
+      videoObserver.observe(heroVideo);
+    }
     renderChecklist();
     renderCatalog();
     renderCartDrawer();
