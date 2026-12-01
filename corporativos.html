@@ -7,7 +7,6 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
@@ -173,24 +172,38 @@
   <canvas id="navidad-gifts-canvas"></canvas>
 
   <!-- CORTINA DE ENTRADA NAVIDEÑA -->
+
   <div id="brand-preloader" class="fixed inset-0 z-[100] bg-querendona-700 text-white flex flex-col justify-between p-6 sm:p-12">
+
     <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.25em] text-panela-400 uppercase">
+
       <span>LA QUERENDONA FOODS · NAVIDAD 2026</span>
+
       <span>PEREIRA · DOSQUEBRADAS · ARMENIA</span>
+
     </div>
+
+
 
     <div class="my-auto text-center max-w-2xl mx-auto flex flex-col items-center">
 
+
+
       <span class="px-4 py-1 rounded-full bg-white/10 border border-panela-400/60 text-panela-400 font-mono text-[10px] sm:text-xs uppercase tracking-[0.26em] mb-4">
+
         ✦ ¡Llegó la Navidad a La Querendona! ✦
+
       </span>
+
       <img
-        src="logo-navidad.JPG"
+
+        src="./logo-navidad.JPG"
+
         alt="Logotipo Oficial Navidad La Querendona — Reconstruyendo el Sabor"
-        data-is-logo="true"
-        data-fallback-id="preloader-svg-logo"
-        onerror="tryNextExt(this)"
-        class="w-72 sm:w-96 h-auto rounded-3xl border border-panela-400/40 shadow-2xl mb-6 object-contain"
+
+        onerror="this.onerror=null; this.src='./logo.JPG'; if (!this.complete || this.naturalWidth === 0) { this.style.display='none'; const fb = document.getElementById('preloader-svg-logo'); if (fb) fb.classList.remove('hidden'); }"
+
+        class="w-72 sm:w-96 h-auto rounded-3xl border border-panela-400/40 shadow-2xl mb-6 object-contain block"
       />
 
       <div id="preloader-svg-logo" class="hidden mb-6 px-8 py-6 rounded-[2.5rem] border-2 border-panela-400 bg-querendona-700 shadow-2xl">
@@ -398,8 +411,12 @@
           </div>
 
           <div class="lg:col-span-6">
+
             <div class="luxury-card relative rounded-[2rem] overflow-hidden bg-white p-2" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
+
               <video
+
+                preload="metadata"
                 autoplay
                 loop
                 muted
@@ -460,7 +477,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="luxury-card rounded-3xl bg-white hairline-box p-5 sm:p-6 flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
             <div class="aspect-video rounded-2xl overflow-hidden bg-white mb-5">
-              <video autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
+
+              <video preload="metadata" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
                 <source src="web-hero-bunuelos.mp4" type="video/mp4" />
                 <source src="web-hero-bunuelos.MP4" type="video/mp4" />
               </video>
@@ -477,7 +495,8 @@
 
           <div class="luxury-card rounded-3xl bg-white hairline-box p-5 sm:p-6 flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
             <div class="aspect-video rounded-2xl overflow-hidden bg-white mb-5">
-              <video autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
+
+              <video preload="metadata" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
                 <source src="web-tamal-3d.mp4" type="video/mp4" />
                 <source src="web-tamal-3d.MP4" type="video/mp4" />
               </video>
@@ -494,7 +513,8 @@
 
           <div class="luxury-card rounded-3xl bg-white hairline-box p-5 sm:p-6 flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
             <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-white mb-5">
-              <video autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
+
+              <video preload="metadata" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
                 <source src="web-mantequilla-3d.mp4" type="video/mp4" />
                 <source src="web-mantequilla-3d.MP4" type="video/mp4" />
               </video>
@@ -511,7 +531,8 @@
 
           <div class="luxury-card rounded-3xl bg-white hairline-box p-5 sm:p-6 flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
             <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-white mb-5">
-              <video autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
+
+              <video preload="metadata" autoplay loop muted playsinline class="w-full h-full object-cover hidden" onloadeddata="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');">
                 <source src="web-natilla-3d.mp4" type="video/mp4" />
                 <source src="web-natilla-3d.MP4" type="video/mp4" />
               </video>
@@ -869,8 +890,10 @@
         { body: '#2D4A36', lid: '#3A5E46', ribbon: '#E5BE52' }
       ];
 
+
       function resize() {
-        const dpr = window.devicePixelRatio || 1;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = width * dpr;
@@ -906,8 +929,6 @@
         ctx.globalAlpha = p.opacity;
         ctx.strokeStyle = p.color;
         ctx.lineWidth = 1.2;
-        ctx.shadowColor = '#D4AF37';
-        ctx.shadowBlur = 6;
 
         const r = p.size;
         for (let i = 0; i < 6; i++) {
@@ -943,14 +964,19 @@
         ctx.restore();
       }
 
+
       function initPool() {
-        const count = width < 640 ? 25 : 45;
+
+        const count = width < 640 ? 12 : 20;
         items = Array.from({ length: count }, () => createParticle(true));
       }
 
+
       function animate() {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < items.length; i++) {
+
+        if (!document.hidden) {
+
+          ctx.clearRect(0, 0, width, height);
           const p = items[i];
           p.y += p.speedY;
           p.angle += p.spin;
@@ -958,8 +984,10 @@
           else drawGift(p);
           if (p.y > height + p.size * 2) items[i] = createParticle(false);
         }
+
+        }
+
         requestAnimationFrame(animate);
-      }
 
       resize();
       initPool();
@@ -978,15 +1006,17 @@
       const f = document.getElementById('preloader-fill');
       if (f) f.style.width = '100%';
     }, 80);
+
     setTimeout(() => {
+
       const p = document.getElementById('brand-preloader');
+
       if (p && !p.classList.contains('curtain-up')) enterExperience();
-    }, 1800);
+
+    }, 1600);
+
 
     try {
-      const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
-      requestAnimationFrame(raf);
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
         gsap.from('.hero-anim', { y: 24, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out', delay: 0.25 });
@@ -1124,7 +1154,8 @@
             <article class="${isSoldOut ? 'opacity-85' : 'luxury-card'} rounded-3xl bg-white hairline-box overflow-hidden flex flex-col justify-between" ${isSoldOut ? '' : 'onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)"'}>
               <div>
                 <div class="aspect-[4/5] overflow-hidden bg-alabaster relative">
-                  <img src="${item.img}" alt="${item.name}" onerror="tryNextExt(this)" class="w-full h-full object-cover ${isSoldOut ? 'grayscale-[45%] brightness-75' : ''}" />
+
+                  <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="tryNextExt(this)" class="w-full h-full object-cover ${isSoldOut ? 'grayscale-[45%] brightness-75' : ''}" />
                   ${isSoldOut ? `
                     <div class="absolute inset-0 bg-querendona-700/35 flex items-center justify-center p-4">
                       <div class="px-6 py-2.5 rounded-full bg-querendona-700 text-panela-400 border-2 border-panela-400/90 shadow-xl font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.26em]">
@@ -1183,7 +1214,8 @@
                     src="${item.img}"
                     alt="${item.shortName}"
                     onerror="tryNextExt(this)"
-                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-stoneborder shrink-0 ${isSoldOut ? 'grayscale' : ''}"
+
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-stoneborder shrink-0 ${isSoldOut ? 'grayscale' : ''}" loading="lazy" decoding="async"
                   />
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
@@ -1214,7 +1246,8 @@
           <article class="luxury-card rounded-3xl bg-alabaster/70 hairline-box overflow-hidden flex flex-col justify-between" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
             <div>
               <div class="aspect-[16/11] overflow-hidden bg-white relative">
-                <img src="${item.img}" alt="${item.name}" onerror="tryNextExt(this)" class="w-full h-full object-cover" />
+
+                <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="tryNextExt(this)" class="w-full h-full object-cover" />
                 <span class="absolute bottom-3 right-3 px-3.5 py-1 rounded-full bg-ink-950 text-white font-mono text-xs font-semibold">
                   ${formatCOP(item.scale1Price)}
                 </span>
@@ -1261,7 +1294,8 @@
                 onchange="toggleChecklistItem('${item.sku}', this.checked)"
                 class="w-5 h-5 accent-querendona-700 rounded cursor-pointer shrink-0"
               />
-              <img src="${item.img}" alt="${item.shortName}" onerror="tryNextExt(this)" class="w-12 h-12 rounded-xl object-cover shrink-0 ${isSoldOut ? 'grayscale' : ''}" />
+
+              <img src="${item.img}" alt="${item.shortName}" loading="lazy" decoding="async" onerror="tryNextExt(this)" class="w-12 h-12 rounded-xl object-cover shrink-0 ${isSoldOut ? 'grayscale' : ''}" />
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-mono text-[10px] font-bold text-querendona-700">${item.sku}</span>
@@ -1546,7 +1580,21 @@
       initNavidadCountdown();
       renderCatalogs();
       renderChecklist();
+
       updateCartUI();
+
+      if ('IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.play().catch(() => {});
+            } else {
+              entry.target.pause();
+            }
+          });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('video').forEach(video => videoObserver.observe(video));
+      }
     };
   </script>
 </body>
