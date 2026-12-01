@@ -121,6 +121,45 @@
       z-index: 15;
       pointer-events: none;
     }
+
+    /* Animación de gorrito navideño cayendo suavemente sobre el número 6 */
+    @keyframes santaHatDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-85px) rotate(-20deg) scale(0.85);
+      }
+      25% {
+        opacity: 1;
+      }
+      72% {
+        opacity: 1;
+        transform: translateY(3px) rotate(16deg) scale(1.04);
+      }
+      86% {
+        opacity: 1;
+        transform: translateY(-4px) rotate(9deg) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(12deg) scale(1);
+      }
+    }
+
+    .santa-hat-drop {
+      position: absolute;
+      top: -0.95em;
+      right: -0.35em;
+      width: 1.55em;
+      height: auto;
+      opacity: 0;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+      transform-origin: center bottom;
+      z-index: 35;
+    }
+
+    .santa-hat-active {
+      animation: santaHatDrop 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+    }
   </style>
 </head>
 <body class="bg-black text-white antialiased overflow-hidden select-none">
@@ -151,10 +190,36 @@
 
       <!-- Frase "HECHO CON AMOR" -->
 
+
+      <!-- Frase "HECHO CON AMOR" + Gorrito navideño sobre el 6 -->
+
       <div class="relative z-30 text-center -mt-10 sm:-mt-14 pb-1">
-        <p id="hecho-con-amor-text" class="hecho-con-amor-reveal italic font-semibold text-sm sm:text-lg md:text-xl tracking-[0.14em] uppercase">
-          Hecho con amor · Navidad 2026
-        </p>
+
+        <div class="relative inline-block text-sm sm:text-lg md:text-xl">
+
+          <p id="hecho-con-amor-text" class="hecho-con-amor-reveal italic font-semibold tracking-[0.14em] uppercase">
+
+            Hecho con amor · Navidad 2026
+
+          </p>
+          <svg id="santa-hat-6" class="santa-hat-drop pointer-events-none" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="hatRed" x1="12" y1="8" x2="48" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DC2626" />
+                <stop offset="55%" stop-color="#991B1B" />
+                <stop offset="100%" stop-color="#5C0E14" />
+              </linearGradient>
+              <linearGradient id="hatFur" x1="8" y1="36" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#E7E0D6" />
+              </linearGradient>
+            </defs>
+            <path d="M12 38 C16 14, 34 6, 52 22 C44 21, 41 28, 44 38 Z" fill="url(#hatRed)" />
+            <path d="M14 37 C18 18, 33 11, 49 22 C42 20, 36 22, 34 37 Z" fill="#FFFFFF" fill-opacity="0.14" />
+            <rect x="8" y="34" width="38" height="11" rx="5.5" fill="url(#hatFur)" />
+            <circle cx="53" cy="25" r="6.5" fill="url(#hatFur)" />
+          </svg>
+        </div>
       </div>
 
     </div>
@@ -234,6 +299,9 @@
         if (phraseTriggered) return;
         phraseTriggered = true;
         phrase.classList.add("hecho-con-amor-active");
+
+        const hat = document.getElementById("santa-hat-6");
+        if (hat) hat.classList.add("santa-hat-active");
       }
 
       if (!video) return;
