@@ -147,13 +147,6 @@
       pointer-events: none;
     }
 
-    #brand-preloader {
-      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
-    }
-    #brand-preloader.curtain-up {
-      transform: translateY(-100%);
-    }
-
     @keyframes santaSleighFly {
       0% { transform: translateX(-180px) translateY(4px) rotate(-2deg); opacity: 0; }
       8% { opacity: 0.92; }
@@ -175,63 +168,6 @@
 
   <!-- LLUVIA DE REGALOS NAVIDEÑOS EN TODA LA PÁGINA -->
   <canvas id="navidad-gifts-canvas"></canvas>
-
-  <!-- CORTINA DE ENTRADA NAVIDEÑA -->
-
-  <div id="brand-preloader" class="fixed inset-0 z-[100] bg-querendona-700 text-white flex flex-col justify-between p-6 sm:p-12">
-
-    <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.25em] text-panela-400 uppercase">
-
-      <span>LA QUERENDONA FOODS · NAVIDAD 2026</span>
-
-      <span>PEREIRA · DOSQUEBRADAS · ARMENIA</span>
-
-    </div>
-
-
-
-    <div class="my-auto text-center max-w-2xl mx-auto flex flex-col items-center">
-
-
-
-      <span class="px-4 py-1 rounded-full bg-white/10 border border-panela-400/60 text-panela-400 font-mono text-[10px] sm:text-xs uppercase tracking-[0.26em] mb-4">
-
-        ✦ ¡Llegó la Navidad a La Querendona! ✦
-
-      </span>
-
-      <img
-
-        src="./logo-navidad.JPG"
-
-        alt="Logotipo Oficial Navidad La Querendona — Reconstruyendo el Sabor"
-
-        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./logo.JPG';}else{this.style.display='none';const fb=document.getElementById('preloader-svg-logo');if(fb)fb.classList.remove('hidden');}"
-        onerror="this.onerror=null; this.src='./logo.JPG'; if (!this.complete || this.naturalWidth === 0) { this.style.display='none'; const fb = document.getElementById('preloader-svg-logo'); if (fb) fb.classList.remove('hidden'); }"
-
-        class="w-72 sm:w-96 h-auto rounded-3xl border border-panela-400/40 shadow-2xl mb-6 object-contain block"
-      />
-
-      <div id="preloader-svg-logo" class="hidden mb-6 px-8 py-6 rounded-[2.5rem] border-2 border-panela-400 bg-querendona-700 shadow-2xl">
-        <span class="block font-serif text-3xl sm:text-5xl tracking-wider text-panela-400 font-bold mt-1">LA QUERENDONA®</span>
-        <span class="block font-sans text-xs tracking-[0.22em] text-panela-400/90 mt-1">Feliz Navidad · Reconstruyendo el sabor</span>
-      </div>
-
-      <div class="w-48 h-[1px] bg-white/25 mx-auto overflow-hidden mb-6">
-        <div id="preloader-fill" class="h-full bg-panela-400 w-0 transition-all duration-700"></div>
-      </div>
-
-      <button type="button" onclick="enterExperience()" class="px-8 py-3.5 rounded-full bg-panela-400 text-ink-950 font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-white transition shadow-lg">
-
-        Entrar a la Edición Navidad 2026 →
-      </button>
-    </div>
-
-    <div class="flex items-center justify-between text-[10px] font-mono text-white/70 uppercase tracking-widest">
-      <span>WhatsApp Compras: +57 311 648 8685</span>
-      <span>Comercial@laquerendonafoods.com</span>
-    </div>
-  </div>
 
   <!-- BARRA SUPERIOR FIJA CON BANNER NAVIDEÑO Y CONTADOR -->
   <header class="sticky top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md hairline-b shadow-xs">
@@ -969,42 +905,6 @@
       window.addEventListener('resize', () => { resize(); initPool(); });
     })();
     // Efecto de Nieve Navideña Brillante & Regalos La Querendona (Máxima Calidad)
-
-
-    function enterExperience() {
-
-      const pre = document.getElementById('brand-preloader');
-
-      if (pre) {
-
-        pre.style.pointerEvents = 'none';
-
-        pre.classList.add('curtain-up');
-
-        setTimeout(() => {
-
-          pre.classList.add('hidden');
-
-          pre.style.display = 'none';
-
-        }, 900);
-
-      }
-
-    }
-    setTimeout(() => {
-      const f = document.getElementById('preloader-fill');
-      if (f) f.style.width = '100%';
-    }, 80);
-
-    setTimeout(() => {
-
-      const p = document.getElementById('brand-preloader');
-
-      if (p && !p.classList.contains('curtain-up')) enterExperience();
-
-    }, 1600);
-
 
     try {
       if (window.gsap && window.ScrollTrigger) {
