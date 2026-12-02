@@ -713,8 +713,10 @@
       function drawOrnament(node) {
         ctx.save();
 
+
+        ctx.translate(node.screenX, node.screenY);
+
         const swing = Math.sin(tick * 0.02 + node.baseAngle) * 0.035;
-        const swing = Math.sin(tick * 0.032 + node.baseAngle) * 0.055;
         ctx.rotate(swing);
         ctx.scale(node.scale, node.scale);
 
