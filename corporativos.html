@@ -878,6 +878,90 @@
       setInterval(tick, 1000);
     }
 
+
+    // Efecto de Nieve Navideña Gris Sutil (~10-15% negro) visible sobre fondo claro
+    (function initNavidadSnow() {
+      const canvas = document.getElementById('navidad-gifts-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0, height = 0, items = [];
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticle(randomY = true) {
+        const size = Math.random() * 7 + 6;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -size - Math.random() * 120,
+          size,
+          speedY: Math.random() * 1.0 + 0.85,
+          swayAmp: Math.random() * 16 + 6,
+          swayFreq: Math.random() * 0.012 + 0.005,
+          phase: Math.random() * Math.PI * 2,
+          angle: (Math.random() - 0.5) * 0.4,
+          spin: (Math.random() - 0.5) * 0.012,
+          opacity: Math.random() * 0.35 + 0.45,
+          color: Math.random() > 0.5 ? '#B8B8B8' : '#CCCCCC'
+        };
+      }
+
+      function drawSnowflake(p) {
+        ctx.save();
+        const swayX = p.x + Math.sin(p.y * p.swayFreq + p.phase) * p.swayAmp;
+        ctx.translate(swayX, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = p.opacity;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+
+        const r = p.size;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -r);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.5);
+          ctx.lineTo(-r * 0.28, -r * 0.72);
+          ctx.moveTo(0, -r * 0.5);
+          ctx.lineTo(r * 0.28, -r * 0.72);
+          ctx.stroke();
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
+      }
+
+      function initPool() {
+        const count = width < 640 ? 24 : 44;
+        items = Array.from({ length: count }, () => createParticle(true));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < items.length; i++) {
+          const p = items[i];
+          p.y += p.speedY;
+          p.angle += p.spin;
+          drawSnowflake(p);
+          if (p.y > height + p.size * 2) items[i] = createParticle(false);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      initPool();
+      animate();
+      window.addEventListener('resize', () => { resize(); initPool(); });
+    })();
     // Efecto de Nieve Navideña Brillante & Regalos La Querendona (Máxima Calidad)
     (function initNavidadGifts() {
       const canvas = document.getElementById('navidad-gifts-canvas');
@@ -961,34 +1045,6 @@
         ctx.fillStyle = g.giftTheme.lid;
         ctx.fillRect(-half - 1.5, -half, s + 3, lidH);
         ctx.fillStyle = g.giftTheme.ribbon;
-        ctx.fillRect(-ribW / 2, -half, ribW, s);
-        ctx.fillRect(-half - 1.5, -half + lidH * 0.35, s + 3, ribW * 0.85);
-        ctx.restore();
-      }
-
-      function initPool() {
-        const count = width < 640 ? 22 : 40;
-        items = Array.from({ length: count }, () => createParticle(true));
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < items.length; i++) {
-          const p = items[i];
-          p.y += p.speedY;
-          p.angle += p.spin;
-          if (p.type === 'snowflake') drawSnowflake(p);
-          else drawGift(p);
-          if (p.y > height + p.size * 2) items[i] = createParticle(false);
-        }
-        requestAnimationFrame(animate);
-      }
-
-      resize();
-      initPool();
-      animate();
-      window.addEventListener('resize', () => { resize(); initPool(); });
-    })();
 
     function enterExperience() {
       const pre = document.getElementById('brand-preloader');
