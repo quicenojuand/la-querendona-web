@@ -51,12 +51,15 @@
       color: #1F1A17;
       font-family: 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-
       overflow-x: hidden;
       overflow-x: clip;
       max-width: 100%;
       width: 100%;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
 
     .card-hover {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
@@ -205,10 +208,10 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-        <a href="#armador" class="px-6 py-3.5 rounded-full bg-dorado text-borgonaOscuro font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition shadow-xl">
+        <a href="#armador" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-dorado text-borgonaOscuro font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:bg-white transition shadow-xl">
           Armar Pedido Navideño →
         </a>
-        <a href="#catalogo" class="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-dorado/70 text-white font-mono text-xs font-semibold uppercase tracking-wider transition">
+        <a href="#catalogo" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-dorado/70 text-white font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider transition">
           Ver Catálogo
         </a>
       </div>
@@ -232,10 +235,10 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#armador" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-xs font-semibold uppercase tracking-[0.16em] shadow-lg shadow-borgona/20 transition-all">
+          <a href="#armador" class="inline-flex items-center justify-center px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] shadow-lg shadow-borgona/20 transition-all">
             Armar mi Pedido Rápido
           </a>
-          <a href="#catalogo" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-marfil hover:bg-crema border border-[#D8CDBE] text-borgona text-xs font-semibold uppercase tracking-[0.16em] transition-all">
+          <a href="#catalogo" class="inline-flex items-center justify-center px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-marfil hover:bg-crema border border-[#D8CDBE] text-borgona text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] transition-all">
             Ver Catálogo con Fotos
           </a>
         </div>
@@ -296,7 +299,7 @@
     </div>
 
     <div class="grid lg:grid-cols-12 gap-7 items-start">
-      <div class="lg:col-span-7 bg-white rounded-3xl border border-[#E6DCCF] shadow-sm p-5 sm:p-7 space-y-4">
+      <div class="lg:col-span-7 min-w-0 w-full bg-white rounded-3xl border border-[#E6DCCF] shadow-sm p-4 sm:p-7 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#EFE8DE]">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[10px] uppercase tracking-wider font-mono text-[#8A7D73] mr-1">Atajos:</span>
@@ -313,10 +316,10 @@
           <button type="button" onclick="setChecklistTab('todos')" data-ctab="todos" class="ctab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-marfil border border-[#E6DCCF] text-[#5A4E47] hover:border-borgona transition whitespace-nowrap">Ver Todos (13)</button>
         </div>
 
-        <div id="checklist-items" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+        <div id="checklist-items" class="space-y-2.5 lg:max-h-[540px] lg:overflow-y-auto pr-1"></div>
       </div>
 
-      <div class="lg:col-span-5 lg:sticky lg:top-32 bg-white rounded-3xl border border-[#E6DCCF] shadow-lg p-5 sm:p-7 space-y-4">
+      <div class="lg:col-span-5 min-w-0 w-full lg:sticky lg:top-32 bg-white rounded-3xl border border-[#E6DCCF] shadow-lg p-4 sm:p-7 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-[#EFE8DE]">
           <div>
             <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-dorado block">Resumen en Vivo</span>
@@ -375,10 +378,10 @@
         </div>
 
         <div class="flex flex-col gap-2.5">
-          <button type="button" onclick="addChecklistToCart()" class="w-full py-3.5 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-xs font-semibold uppercase tracking-[0.16em] shadow-md transition-all active:scale-95">
+          <button type="button" onclick="addChecklistToCart()" class="w-full py-3 rounded-full bg-borgona hover:bg-borgonaOscuro text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] shadow-md transition-all active:scale-95">
             + Agregar Selección al Carrito
           </button>
-          <a id="calc-wa-btn" href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-bijao hover:bg-[#223929] text-white text-xs font-bold uppercase tracking-[0.16em] shadow-md flex items-center justify-center gap-2 transition-all">
+          <a id="calc-wa-btn" href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-bijao hover:bg-[#223929] text-white text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] shadow-md flex items-center justify-center gap-2 transition-all">
             <span>Pedir esta Combinación por WhatsApp</span>
           </a>
         </div>
@@ -553,7 +556,6 @@
       tick();
       setInterval(tick, 1000);
     }
-
 
 
 
@@ -761,6 +763,14 @@
       renderChecklist();
     }
 
+    function onChecklistInput(id, rawVal) {
+      const parsed = parseInt(rawVal, 10);
+      if (isNaN(parsed) || parsed < 1) return;
+      if (!checklistState[id]) checklistState[id] = { checked: true, qty: parsed };
+      else { checklistState[id].checked = true; checklistState[id].qty = parsed; }
+      updateChecklistSummary();
+    }
+
     function renderChecklist() {
       const container = document.getElementById("checklist-items");
       if (!container) return;
@@ -798,17 +808,19 @@
             ${isSoldOut ? `
               <span class="font-mono text-[10px] text-[#8A7D73] uppercase px-2">Sin stock</span>
             ` : `
-              <div class="flex items-center justify-between sm:justify-end gap-2.5 ${active ? '' : 'opacity-40 pointer-events-none'}">
+              <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#EFE8DE]/70 ${active ? '' : 'opacity-65'}">
                 <div class="inline-flex items-center bg-marfil border border-[#DDD3C5] rounded-full p-0.5">
-                  <button type="button" onclick="adjustChecklistQty('${p.id}', -1)" class="w-7 h-7 rounded-full bg-white text-borgona font-bold hover:bg-crema">−</button>
+                  <button type="button" onclick="adjustChecklistQty('${p.id}', -1)" class="w-8 h-8 rounded-full bg-white text-borgona font-bold hover:bg-crema">−</button>
                   <input
                     type="number"
+                    inputmode="numeric"
                     min="1"
                     value="${st.qty}"
+                    oninput="onChecklistInput('${p.id}', this.value)"
                     onchange="setChecklistQty('${p.id}', this.value)"
                     class="w-11 text-center font-mono text-xs font-bold text-borgona bg-transparent focus:outline-none"
                   />
-                  <button type="button" onclick="adjustChecklistQty('${p.id}', 1)" class="w-7 h-7 rounded-full bg-borgona text-white font-bold hover:bg-borgonaOscuro">+</button>
+                  <button type="button" onclick="adjustChecklistQty('${p.id}', 1)" class="w-8 h-8 rounded-full bg-borgona text-white font-bold hover:bg-borgonaOscuro">+</button>
                 </div>
                 <span class="font-mono text-xs font-bold text-borgona min-w-[74px] text-right">
                   ${active ? fmt(p.price * st.qty) : '$0'}
@@ -917,7 +929,7 @@
         const isSoldOut = !!p.soldOut;
 
         return `
-          <article class="${isSoldOut ? 'opacity-85' : 'card-hover'} bg-white rounded-3xl border border-[#E6DCCF] overflow-hidden flex flex-col">
+          <article class="${isSoldOut ? 'opacity-85' : 'card-hover'} min-w-0 bg-white rounded-3xl border border-[#E6DCCF] overflow-hidden flex flex-col">
             <div class="relative aspect-[4/3] bg-crema overflow-hidden cursor-pointer group" onclick="openModal('${p.id}')">
 
               <img src="${imgSrc}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${getFallbackSVG(p.name)}';" class="w-full h-full object-cover ${isSoldOut ? 'grayscale-[45%] brightness-75' : 'group-hover:scale-105'} transition-transform duration-500" />
@@ -1048,7 +1060,7 @@
       const shipPct = Math.min(100, Math.round((total / FREE_SHIPPING_THRESHOLD) * 100));
       document.getElementById("shipping-progress-bar").style.width = shipPct + "%";
       document.getElementById("shipping-progress-pct").textContent = shipPct + "%";
-      document.getElementById("shipping-progress-text").textContent = freeShipping ? "¡Tienes Domicilio Gratis en Pereira/Dosquebradas!" : `Te faltan ${fmt(FREE_SHIPPING_THRESHOLD - total)} para Domicilio Gratis`;
+      document.getElementById("shipping-progress-[#5A4E47]").textContent = freeShipping ? "¡Tienes Domicilio Gratis en Pereira/Dosquebradas!" : `Te faltan ${fmt(FREE_SHIPPING_THRESHOLD - total)} para Domicilio Gratis`;
 
       document.getElementById("corp-bridge-alert").classList.toggle("hidden", totalUnits < 80);
       document.getElementById("cart-total-units").textContent = totalUnits;
@@ -1061,16 +1073,14 @@
 
     function openCart() {
       document.getElementById("cart-backdrop").classList.remove("hidden");
-      document.getElementById("cart-drawer").classList.remove("translate-x-full");
-
-      document.getElementById("cart-drawer").classList.remove("invisible");
+      document.getElementById("cart-[#4A121A]").classList.remove("translate-x-full");
+      document.getElementById("cart-[#4A121A]").classList.remove("invisible");
     }
 
     function closeCart() {
       document.getElementById("cart-backdrop").classList.add("hidden");
-      document.getElementById("cart-drawer").classList.add("translate-x-full");
-
-      setTimeout(() => document.getElementById("cart-drawer").classList.add("invisible"), 300);
+      document.getElementById("cart-[#4A121A]").classList.add("translate-x-full");
+      setTimeout(() => document.getElementById("cart-[#4A121A]").classList.add("invisible"), 300);
     }
 
     function sendWhatsAppOrder() {
