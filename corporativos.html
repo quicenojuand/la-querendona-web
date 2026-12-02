@@ -1040,12 +1040,10 @@
 
         ? 'px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider bg-querendona-700 text-white transition'
         : 'px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
-        : 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
       document.getElementById('scale-btn-2').className = scale === 2
 
         ? 'px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider bg-querendona-700 text-white transition'
         : 'px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
-        : 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
       renderCatalogs();
     }
 
@@ -1230,18 +1228,6 @@
                     class="w-14 text-center font-mono text-xs font-bold text-ink-950 focus:outline-none bg-transparent"
                   />
                   <button type="button" onclick="adjustChecklistQty('${item.sku}', 25)" class="w-8 h-8 rounded-full bg-querendona-700 text-white font-mono text-xs font-bold">+</button>
-                <div class="inline-flex items-center bg-white border border-stoneborder rounded-full p-1">
-                  <button type="button" onclick="adjustChecklistQty('${item.sku}', -25)" class="w-7 h-7 rounded-full hover:bg-alabaster font-mono text-xs font-bold text-ink-800">−</button>
-                  <input
-                    type="number"
-                    min="10"
-                    step="10"
-                    value="${st.qty}"
-                    onchange="setChecklistQty('${item.sku}', this.value)"
-                    class="w-14 text-center font-mono text-xs font-bold text-ink-950 focus:outline-none bg-transparent"
-                  />
-                  <button type="button" onclick="adjustChecklistQty('${item.sku}', 25)" class="w-7 h-7 rounded-full bg-querendona-700 text-white font-mono text-xs font-bold">+</button>
-                </div>
                 <span class="font-mono text-xs font-bold text-querendona-700 min-w-[84px] text-right">
                   ${active ? formatCOP(unitPrice * st.qty) : '$0'}
                 </span>
