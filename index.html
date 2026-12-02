@@ -30,12 +30,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
 
   <style>
+
     html, body {
-      height: 100dvh;
-      max-height: 100dvh;
-      overflow: hidden;
+
+      min-height: 100dvh;
+
       margin: 0;
+
       padding: 0;
+
+      overflow-x: hidden;
+
+      overflow-y: auto;
     }
     * { box-sizing: border-box; }
     body {
@@ -142,10 +148,12 @@
     }
   </style>
 </head>
-<body class="antialiased select-none h-[100dvh] overflow-hidden flex flex-col justify-between bg-white">
+
+<body class="antialiased select-none min-h-[100dvh] flex flex-col justify-between bg-white overflow-x-hidden">
 
   <!-- Franja roja fija superior con trineo arrastrando banner dorado y 3 regalos -->
-  <header class="shrink-0 w-full shadow-sm" aria-hidden="true">
+
+  <header class="sticky top-0 z-40 shrink-0 w-full shadow-sm" aria-hidden="true">
     <div class="relative overflow-hidden navidad-banner-bg h-10 border-b border-[#D4AF37]/50 flex items-center">
       <div class="santa-banner-convoy">
         <svg width="112" height="24" viewBox="0 0 112 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
@@ -189,11 +197,16 @@
   <canvas id="holiday-gifts-canvas"></canvas>
 
   <!-- CONTENIDO PRINCIPAL AJUSTADO EXACTAMENTE A LA PANTALLA -->
-  <main class="relative z-10 w-full max-w-6xl mx-auto flex-1 min-h-0 flex flex-col items-center justify-between px-3 sm:px-4 py-1 sm:py-2 overflow-hidden">
 
-    <section class="w-full flex-1 min-h-0 flex flex-col items-center justify-between">
+
+  <main class="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col items-center justify-center px-3 sm:px-4 py-4 sm:py-6">
+
+
+    <section class="w-full flex flex-col items-center justify-center">
       <!-- Árbol Navideño Editorial 3D Grande (proporción exacta) -->
-      <div class="relative w-full max-w-2xl flex-1 min-h-0 flex items-center justify-center">
+
+
+      <div class="relative w-full max-w-[540px] h-[480px] sm:h-[600px] md:h-[660px] flex items-center justify-center">
         <canvas id="tree-canvas" class="w-full h-full block"></canvas>
         <div id="product-tooltip" class="absolute bottom-3 bg-white/95 border border-[#D4AF37]/80 px-4 py-1.5 rounded-full shadow-md text-center opacity-0 transition-opacity duration-200 pointer-events-none">
           <p id="tooltip-title" class="text-xs font-semibold text-[#4A121A]"></p>
@@ -202,7 +215,9 @@
       </div>
 
       <!-- Una sola fila limpia de regalos fotográficos al pie del árbol -->
-      <div class="-mt-3 sm:-mt-6 relative z-20 shrink-0 w-full max-w-5xl flex flex-nowrap items-end justify-center gap-0 px-1">
+
+
+      <div class="-mt-6 sm:-mt-10 relative z-20 shrink-0 w-full max-w-5xl flex flex-nowrap items-end justify-center gap-0 px-1">
         <!-- Extrema izquierda (desde md) -->
         <div class="hidden md:block pointer-events-none select-none shrink-0 -mr-3 pb-1">
           <img src="./regalo-deco-2.JPG" data-fallbacks="./regalo-deco-2.jpg,./regalo-unidades-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-14 lg:w-16 h-auto object-contain" />
@@ -268,7 +283,8 @@
     </section>
 
     <!-- Enlace sobrio de WhatsApp -->
-    <div class="mt-2 sm:mt-3 mb-0.5 relative z-20 shrink-0">
+
+    <div class="mt-4 mb-2 relative z-20 shrink-0">
       <a
         href="https://api.whatsapp.com/send?text=%E2%9C%A8%20*LA%20QUERENDONA*%20%E2%9C%A8%0A_Reconstruyendo%20el%20Sabor_%20%F0%9F%8C%BF%0A%0ADescubre%20nuestro%20cat%C3%A1logo%20navide%C3%B1o%20aqu%C3%AD%3A%0Ahttps%3A%2F%2Fwww.laquerendonafoods.com"
         target="_blank"
@@ -284,7 +300,8 @@
   </main>
 
   <!-- Franja roja fija inferior con trineo y renos arrastrando 3 regalos -->
-  <footer class="shrink-0 w-full shadow-sm" aria-hidden="true">
+
+  <footer class="sticky bottom-0 z-40 shrink-0 w-full shadow-sm" aria-hidden="true">
     <div class="relative overflow-hidden navidad-banner-bg h-9 border-t border-[#D4AF37]/50 flex items-center">
       <div class="santa-sleigh-runner">
         <svg width="112" height="24" viewBox="0 0 112 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
@@ -578,21 +595,43 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
+
+
       function getTreeBounds() {
+
+
         const source = treeCutout || (treeImage.complete && treeImage.naturalWidth > 0 ? treeImage : null);
-        const natW = source ? (source.width || treeImage.naturalWidth) : 420;
+
+
+        const natW = source ? (source.width || treeImage.naturalWidth) : 3;
+
+        const natH = source ? (source.height || treeImage.naturalHeight) : 4;
         const natH = source ? (source.height || treeImage.naturalHeight) : 560;
+
         const aspect = natW / natH;
-        const maxW = Math.max(140, width - 20);
-        const maxH = Math.max(160, height - 16);
+
+        const maxW = Math.max(180, width - 16);
+
+
+        const maxH = Math.max(240, height - 20);
+
         let drawH = maxH;
+
         let drawW = drawH * aspect;
-        if (drawW > maxW) {
+
+        if (drawW &gt; maxW) {
+
           drawW = maxW;
+
           drawH = drawW / aspect;
+
         }
-        const treeBottom = height - Math.max(6, (height - drawH) * 0.35);
+
+
+        const treeBottom = height - 10;
+
         const treeTop = treeBottom - drawH;
+
         return { drawW, drawH, treeTop, treeBottom };
       }
 
@@ -707,13 +746,17 @@
         const centerX = width / 2;
         const { drawW, drawH, treeTop, treeBottom } = getTreeBounds();
         const treeH = treeBottom - treeTop;
-        const maxHalfW = drawW * 0.44;
-        const sizeScale = Math.min(1.05, Math.max(0.62, drawH / 460));
+
+        const maxHalfW = drawW * 0.42;
+
+
+        const sizeScale = Math.min(1.12, Math.max(0.75, drawH / 540));
 
         productNodes.forEach(node => {
           node.sizeScale = sizeScale;
           const currY = treeTop + node.heightRatio * treeH;
-          const orbitR = (0.2 + node.heightRatio * 0.72) * maxHalfW * node.orbitFactor;
+
+          const orbitR = (0.16 + node.heightRatio * 0.68) * maxHalfW * node.orbitFactor;
           const angle = rotationAngle + node.baseAngle;
           node.screenX = centerX + Math.cos(angle) * orbitR;
           node.screenY = currY;
