@@ -30,6 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
 
   <style>
+    html, body { height: 100dvh; max-height: 100dvh; overflow: hidden; }
     * { box-sizing: border-box; }
     body {
       background-color: #FFFFFF;
@@ -52,10 +53,10 @@
     }
 
     @keyframes santaBannerFly {
-      0% { transform: translateX(-580px) translateY(2px); opacity: 0; }
+      0% { transform: translateX(-760px) translateY(2px); opacity: 0; }
       5% { opacity: 0.98; }
       95% { opacity: 0.98; }
-      100% { transform: translateX(calc(100vw + 160px)) translateY(0px); opacity: 0; }
+      100% { transform: translateX(calc(100vw + 140px)) translateY(0px); opacity: 0; }
     }
     .santa-banner-convoy {
       position: absolute;
@@ -65,22 +66,25 @@
       align-items: center;
       pointer-events: none;
       white-space: nowrap;
-      animation: santaBannerFly 17s linear infinite;
+      animation: santaBannerFly 28s linear infinite;
       filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.55));
     }
     @keyframes santaSleighFly {
-      0% { transform: translateX(-180px) translateY(3px) rotate(-2deg); opacity: 0; }
+      0% { transform: translateX(-320px) translateY(3px) rotate(-2deg); opacity: 0; }
       8% { opacity: 0.95; }
       50% { transform: translateX(50vw) translateY(-4px) rotate(1deg); opacity: 0.98; }
       92% { opacity: 0.95; }
-      100% { transform: translateX(calc(100vw + 180px)) translateY(2px) rotate(-1deg); opacity: 0; }
+      100% { transform: translateX(calc(100vw + 140px)) translateY(2px) rotate(-1deg); opacity: 0; }
     }
     .santa-sleigh-runner {
       position: absolute;
       top: 1px;
       left: 0;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
       pointer-events: none;
-      animation: santaSleighFly 13s linear infinite;
+      animation: santaSleighFly 24s linear infinite;
       filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.7));
     }
 
@@ -135,19 +139,35 @@
     }
   </style>
 </head>
-<body class="antialiased select-none min-h-[100dvh] flex flex-col justify-between bg-white">
+ <body class="antialiased select-none h-[100dvh] overflow-hidden flex flex-col justify-between bg-white">
 
   <!-- Franja roja fija superior con trineo arrastrando banner dorado -->
-  <header class="sticky top-0 z-40 w-full shadow-sm" aria-hidden="true">
+  <header class="shrink-0 w-full shadow-sm" aria-hidden="true">
     <div class="relative overflow-hidden navidad-banner-bg h-10 border-b border-[#D4AF37]/50 flex items-center">
       <div class="santa-banner-convoy">
-        <div class="bg-gradient-to-r from-[#B5801D] via-[#E5BE52] to-[#D4AF37] border border-[#FFF5D1]/80 text-[#340B11] px-4 py-1 rounded-sm font-serif font-semibold text-[11px] sm:text-xs tracking-[0.16em] uppercase shadow-md">
+        <!-- 3 Regalos arrastrados detrás del banner -->
+        <svg width="112" height="24" viewBox="0 0 112 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+          <path d="M18 12 L112 12" stroke="#FFF5D1" stroke-width="1.2" stroke-dasharray="2 1.5" opacity="0.85"/>
+          <rect x="4" y="6" width="16" height="14" rx="1.5" fill="#6E1A26" stroke="#D4AF37" stroke-width="1"/>
+          <rect x="3" y="4" width="18" height="4" rx="1" fill="#8A2232" stroke="#D4AF37" stroke-width="0.8"/>
+          <rect x="10.5" y="4" width="3" height="16" fill="#E5BE52"/>
+          <path d="M12 4 C9 1, 7 3, 10 4 M12 4 C15 1, 17 3, 14 4" stroke="#FFF5D1" stroke-width="1.1" stroke-linecap="round"/>
+          <rect x="38" y="7" width="15" height="13" rx="1.5" fill="#2D4A36" stroke="#D4AF37" stroke-width="1"/>
+          <rect x="37" y="5" width="17" height="4" rx="1" fill="#3A5E46" stroke="#D4AF37" stroke-width="0.8"/>
+          <rect x="44" y="5" width="3" height="15" fill="#E5BE52"/>
+          <path d="M45.5 5 C43 2, 41 4, 43.5 5 M45.5 5 C48 2, 50 4, 47.5 5" stroke="#FFF5D1" stroke-width="1.1" stroke-linecap="round"/>
+          <rect x="72" y="6" width="16" height="14" rx="1.5" fill="#D4AF37" stroke="#FFF5D1" stroke-width="1"/>
+          <rect x="71" y="4" width="18" height="4" rx="1" fill="#E5BE52" stroke="#FFF5D1" stroke-width="0.8"/>
+          <rect x="78.5" y="4" width="3" height="16" fill="#FFFFFF"/>
+          <path d="M80 4 C77 1, 75 3, 78 4 M80 4 C83 1, 85 3, 82 4" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
+        <div class="bg-gradient-to-r from-[#B5801D] via-[#E5BE52] to-[#D4AF37] border border-[#FFF5D1]/80 text-[#340B11] px-3.5 py-0.5 rounded-sm font-serif font-semibold text-[10px] sm:text-xs tracking-[0.15em] uppercase shadow-md">
           LA QUERENDONA TE DESEA UNA FELIZ NAVIDAD
         </div>
-        <svg width="24" height="12" viewBox="0 0 24 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="opacity-80">
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="opacity-85 shrink-0">
           <path d="M0 3 L24 5 M0 9 L24 7" stroke="#FFF5D1" stroke-width="1.2" stroke-dasharray="2 1"/>
         </svg>
-        <div class="relative">
+        <div class="relative shrink-0">
           <svg width="150" height="34" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M6 26 C18 26, 26 20, 34 20 L48 20 C52 20, 56 14, 60 14 L64 14 C62 20, 58 26, 52 28 L12 28 C8 28, 6 27, 6 26 Z" fill="#D4AF37"/>
             <path d="M12 31 L56 31 C60 31, 63 29, 65 26" stroke="#FFF5D1" stroke-width="1.8" stroke-linecap="round"/>
@@ -165,12 +185,12 @@
 
   <canvas id="holiday-gifts-canvas"></canvas>
 
-  <main class="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col items-center justify-center px-4 py-3 sm:py-5">
+  <main class="relative z-10 w-full max-w-6xl mx-auto flex-1 min-h-0 flex flex-col items-center justify-between px-3 sm:px-4 py-1 sm:py-2 overflow-hidden">
 
     <!-- ESCENA PRINCIPAL: ÁRBOL GRANDE + FILA DE REGALOS AL PIE -->
-    <section class="w-full flex flex-col items-center justify-center">
+    <section class="w-full flex-1 min-h-0 flex flex-col items-center justify-between">
       <!-- Árbol Navideño Editorial 3D Grande -->
-      <div class="relative w-full max-w-2xl h-[410px] sm:h-[500px] md:h-[530px] flex items-center justify-center">
+      <div class="relative w-full max-w-2xl flex-1 min-h-0 flex items-center justify-center">
         <canvas id="tree-canvas" class="w-full h-full block"></canvas>
         <div id="product-tooltip" class="absolute bottom-3 bg-white/95 border border-[#D4AF37]/80 px-4 py-1.5 rounded-full shadow-md text-center opacity-0 transition-opacity duration-200 pointer-events-none">
           <p id="tooltip-title" class="text-xs font-semibold text-[#4A121A]"></p>
@@ -178,49 +198,49 @@
         </div>
       </div>
 
-      <!-- Regalos visibles dispuesta en fila al pie del árbol -->
-      <div class="-mt-8 sm:-mt-12 relative z-20 w-full max-w-4xl flex flex-wrap sm:flex-nowrap items-end justify-center gap-2 sm:gap-4 px-2">
-        <!-- Decorativo 1 -->
-        <div class="pointer-events-none select-none">
-          <img src="./regalo-deco-1.JPG" data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-16 sm:w-24 h-auto object-contain" />
+      <!-- Regalos dispuestos en una sola fila limpia al pie del árbol (sin desborde en móvil) -->
+      <div class="-mt-4 sm:-mt-8 relative z-20 shrink-0 w-full max-w-4xl flex flex-nowrap items-end justify-center gap-1.5 sm:gap-3 md:gap-4 px-1">
+        <!-- Decorativo 1 (visible desde tablet/PC) -->
+        <div class="hidden sm:block pointer-events-none select-none shrink-0">
+          <img src="./regalo-deco-1.JPG" data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-16 md:w-20 h-auto object-contain" />
         </div>
 
         <!-- Decorativo 2 -->
-        <div class="pointer-events-none select-none">
-          <img src="./regalo-deco-2.JPG" data-fallbacks="./regalo-deco-2.jpg,./regalo-unidades-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-14 sm:w-20 h-auto object-contain" />
+        <div class="pointer-events-none select-none shrink-0">
+          <img src="./regalo-deco-2.JPG" data-fallbacks="./regalo-deco-2.jpg,./regalo-unidades-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-9 sm:w-14 md:w-16 h-auto object-contain" />
         </div>
 
         <!-- Regalo Principal: Corporativos -->
-        <a href="./corporativos.html" aria-label="Ingresar a Corporativos" class="gift-beside-tree flex flex-col items-center cursor-pointer group">
-          <img src="./regalo-corporativos-v2.JPG" data-fallbacks="./regalo-corporativos-v2.jpg,./regalo-corporativos.GIF,./ref-02.JPG" alt="Regalo Corporativos" onerror="tryImgFallback(this)" class="gift-blend-img w-28 sm:w-36 md:w-40 h-auto object-contain" />
-          <span class="sober-label text-xs sm:text-sm font-semibold uppercase text-[#4A121A] mt-1">Corporativos</span>
+        <a href="./corporativos.html" aria-label="Ingresar a Corporativos" class="gift-beside-tree flex flex-col items-center cursor-pointer group shrink-0">
+          <img src="./regalo-corporativos-v2.JPG" data-fallbacks="./regalo-corporativos-v2.jpg,./regalo-corporativos.GIF,./ref-02.JPG" alt="Regalo Corporativos" onerror="tryImgFallback(this)" class="gift-blend-img w-20 sm:w-28 md:w-32 h-auto object-contain" />
+          <span class="sober-label text-[10px] sm:text-xs md:text-sm font-semibold uppercase text-[#4A121A] mt-0.5 whitespace-nowrap !tracking-[0.12em] sm:!tracking-[0.2em]">Corporativos</span>
         </a>
 
         <!-- Decorativo Central -->
-        <div class="pointer-events-none select-none">
-          <img src="./regalo-deco-1.JPG" data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-14 sm:w-20 h-auto object-contain" />
+        <div class="pointer-events-none select-none shrink-0">
+          <img src="./regalo-deco-1.JPG" data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-9 sm:w-14 md:w-16 h-auto object-contain" />
         </div>
 
         <!-- Regalo Principal: Unidades -->
-        <a href="./unidades.html" aria-label="Ingresar a Unidades" class="gift-beside-tree flex flex-col items-center cursor-pointer group">
-          <img src="./regalo-unidades-v2.JPG" data-fallbacks="./regalo-unidades-v2.jpg,./regalo-unidades.GIF,./hero-bunuelos.JPG" alt="Regalo Unidades" onerror="tryImgFallback(this)" class="gift-blend-img w-28 sm:w-36 md:w-40 h-auto object-contain" />
-          <span class="sober-label text-xs sm:text-sm font-semibold uppercase text-[#2D4A36] mt-1">Unidades</span>
+        <a href="./unidades.html" aria-label="Ingresar a Unidades" class="gift-beside-tree flex flex-col items-center cursor-pointer group shrink-0">
+          <img src="./regalo-unidades-v2.JPG" data-fallbacks="./regalo-unidades-v2.jpg,./regalo-unidades.GIF,./hero-bunuelos.JPG" alt="Regalo Unidades" onerror="tryImgFallback(this)" class="gift-blend-img w-20 sm:w-28 md:w-32 h-auto object-contain" />
+          <span class="sober-label text-[10px] sm:text-xs md:text-sm font-semibold uppercase text-[#2D4A36] mt-0.5 whitespace-nowrap !tracking-[0.12em] sm:!tracking-[0.2em]">Unidades</span>
         </a>
 
         <!-- Decorativo 4 -->
-        <div class="pointer-events-none select-none">
-          <img src="./regalo-deco-2.JPG" data-fallbacks="./regalo-deco-2.jpg,./regalo-unidades-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-14 sm:w-20 h-auto object-contain" />
+        <div class="pointer-events-none select-none shrink-0">
+          <img src="./regalo-deco-2.JPG" data-fallbacks="./regalo-deco-2.jpg,./regalo-unidades-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-9 sm:w-14 md:w-16 h-auto object-contain" />
         </div>
 
-        <!-- Decorativo 5 -->
-        <div class="pointer-events-none select-none">
-          <img src="./regalo-deco-1.JPG" data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-16 sm:w-24 h-auto object-contain" />
+        <!-- Decorativo 5 (visible desde tablet/PC) -->
+        <div class="hidden sm:block pointer-events-none select-none shrink-0">
+          <img src="./regalo-deco-1.JPG" data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG" alt="" aria-hidden="true" onerror="tryImgFallback(this)" class="gift-blend-img w-16 md:w-20 h-auto object-contain" />
         </div>
       </div>
     </section>
 
     <!-- Enlace sobrio de WhatsApp -->
-    <div class="mt-4 sm:mt-5 relative z-20">
+    <div class="mt-2 sm:mt-3 mb-0.5 relative z-20 shrink-0">
       <a
         href="https://api.whatsapp.com/send?text=%E2%9C%A8%20*LA%20QUERENDONA*%20%E2%9C%A8%0A_Reconstruyendo%20el%20Sabor_%20%F0%9F%8C%BF%0A%0ADescubre%20nuestro%20cat%C3%A1logo%20navide%C3%B1o%20aqu%C3%AD%3A%0Ahttps%3A%2F%2Fwww.laquerendonafoods.com"
         target="_blank"
@@ -236,9 +256,25 @@
   </main>
 
   <!-- Franja roja fija inferior con trineo y renos pasando todo el tiempo -->
-  <footer class="sticky bottom-0 z-40 w-full shadow-sm" aria-hidden="true">
+  <footer class="shrink-0 w-full shadow-sm" aria-hidden="true">
     <div class="relative overflow-hidden navidad-banner-bg h-9 border-t border-[#D4AF37]/50 flex items-center">
       <div class="santa-sleigh-runner">
+        <!-- 3 Regalos arrastrados detrás del trineo -->
+        <svg width="112" height="24" viewBox="0 0 112 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+          <path d="M18 12 L112 12" stroke="#FFF5D1" stroke-width="1.2" stroke-dasharray="2 1.5" opacity="0.85"/>
+          <rect x="4" y="6" width="16" height="14" rx="1.5" fill="#6E1A26" stroke="#D4AF37" stroke-width="1"/>
+          <rect x="3" y="4" width="18" height="4" rx="1" fill="#8A2232" stroke="#D4AF37" stroke-width="0.8"/>
+          <rect x="10.5" y="4" width="3" height="16" fill="#E5BE52"/>
+          <path d="M12 4 C9 1, 7 3, 10 4 M12 4 C15 1, 17 3, 14 4" stroke="#FFF5D1" stroke-width="1.1" stroke-linecap="round"/>
+          <rect x="38" y="7" width="15" height="13" rx="1.5" fill="#2D4A36" stroke="#D4AF37" stroke-width="1"/>
+          <rect x="37" y="5" width="17" height="4" rx="1" fill="#3A5E46" stroke="#D4AF37" stroke-width="0.8"/>
+          <rect x="44" y="5" width="3" height="15" fill="#E5BE52"/>
+          <path d="M45.5 5 C43 2, 41 4, 43.5 5 M45.5 5 C48 2, 50 4, 47.5 5" stroke="#FFF5D1" stroke-width="1.1" stroke-linecap="round"/>
+          <rect x="72" y="6" width="16" height="14" rx="1.5" fill="#D4AF37" stroke="#FFF5D1" stroke-width="1"/>
+          <rect x="71" y="4" width="18" height="4" rx="1" fill="#E5BE52" stroke="#FFF5D1" stroke-width="0.8"/>
+          <rect x="78.5" y="4" width="3" height="16" fill="#FFFFFF"/>
+          <path d="M80 4 C77 1, 75 3, 78 4 M80 4 C83 1, 85 3, 82 4" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
         <svg width="150" height="34" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M6 26 C18 26, 26 20, 34 20 L48 20 C52 20, 56 14, 60 14 L64 14 C62 20, 58 26, 52 28 L12 28 C8 28, 6 27, 6 26 Z" fill="#D4AF37"/>
           <path d="M12 31 L56 31 C60 31, 63 29, 65 26" stroke="#FFF5D1" stroke-width="1.8" stroke-linecap="round"/>
@@ -624,7 +660,7 @@
         const treeTop = 24;
         const treeBottom = height - 22;
         const treeH = treeBottom - treeTop;
-        const maxHalfW = Math.min(width * 0.42, 225);
+        const maxHalfW = Math.min(width * 0.42, treeH * 0.42, 225);
 
         productNodes.forEach(node => {
           const currY = treeTop + node.heightRatio * treeH;
