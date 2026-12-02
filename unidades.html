@@ -36,13 +36,27 @@
   </script>
 
   <style>
-    html { scroll-behavior: smooth; }
+
+    html {
+
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
+      width: 100%;
+    }
+
     body {
       background-color: #FAF8F5;
       color: #1F1A17;
       font-family: 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+
+      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
+      width: 100%;
 
     .card-hover {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
@@ -124,11 +138,15 @@
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-3 shrink-0 group">
+
+      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink group">
         <img src="./logo-navidad.JPG" alt="La Querendona Foods Navidad" onerror="this.onerror=null; this.src='./logo.JPG';" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-dorado/40 shadow-sm" />
-        <div class="leading-tight">
-          <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-borgona block">La Querendona</span>
-          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-dorado font-semibold block">Navidad · Reconstruyendo el Sabor</span>
+
+        <div class="leading-tight min-w-0">
+
+          <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-borgona block truncate">La Querendona</span>
+
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-dorado font-semibold block truncate">Navidad · Reconstruyendo el Sabor</span>
         </div>
       </a>
 
@@ -263,7 +281,8 @@
     </div>
   </section>
 
-  <section id="armador" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+
+  <section id="armador" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 overflow-x-hidden">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
       <div>
         <span class="text-[11px] uppercase tracking-[0.2em] text-dorado font-semibold">Cotizador Interactivo</span>
@@ -367,7 +386,8 @@
     </div>
   </section>
 
-  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20 overflow-x-hidden">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
         <span class="text-[11px] uppercase tracking-[0.2em] text-dorado font-semibold">Selección Artesanal Navidad 2026</span>
@@ -396,7 +416,8 @@
     </div>
   </section>
 
-  <footer class="border-t border-[#E8E0D5] bg-white py-10">
+
+  <footer class="border-t border-[#E8E0D5] bg-white py-10 overflow-x-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E625A]">
       <div class="text-center sm:text-left">
         <p class="font-serif font-bold text-base text-borgona">La Querendona Foods · Navidad 2026</p>
@@ -445,7 +466,8 @@
   </div>
 
   <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden"></div>
-  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl translate-x-full invisible transition-all duration-300 flex flex-col">
     <div class="px-6 py-5 border-b border-[#EFE8DE] flex items-center justify-between bg-marfil">
       <div>
         <h3 class="font-serif text-2xl font-semibold text-borgona">Tu Pedido</h3>
@@ -1040,11 +1062,15 @@
     function openCart() {
       document.getElementById("cart-backdrop").classList.remove("hidden");
       document.getElementById("cart-drawer").classList.remove("translate-x-full");
+
+      document.getElementById("cart-drawer").classList.remove("invisible");
     }
 
     function closeCart() {
       document.getElementById("cart-backdrop").classList.add("hidden");
       document.getElementById("cart-drawer").classList.add("translate-x-full");
+
+      setTimeout(() => document.getElementById("cart-drawer").classList.add("invisible"), 300);
     }
 
     function sendWhatsAppOrder() {
