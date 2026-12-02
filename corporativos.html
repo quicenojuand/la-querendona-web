@@ -77,8 +77,13 @@
     };
   </script>
   <style>
+
+    html { overflow-x: hidden; max-width: 100%; }
+
     body {
-      background-color: #FFFFFF;
+
+      width: 100%;
+      max-width: 100%;
       color: #121211;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
@@ -963,95 +968,17 @@
       window.addEventListener('resize', () => { resize(); initPool(); });
     })();
     // Efecto de Nieve Navideña Brillante & Regalos La Querendona (Máxima Calidad)
-    (function initNavidadGifts() {
-      const canvas = document.getElementById('navidad-gifts-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-
-      let width = 0, height = 0, items = [];
-      const giftThemes = [
-        { body: '#6E1A26', lid: '#8A2232', ribbon: '#E5BE52' },
-        { body: '#C59B27', lid: '#DFB848', ribbon: '#FAF8F5' },
-        { body: '#F4EFE6', lid: '#FAF8F5', ribbon: '#C59B27' },
-        { body: '#2D4A36', lid: '#3A5E46', ribbon: '#E5BE52' }
-      ];
-
-      function resize() {
-        const dpr = window.devicePixelRatio || 1;
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function createParticle(randomY = true) {
-        const isSnowflake = Math.random() > 0.42;
-        const size = isSnowflake ? (Math.random() * 7 + 6) : (Math.random() * 10 + 14);
-        return {
-          type: isSnowflake ? 'snowflake' : 'gift',
-          x: Math.random() * width,
-          y: randomY ? Math.random() * height : -size - Math.random() * 120,
-          size,
-
-          speedY: isSnowflake ? (Math.random() * 1.0 + 0.85) : (Math.random() * 1.0 + 0.95),
-          swayAmp: Math.random() * 16 + 6,
-          swayFreq: Math.random() * 0.012 + 0.005,
-          phase: Math.random() * Math.PI * 2,
-          angle: (Math.random() - 0.5) * 0.4,
-          spin: (Math.random() - 0.5) * 0.012,
-          opacity: isSnowflake ? (Math.random() * 0.4 + 0.5) : (Math.random() * 0.25 + 0.55),
-          color: Math.random() > 0.35 ? '#FFF5D1' : '#FFFFFF',
-          giftTheme: giftThemes[Math.floor(Math.random() * giftThemes.length)]
-        };
-      }
-
-      function drawSnowflake(p) {
-        ctx.save();
-        const swayX = p.x + Math.sin(p.y * p.swayFreq + p.phase) * p.swayAmp;
-        ctx.translate(swayX, p.y);
-        ctx.rotate(p.angle);
-        ctx.globalAlpha = p.opacity;
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = 1.4;
-        ctx.lineCap = 'round';
-
-        const r = p.size;
-        for (let i = 0; i < 6; i++) {
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(0, -r);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(0, -r * 0.5);
-          ctx.lineTo(-r * 0.28, -r * 0.72);
-          ctx.moveTo(0, -r * 0.5);
-          ctx.lineTo(r * 0.28, -r * 0.72);
-          ctx.stroke();
-          ctx.rotate(Math.PI / 3);
-        }
-        ctx.restore();
-      }
-
-      function drawGift(g) {
-        ctx.save();
-        const swayX = g.x + Math.sin(g.y * g.swayFreq + g.phase) * g.swayAmp;
-        ctx.translate(swayX, g.y);
-        ctx.rotate(g.angle);
-        ctx.globalAlpha = g.opacity;
-        const s = g.size, half = s / 2, lidH = s * 0.26, ribW = Math.max(2.2, s * 0.15);
-        ctx.fillStyle = g.giftTheme.body;
-        ctx.fillRect(-half, -half + lidH * 0.6, s, s - lidH * 0.6);
-        ctx.fillStyle = g.giftTheme.lid;
-        ctx.fillRect(-half - 1.5, -half, s + 3, lidH);
-        ctx.fillStyle = g.giftTheme.ribbon;
-
     function enterExperience() {
+
       const pre = document.getElementById('brand-preloader');
+
       if (pre) {
+
+        pre.style.pointerEvents = 'none';
+
         pre.classList.add('curtain-up');
-        setTimeout(() => pre.classList.add('hidden'), 900);
-      }
+
+        setTimeout(() => { pre.classList.add('hidden'); pre.style.display = 'none'; }, 900);
     }
     setTimeout(() => {
       const f = document.getElementById('preloader-fill');
