@@ -149,6 +149,8 @@
         </button>
       </div>
 
+      </div>
+
 
     <!-- Franja roja fija permanente con trineo y renos pasando todo el tiempo -->
     <div class="relative overflow-hidden navidad-banner-bg h-9 border-t border-dorado/50 flex items-center" aria-hidden="true">
@@ -237,18 +239,20 @@
       </div>
 
       <div class="lg:col-span-5">
-        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCCF] bg-borgonaOscuro aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
 
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCCF] bg-borgonaOscuro aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
           <video
-            src="./web-hero-bunuelos.mp4"
-            poster="./ref-01.JPG"
             preload="metadata"
             autoplay
-            muted
             loop
+            muted
             playsinline
+            poster="./hero-bunuelos.JPG"
             class="w-full h-full object-cover"
-          ></video>
+          >
+            <source src="./web-hero-bunuelos.mp4" type="video/mp4" />
+            <source src="./web-hero-bunuelos.MP4" type="video/mp4" />
+          </video>
           <div class="absolute inset-0 bg-gradient-to-t from-borgonaOscuro/85 via-transparent to-transparent"></div>
           <div class="absolute bottom-5 left-5 right-5 text-white">
             <p class="text-[10px] uppercase tracking-[0.22em] text-champana font-semibold">Recién Salidos de Cocina · Navidad</p>
@@ -530,18 +534,13 @@
 
 
 
-    (function initNavidadGifts() {
+
+    (function initNavidadSnow() {
       const canvas = document.getElementById('navidad-gifts-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
-      let width = 0, height = 0, elements = [];
-      const giftThemes = [
-        { body: '#6E1A26', lid: '#8A2232', ribbon: '#E5BE52' },
-        { body: '#C59B27', lid: '#DFB848', ribbon: '#FAF8F5' },
-        { body: '#F4EFE6', lid: '#FAF8F5', ribbon: '#C59B27' },
-        { body: '#2D4A36', lid: '#3A5E46', ribbon: '#E5BE52' }
-      ];
+      let width = 0, height = 0, snowflakes = [];
 
       function resize() {
         const dpr = window.devicePixelRatio || 1;
@@ -552,24 +551,20 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function createElement(randomY = true) {
-        const isSnowflake = Math.random() > 0.42;
-        const size = isSnowflake ? Math.random() * 8 + 8 : Math.random() * 10 + 14;
+      function createSnowflake(randomY = true) {
+        const size = Math.random() * 8 + 7;
         return {
-          type: isSnowflake ? 'snowflake' : 'gift',
           x: Math.random() * width,
           y: randomY ? Math.random() * height : -size - Math.random() * 120,
           size,
-
-          speedY: isSnowflake ? Math.random() * 1.3 + 1.2 : Math.random() * 1.4 + 1.4,
+          speedY: Math.random() * 1.2 + 1.1,
           swayAmp: Math.random() * 16 + 8,
           swayFreq: Math.random() * 0.012 + 0.005,
           phase: Math.random() * Math.PI * 2,
           angle: (Math.random() - 0.5) * 0.4,
           spin: (Math.random() - 0.5) * 0.015,
-          opacity: isSnowflake ? Math.random() * 0.45 + 0.45 : Math.random() * 0.25 + 0.55,
-          color: Math.random() > 0.5 ? '#FFF5D1' : '#FAF8F5',
-          theme: giftThemes[Math.floor(Math.random() * giftThemes.length)]
+          opacity: Math.random() * 0.35 + 0.45,
+          color: Math.random() > 0.5 ? '#B8B8B8' : '#CCCCCC'
         };
       }
 
@@ -609,40 +604,19 @@
         ctx.restore();
       }
 
-      function drawGift(g) {
-        ctx.save();
-        const swayX = g.x + Math.sin(g.y * g.swayFreq + g.phase) * g.swayAmp;
-        ctx.translate(swayX, g.y);
-        ctx.rotate(g.angle);
-        ctx.globalAlpha = g.opacity;
-        const s = g.size;
-        const half = s / 2;
-        const lidH = s * 0.26;
-        const ribW = Math.max(2.2, s * 0.15);
-        ctx.fillStyle = g.theme.body;
-        ctx.fillRect(-half, -half + lidH * 0.6, s, s - lidH * 0.6);
-        ctx.fillStyle = g.theme.lid;
-        ctx.fillRect(-half - 1.5, -half, s + 3, lidH);
-        ctx.fillStyle = g.theme.ribbon;
-        ctx.fillRect(-ribW / 2, -half, ribW, s);
-        ctx.fillRect(-half - 1.5, -half + lidH * 0.35, s + 3, ribW * 0.85);
-        ctx.restore();
-      }
-
       function initPool() {
-        const count = width < 640 ? 22 : 40;
-        elements = Array.from({ length: count }, () => createElement(true));
+        const count = width < 640 ? 24 : 44;
+        snowflakes = Array.from({ length: count }, () => createSnowflake(true));
       }
 
       function animate() {
         ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < elements.length; i++) {
-          const el = elements[i];
-          el.y += el.speedY;
-          el.angle += el.spin;
-          if (el.type === 'snowflake') drawSnowflake(el);
-          else drawGift(el);
-          if (el.y > height + el.size * 2) elements[i] = createElement(false);
+        for (let i = 0; i < snowflakes.length; i++) {
+          const sf = snowflakes[i];
+          sf.y += sf.speedY;
+          sf.angle += sf.spin;
+          drawSnowflake(sf);
+          if (sf.y > height + sf.size * 2) snowflakes[i] = createSnowflake(false);
         }
         requestAnimationFrame(animate);
       }
@@ -652,7 +626,6 @@
       animate();
       window.addEventListener('resize', () => { resize(); initPool(); });
     })();
-
     const IMAGE_CONFIG = {
       "REF-01": "./ref-01.JPG",
       "REF-02": "./ref-02.JPG",
