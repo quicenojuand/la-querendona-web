@@ -113,9 +113,12 @@
       transform: translateY(-6px) scale(1.04);
     }
 
+
     .gift-blend-img {
+
       mix-blend-mode: multiply;
-      filter: brightness(1.05) contrast(1.04);
+
+      filter: brightness(1.09) contrast(1.12);
     }
 
     .sober-label {
@@ -153,7 +156,8 @@
 
   <!-- Franja roja fija superior con trineo arrastrando banner dorado y 3 regalos -->
 
-  <header class="sticky top-0 z-40 shrink-0 w-full shadow-sm" aria-hidden="true">
+
+  <header class="fixed top-0 left-0 right-0 z-50 w-full shadow-sm" aria-hidden="true">
     <div class="relative overflow-hidden navidad-banner-bg h-10 border-b border-[#D4AF37]/50 flex items-center">
       <div class="santa-banner-convoy">
         <svg width="112" height="24" viewBox="0 0 112 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
@@ -199,7 +203,8 @@
   <!-- CONTENIDO PRINCIPAL AJUSTADO EXACTAMENTE A LA PANTALLA -->
 
 
-  <main class="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col items-center justify-center px-3 sm:px-4 py-4 sm:py-6">
+
+  <main class="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col items-center justify-center px-3 sm:px-4 pt-14 pb-14 sm:pt-16 sm:pb-16">
 
 
     <section class="w-full flex flex-col items-center justify-center">
@@ -301,7 +306,8 @@
 
   <!-- Franja roja fija inferior con trineo y renos arrastrando 3 regalos -->
 
-  <footer class="sticky bottom-0 z-40 shrink-0 w-full shadow-sm" aria-hidden="true">
+
+  <footer class="fixed bottom-0 left-0 right-0 z-50 w-full shadow-sm" aria-hidden="true">
     <div class="relative overflow-hidden navidad-banner-bg h-9 border-t border-[#D4AF37]/50 flex items-center">
       <div class="santa-sleigh-runner">
         <svg width="112" height="24" viewBox="0 0 112 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
@@ -453,7 +459,8 @@
         return img;
       }
 
-      function createTransparentCutout(img, size, threshold) {
+
+      function createTransparentCutout(img, size, threshold, satLimit = 28) {
         try {
           const w = size;
           const h = Math.round(size * (img.naturalHeight / img.naturalWidth || 1));
@@ -472,7 +479,8 @@
             const r = data[idx], g = data[idx + 1], b = data[idx + 2];
             const max = Math.max(r, g, b);
             const min = Math.min(r, g, b);
-            return r > threshold && g > threshold && b > threshold && (max - min) < 28;
+
+            return r > threshold && g > threshold && b > threshold && (max - min) < satLimit;
           };
 
           for (let x = 0; x < w; x++) {
@@ -524,7 +532,8 @@
       const treeImage = loadWithFallbacks(["./arbol-navidad.JPG", "./arbol-navidad.jpg", "./arbol-navidad.PNG", "./arbol-navidad.png"]);
       let treeCutout = null;
       treeImage.onload = () => {
-        treeCutout = createTransparentCutout(treeImage, 720, 232);
+
+        treeCutout = createTransparentCutout(treeImage, 720, 175, 22);
       };
 
       const sourceSets = {
@@ -703,7 +712,8 @@
 
       function drawOrnament(node) {
         ctx.save();
-        ctx.translate(node.screenX, node.screenY);
+
+        const swing = Math.sin(tick * 0.02 + node.baseAngle) * 0.035;
         const swing = Math.sin(tick * 0.032 + node.baseAngle) * 0.055;
         ctx.rotate(swing);
         ctx.scale(node.scale, node.scale);
@@ -776,7 +786,8 @@
       function loop() {
         tick++;
         if (!isDragging) {
-          rotationAngle += 0.0038;
+
+          rotationAngle += 0.0018;
         }
         drawTree();
         requestAnimationFrame(loop);
