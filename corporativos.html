@@ -384,10 +384,10 @@
 
             <div class="hero-anim flex flex-wrap items-center gap-3 pt-2">
               <a href="#catalogo" class="px-6 py-3.5 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider hover:bg-ink-950 transition shadow-md">
-                Ver Portafolio Navidad →
+                Ver Portafolio Navidad →</a>
               </a>
               <a href="./unidades.html" class="px-6 py-3.5 rounded-full bg-bijao-100 border border-bijao-500/30 text-bijao-900 font-mono text-xs uppercase tracking-wider font-semibold hover:bg-bijao-700 hover:text-white transition">
-                ¿Pides menos de 100? Ver Unidades →
+                ¿Pides menos de 100? Ver Unidades →</a>
               </a>
               <button type="button" onclick="openCatalogLeadModal()" class="px-6 py-3.5 rounded-full bg-panela-100 border border-panela-400 text-ink-950 font-mono text-xs uppercase tracking-wider font-semibold hover:bg-panela-400 transition">
                 ⬇ Descargar Catálogo PDF
@@ -694,7 +694,7 @@
 
             <div class="flex flex-col gap-2.5">
               <button type="button" onclick="addChecklistToCart()" class="w-full py-3.5 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-ink-950 transition shadow-md">
-                + Agregar Selección al Pedido
+                + Agregar Selección al Pedido</button>
               </button>
               <a id="calc-wa-direct" href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-ink-950 text-white font-mono text-xs uppercase tracking-wider hover:bg-bijao-700 transition text-center">
                 📲 Cotizar esta Combinación por WhatsApp ↗
@@ -718,7 +718,7 @@
           <p class="text-sm text-ink-600">Explora nuestro catálogo por unidades con el Cotizador Rápido, domos sellados, bandejas de natilla y docenas de buñuelos.</p>
         </div>
         <a href="./unidades.html" class="shrink-0 inline-flex items-center gap-2 px-7 py-4 rounded-full bg-bijao-700 text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-ink-950 transition shadow-md">
-          Ir a Catálogo por Unidades →
+          Ir a Catálogo por Unidades →</a>
         </a>
       </div>
     </section>
@@ -750,7 +750,7 @@
       <div class="flex flex-col sm:items-end gap-2.5 font-mono text-xs">
         <div class="flex flex-wrap justify-center sm:justify-end gap-2">
           <a href="./unidades.html" class="px-5 py-2.5 rounded-full bg-white/10 border border-panela-400/60 text-white font-semibold uppercase tracking-wider hover:bg-white hover:text-ink-950 transition">
-            Ver Unidades →
+            Ver Unidades →</a>
           </a>
           <button type="button" onclick="openCatalogLeadModal()" class="px-5 py-2.5 rounded-full bg-panela-400 text-ink-950 font-bold uppercase tracking-wider hover:bg-white transition">
             ⬇ Descargar Catálogo PDF
@@ -875,12 +875,11 @@
       setInterval(tick, 1000);
     }
 
-    // Efecto mágico de Nieve Navideña Brillante & Regalos La Querendona
+    // Efecto de Nieve Navideña Brillante & Regalos La Querendona (Máxima Calidad)
     (function initNavidadGifts() {
       const canvas = document.getElementById('navidad-gifts-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       let width = 0, height = 0, items = [];
       const giftThemes = [
@@ -890,10 +889,8 @@
         { body: '#2D4A36', lid: '#3A5E46', ribbon: '#E5BE52' }
       ];
 
-
       function resize() {
-
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = window.devicePixelRatio || 1;
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = width * dpr;
@@ -902,21 +899,21 @@
       }
 
       function createParticle(randomY = true) {
-        const isSnowflake = Math.random() > 0.25;
-        const size = isSnowflake ? (Math.random() * 6 + 4) : (Math.random() * 8 + 12);
+        const isSnowflake = Math.random() > 0.42;
+        const size = isSnowflake ? (Math.random() * 7 + 6) : (Math.random() * 10 + 14);
         return {
           type: isSnowflake ? 'snowflake' : 'gift',
           x: Math.random() * width,
-          y: randomY ? Math.random() * height : -size - Math.random() * 100,
+          y: randomY ? Math.random() * height : -size - Math.random() * 120,
           size,
-          speedY: isSnowflake ? (Math.random() * 0.7 + 0.3) : (Math.random() * 0.5 + 0.4),
-          swayAmp: Math.random() * 16 + 4,
-          swayFreq: Math.random() * 0.01 + 0.005,
+          speedY: isSnowflake ? (Math.random() * 0.75 + 0.35) : (Math.random() * 0.65 + 0.45),
+          swayAmp: Math.random() * 16 + 6,
+          swayFreq: Math.random() * 0.012 + 0.005,
           phase: Math.random() * Math.PI * 2,
           angle: (Math.random() - 0.5) * 0.4,
-          spin: (Math.random() - 0.5) * 0.01,
-          opacity: isSnowflake ? (Math.random() * 0.4 + 0.5) : (Math.random() * 0.25 + 0.35),
-          color: Math.random() > 0.3 ? '#FFF5D1' : '#FFFFFF',
+          spin: (Math.random() - 0.5) * 0.012,
+          opacity: isSnowflake ? (Math.random() * 0.4 + 0.5) : (Math.random() * 0.25 + 0.55),
+          color: Math.random() > 0.35 ? '#FFF5D1' : '#FFFFFF',
           giftTheme: giftThemes[Math.floor(Math.random() * giftThemes.length)]
         };
       }
@@ -928,7 +925,8 @@
         ctx.rotate(p.angle);
         ctx.globalAlpha = p.opacity;
         ctx.strokeStyle = p.color;
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
 
         const r = p.size;
         for (let i = 0; i < 6; i++) {
@@ -938,9 +936,9 @@
           ctx.stroke();
           ctx.beginPath();
           ctx.moveTo(0, -r * 0.5);
-          ctx.lineTo(-r * 0.25, -r * 0.7);
+          ctx.lineTo(-r * 0.28, -r * 0.72);
           ctx.moveTo(0, -r * 0.5);
-          ctx.lineTo(r * 0.25, -r * 0.7);
+          ctx.lineTo(r * 0.28, -r * 0.72);
           ctx.stroke();
           ctx.rotate(Math.PI / 3);
         }
@@ -953,30 +951,25 @@
         ctx.translate(swayX, g.y);
         ctx.rotate(g.angle);
         ctx.globalAlpha = g.opacity;
-        const s = g.size, half = s / 2, lidH = s * 0.26, ribW = Math.max(2, s * 0.14);
+        const s = g.size, half = s / 2, lidH = s * 0.26, ribW = Math.max(2.2, s * 0.15);
         ctx.fillStyle = g.giftTheme.body;
         ctx.fillRect(-half, -half + lidH * 0.6, s, s - lidH * 0.6);
         ctx.fillStyle = g.giftTheme.lid;
-        ctx.fillRect(-half - 1, -half, s + 2, lidH);
+        ctx.fillRect(-half - 1.5, -half, s + 3, lidH);
         ctx.fillStyle = g.giftTheme.ribbon;
         ctx.fillRect(-ribW / 2, -half, ribW, s);
-        ctx.fillRect(-half - 1, -half + lidH * 0.35, s + 2, ribW * 0.85);
+        ctx.fillRect(-half - 1.5, -half + lidH * 0.35, s + 3, ribW * 0.85);
         ctx.restore();
       }
 
-
       function initPool() {
-
-        const count = width < 640 ? 12 : 20;
+        const count = width < 640 ? 22 : 40;
         items = Array.from({ length: count }, () => createParticle(true));
       }
 
-
       function animate() {
-
-        if (!document.hidden) {
-
-          ctx.clearRect(0, 0, width, height);
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < items.length; i++) {
           const p = items[i];
           p.y += p.speedY;
           p.angle += p.spin;
@@ -984,10 +977,8 @@
           else drawGift(p);
           if (p.y > height + p.size * 2) items[i] = createParticle(false);
         }
-
-        }
-
         requestAnimationFrame(animate);
+      }
 
       resize();
       initPool();
