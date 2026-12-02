@@ -206,6 +206,7 @@
 
         alt="Logotipo Oficial Navidad La Querendona — Reconstruyendo el Sabor"
 
+        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./logo.JPG';}else{this.style.display='none';const fb=document.getElementById('preloader-svg-logo');if(fb)fb.classList.remove('hidden');}"
         onerror="this.onerror=null; this.src='./logo.JPG'; if (!this.complete || this.naturalWidth === 0) { this.style.display='none'; const fb = document.getElementById('preloader-svg-logo'); if (fb) fb.classList.remove('hidden'); }"
 
         class="w-72 sm:w-96 h-auto rounded-3xl border border-panela-400/40 shadow-2xl mb-6 object-contain block"
@@ -968,6 +969,8 @@
       window.addEventListener('resize', () => { resize(); initPool(); });
     })();
     // Efecto de Nieve Navideña Brillante & Regalos La Querendona (Máxima Calidad)
+
+
     function enterExperience() {
 
       const pre = document.getElementById('brand-preloader');
@@ -978,7 +981,16 @@
 
         pre.classList.add('curtain-up');
 
-        setTimeout(() => { pre.classList.add('hidden'); pre.style.display = 'none'; }, 900);
+        setTimeout(() => {
+
+          pre.classList.add('hidden');
+
+          pre.style.display = 'none';
+
+        }, 900);
+
+      }
+
     }
     setTimeout(() => {
       const f = document.getElementById('preloader-fill');
