@@ -41,6 +41,32 @@
       overflow-x: hidden;
     }
 
+    @keyframes navidadShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .navidad-banner-bg {
+      background: linear-gradient(110deg, #340B11 0%, #4A121A 35%, #661924 50%, #4A121A 65%, #340B11 100%);
+      background-size: 200% 100%;
+      animation: navidadShimmer 8s ease-in-out infinite;
+    }
+
+    @keyframes santaSleighFly {
+      0% { transform: translateX(-180px) translateY(3px) rotate(-2deg); opacity: 0; }
+      8% { opacity: 0.95; }
+      50% { transform: translateX(50vw) translateY(-4px) rotate(1deg); opacity: 0.98; }
+      92% { opacity: 0.95; }
+      100% { transform: translateX(calc(100vw + 180px)) translateY(2px) rotate(-1deg); opacity: 0; }
+    }
+    .santa-sleigh-runner {
+      position: absolute;
+      top: 1px;
+      left: 0;
+      pointer-events: none;
+      animation: santaSleighFly 13s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.7));
+    }
+
     #holiday-gifts-canvas {
       position: fixed;
       inset: 0;
@@ -94,30 +120,75 @@
 </head>
 <body class="antialiased select-none min-h-[100dvh] flex flex-col justify-between bg-white">
 
+  <!-- Franja roja fija superior con trineo y renos pasando todo el tiempo -->
+  <header class="sticky top-0 z-40 w-full shadow-sm" aria-hidden="true">
+    <div class="relative overflow-hidden navidad-banner-bg h-9 border-b border-[#D4AF37]/50 flex items-center">
+      <div class="santa-sleigh-runner">
+        <svg width="150" height="34" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 26 C18 26, 26 20, 34 20 L48 20 C52 20, 56 14, 60 14 L64 14 C62 20, 58 26, 52 28 L12 28 C8 28, 6 27, 6 26 Z" fill="#D4AF37"/>
+          <path d="M12 31 L56 31 C60 31, 63 29, 65 26" stroke="#FFF5D1" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="38" cy="14" r="4.5" fill="#DC2626"/>
+          <circle cx="38" cy="10" r="2.2" fill="#FFF5D1"/>
+          <path d="M62 21 L92 18 M62 23 L120 17" stroke="#D4AF37" stroke-width="0.9" stroke-opacity="0.7"/>
+          <path d="M90 22 C93 16, 100 15, 104 19 L106 14 L109 12 M106 14 L103 11 M92 22 L90 29 M101 22 L103 29" stroke="#FFF5D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M116 20 C119 14, 126 13, 130 17 L132 12 L135 10 M132 12 L129 9 M118 20 L116 27 M127 20 L129 27" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="136" cy="15" r="1.8" fill="#EF4444"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
   <canvas id="holiday-gifts-canvas"></canvas>
 
-  <main class="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col items-center justify-center px-4 py-4 sm:py-6">
+  <main class="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col items-center justify-center px-4 py-3 sm:py-5">
 
-    <!-- ESCENA PRINCIPAL: REGALO IZQUIERDO + ÁRBOL GRANDE + REGALO DERECHO -->
-    <section class="w-full flex flex-col md:flex-row items-center md:items-end justify-center gap-2 md:gap-0">
+    <!-- ESCENA PRINCIPAL: REGALOS ALREDEDOR DEL PISO + ÁRBOL GRANDE -->
+    <section class="w-full flex flex-col md:flex-row items-center md:items-end justify-center">
 
-      <!-- Regalo Izquierdo (Escritorio / iPad): Corporativos -->
-      <a
-        href="./corporativos.html"
-        aria-label="Ingresar a Corporativos"
-        class="gift-beside-tree hidden md:flex flex-col items-center w-44 lg:w-52 pb-6 -mr-10 lg:-mr-12 relative z-20 cursor-pointer group"
-      >
-        <img
-          src="./regalo-corporativos-v2.JPG"
-          data-fallbacks="./regalo-corporativos-v2.jpg,./regalo-corporativos.GIF,./regalo-corporativos.gif,./ref-02.JPG"
-          alt="Regalo Corporativos"
-          onerror="tryImgFallback(this)"
-          class="gift-blend-img w-36 lg:w-44 h-36 lg:h-44 object-contain"
-        />
-        <span class="sober-label text-sm lg:text-base font-semibold uppercase text-[#4A121A] mt-2">
-          Corporativos
-        </span>
-      </a>
+      <!-- Grupo Izquierdo (Escritorio / iPad): Regalos decorativos sin acceso + Regalo Corporativos -->
+      <div class="hidden md:flex items-end justify-end -mr-14 lg:-mr-16 pb-5 relative z-20">
+        <!-- Decorativo 1 (solo adorno, sin enlace) -->
+        <div class="pointer-events-none select-none -mr-8 pb-4 opacity-95">
+          <img
+            src="./regalo-deco-1.JPG"
+            data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG"
+            alt=""
+            aria-hidden="true"
+            onerror="tryImgFallback(this)"
+            class="gift-blend-img w-24 lg:w-28 h-24 lg:h-28 object-contain"
+          />
+        </div>
+
+        <!-- Regalo Principal Izquierdo: Corporativos (con enlace) -->
+        <a
+          href="./corporativos.html"
+          aria-label="Ingresar a Corporativos"
+          class="gift-beside-tree flex flex-col items-center w-40 lg:w-48 relative z-20 cursor-pointer group"
+        >
+          <img
+            src="./regalo-corporativos-v2.JPG"
+            data-fallbacks="./regalo-corporativos-v2.jpg,./regalo-corporativos.GIF,./regalo-corporativos.gif,./ref-02.JPG"
+            alt="Regalo Corporativos"
+            onerror="tryImgFallback(this)"
+            class="gift-blend-img w-36 lg:w-44 h-36 lg:h-44 object-contain"
+          />
+          <span class="sober-label text-sm lg:text-base font-semibold uppercase text-[#4A121A] mt-2">
+            Corporativos
+          </span>
+        </a>
+
+        <!-- Decorativo 2 junto a la base izquierda del árbol (solo adorno, sin enlace) -->
+        <div class="pointer-events-none select-none -ml-9 pb-6 relative z-10">
+          <img
+            src="./regalo-deco-2.JPG"
+            data-fallbacks="./regalo-deco-2.jpg,./regalo-unidades-v2.JPG"
+            alt=""
+            aria-hidden="true"
+            onerror="tryImgFallback(this)"
+            class="gift-blend-img w-20 lg:w-24 h-20 lg:h-24 object-contain"
+          />
+        </div>
+      </div>
 
       <!-- Árbol Navideño Editorial 3D Grande -->
       <div class="relative w-full max-w-2xl h-[470px] sm:h-[580px] md:h-[620px] flex items-center justify-center">
@@ -128,27 +199,65 @@
         </div>
       </div>
 
-      <!-- Regalo Derecho (Escritorio / iPad): Unidades -->
-      <a
-        href="./unidades.html"
-        aria-label="Ingresar a Unidades"
-        class="gift-beside-tree hidden md:flex flex-col items-center w-44 lg:w-52 pb-6 -ml-10 lg:-ml-12 relative z-20 cursor-pointer group"
-      >
-        <img
-          src="./regalo-unidades-v2.JPG"
-          data-fallbacks="./regalo-unidades-v2.jpg,./regalo-unidades.GIF,./regalo-unidades.gif,./hero-bunuelos.JPG"
-          alt="Regalo Unidades"
-          onerror="tryImgFallback(this)"
-          class="gift-blend-img w-36 lg:w-44 h-36 lg:h-44 object-contain"
-        />
-        <span class="sober-label text-sm lg:text-base font-semibold uppercase text-[#2D4A36] mt-2">
-          Unidades
-        </span>
-      </a>
+      <!-- Grupo Derecho (Escritorio / iPad): Regalos decorativos sin acceso + Regalo Unidades -->
+      <div class="hidden md:flex items-end justify-start -ml-14 lg:-ml-16 pb-5 relative z-20">
+        <!-- Decorativo 3 junto a la base derecha del árbol (solo adorno, sin enlace) -->
+        <div class="pointer-events-none select-none -mr-9 pb-6 relative z-10">
+          <img
+            src="./regalo-deco-1.JPG"
+            data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG"
+            alt=""
+            aria-hidden="true"
+            onerror="tryImgFallback(this)"
+            class="gift-blend-img w-20 lg:w-24 h-20 lg:h-24 object-contain"
+          />
+        </div>
 
-      <!-- Regalos lado a lado en celular (debajo de la base del árbol) -->
-      <div class="flex md:hidden items-end justify-center gap-6 w-full -mt-4 relative z-20">
-        <a href="./corporativos.html" aria-label="Ingresar a Corporativos" class="gift-beside-tree flex flex-col items-center w-36 cursor-pointer group">
+        <!-- Regalo Principal Derecho: Unidades (con enlace) -->
+        <a
+          href="./unidades.html"
+          aria-label="Ingresar a Unidades"
+          class="gift-beside-tree flex flex-col items-center w-40 lg:w-48 relative z-20 cursor-pointer group"
+        >
+          <img
+            src="./regalo-unidades-v2.JPG"
+            data-fallbacks="./regalo-unidades-v2.jpg,./regalo-unidades.GIF,./regalo-unidades.gif,./hero-bunuelos.JPG"
+            alt="Regalo Unidades"
+            onerror="tryImgFallback(this)"
+            class="gift-blend-img w-36 lg:w-44 h-36 lg:h-44 object-contain"
+          />
+          <span class="sober-label text-sm lg:text-base font-semibold uppercase text-[#2D4A36] mt-2">
+            Unidades
+          </span>
+        </a>
+
+        <!-- Decorativo 4 (solo adorno, sin enlace) -->
+        <div class="pointer-events-none select-none -ml-8 pb-4 opacity-95">
+          <img
+            src="./regalo-deco-2.JPG"
+            data-fallbacks="./regalo-deco-2.jpg,./regalo-unidades-v2.JPG"
+            alt=""
+            aria-hidden="true"
+            onerror="tryImgFallback(this)"
+            class="gift-blend-img w-24 lg:w-28 h-24 lg:h-28 object-contain"
+          />
+        </div>
+      </div>
+
+      <!-- Regalos en celular (alrededor del pie del árbol: decorativos + 2 accesos) -->
+      <div class="flex md:hidden items-end justify-center gap-2 w-full -mt-5 relative z-20">
+        <div class="pointer-events-none select-none -mr-4 pb-5">
+          <img
+            src="./regalo-deco-1.JPG"
+            data-fallbacks="./regalo-deco-1.jpg,./regalo-corporativos-v2.JPG"
+            alt=""
+            aria-hidden="true"
+            onerror="tryImgFallback(this)"
+            class="gift-blend-img w-14 h-14 object-contain"
+          />
+        </div>
+
+        <a href="./corporativos.html" aria-label="Ingresar a Corporativos" class="gift-beside-tree flex flex-col items-center w-32 cursor-pointer group">
           <img
             src="./regalo-corporativos-v2.JPG"
             data-fallbacks="./regalo-corporativos-v2.jpg,./regalo-corporativos.GIF,./regalo-corporativos.gif,./ref-02.JPG"
@@ -161,7 +270,7 @@
           </span>
         </a>
 
-        <a href="./unidades.html" aria-label="Ingresar a Unidades" class="gift-beside-tree flex flex-col items-center w-36 cursor-pointer group">
+        <a href="./unidades.html" aria-label="Ingresar a Unidades" class="gift-beside-tree flex flex-col items-center w-32 cursor-pointer group">
           <img
             src="./regalo-unidades-v2.JPG"
             data-fallbacks="./regalo-unidades-v2.jpg,./regalo-unidades.GIF,./regalo-unidades.gif,./hero-bunuelos.JPG"
@@ -173,6 +282,17 @@
             Unidades
           </span>
         </a>
+
+        <div class="pointer-events-none select-none -ml-4 pb-5">
+          <img
+            src="./regalo-deco-2.JPG"
+            data-fallbacks="./regalo-deco-2.jpg,./regalo-unidades-v2.JPG"
+            alt=""
+            aria-hidden="true"
+            onerror="tryImgFallback(this)"
+            class="gift-blend-img w-14 h-14 object-contain"
+          />
+        </div>
       </div>
     </section>
 
@@ -233,7 +353,7 @@
           x: Math.random() * width,
           y: startRandomY ? Math.random() * height : -size - Math.random() * 100,
           size,
-          speedY: Math.random() * 0.55 + 0.4,
+          speedY: Math.random() * 0.9 + 0.75,
           swayAmp: Math.random() * 12 + 6,
           swayFreq: Math.random() * 0.012 + 0.006,
           phase: Math.random() * Math.PI * 2,
@@ -271,12 +391,12 @@
       }
 
       resize();
-      gifts = Array.from({ length: width < 640 ? 14 : 22 }, () => createGift(true));
+      gifts = Array.from({ length: width < 640 ? 16 : 26 }, () => createGift(true));
       animate();
       window.addEventListener("resize", resize);
     })();
 
-    // Árbol Navideño Editorial Grande con 6 Esferas de Productos + 8 Bolas Rojas de La Querendona
+    // Árbol Navideño Editorial Grande con 24 Esferas (12 Productos + 12 Bolas Rojas) en giro pausado
     (function initEditorial3DTree() {
       const canvas = document.getElementById("tree-canvas");
       if (!canvas) return;
@@ -347,7 +467,6 @@
             if (y < h - 1 && !visited[p + w]) stack.push(p + w);
           }
 
-          // Suavizado ligero del borde (1 px) para eliminar halos
           for (let y = 1; y < h - 1; y++) {
             for (let x = 1; x < w - 1; x++) {
               const p = y * w + x;
@@ -372,63 +491,71 @@
         }
       }
 
-      // Árbol navideño editorial con recorte automático de fondo claro
       const treeImage = loadWithFallbacks(["./arbol-navidad.JPG", "./arbol-navidad.jpg", "./arbol-navidad.PNG", "./arbol-navidad.png"]);
       let treeCutout = null;
       treeImage.onload = () => {
         treeCutout = createTransparentCutout(treeImage, 420, 218);
       };
 
-      // 6 esferas de producto + 8 bolas rojas de La Querendona distribuidas en todo el árbol
-      const redBallSources = ["./adorno-extra.JPG", "./adorno-extra.jpg", "./adorno-07.JPG", "./adorno-07.PNG", "./ref-05.JPG"];
-
-      const items = [
-        // Productos
-        { name: "Domo Natilla & Mora", sources: ["./adorno-domo.JPG", "./adorno-domo.jpg", "./adorno-domo.PNG", "./adorno-domo.png", "./ref-07.JPG"], link: "./unidades.html", heightRatio: 0.25, angleOffset: 0.3, radius: 24, orbitFactor: 0.92 },
-        { name: "Tamal Antojito", sources: ["./adorno-tamal.JPG", "./adorno-tamal.jpg", "./adorno-tamal.PNG", "./adorno-tamal.png", "./ref-02.JPG"], link: "./unidades.html", heightRatio: 0.38, angleOffset: 2.3, radius: 24, orbitFactor: 0.94 },
-        { name: "Cajita Tradición Pesebre", sources: ["./adorno-pesebre.JPG", "./adorno-pesebre.jpg", "./adorno-pesebre.PNG", "./adorno-pesebre.png", "./ref-03.JPG"], link: "./unidades.html", heightRatio: 0.50, angleOffset: 4.2, radius: 24, orbitFactor: 0.94 },
-        { name: "Combo Trío 3 en 1", sources: ["./adorno-trio.JPG", "./adorno-trio.jpg", "./adorno-trio.PNG", "./adorno-trio.png", "./ref-06.JPG"], link: "./corporativos.html", heightRatio: 0.62, angleOffset: 1.1, radius: 24, orbitFactor: 0.92 },
-        { name: "Buñuelos Crocantes", sources: ["./adorno-bunuelos.JPG", "./adorno-bunuelos.jpg", "./adorno-bunuelos.PNG", "./adorno-bunuelos.png", "./hero-bunuelos.JPG"], link: "./unidades.html", heightRatio: 0.72, angleOffset: 3.4, radius: 24, orbitFactor: 0.92 },
-        { name: "Natilla Tradicional", sources: ["./adorno-natilla.JPG", "./adorno-natilla.jpg", "./adorno-natilla.PNG", "./adorno-natilla.png", "./hero-natilla.JPG"], link: "./unidades.html", heightRatio: 0.81, angleOffset: 5.3, radius: 24, orbitFactor: 0.90 },
-
-        // 8 Bolas Rojas de La Querendona (el triple para vestir todo el árbol)
-        { name: "La Querendona · Navidad", sources: redBallSources, link: "./corporativos.html", heightRatio: 0.21, angleOffset: 3.1, radius: 19, orbitFactor: 0.82 },
-        { name: "La Querendona · Navidad", sources: redBallSources, link: "./unidades.html", heightRatio: 0.31, angleOffset: 0.9, radius: 20, orbitFactor: 0.86 },
-        { name: "La Querendona · Navidad", sources: redBallSources, link: "./corporativos.html", heightRatio: 0.35, angleOffset: 4.8, radius: 20, orbitFactor: 0.85 },
-        { name: "La Querendona · Navidad", sources: redBallSources, link: "./unidades.html", heightRatio: 0.46, angleOffset: 1.8, radius: 21, orbitFactor: 0.88 },
-        { name: "La Querendona · Navidad", sources: redBallSources, link: "./corporativos.html", heightRatio: 0.56, angleOffset: 5.7, radius: 21, orbitFactor: 0.86 },
-        { name: "La Querendona · Navidad", sources: redBallSources, link: "./unidades.html", heightRatio: 0.65, angleOffset: 2.9, radius: 22, orbitFactor: 0.88 },
-        { name: "La Querendona · Navidad", sources: redBallSources, link: "./corporativos.html", heightRatio: 0.76, angleOffset: 0.4, radius: 22, orbitFactor: 0.88 },
-        { name: "La Querendona · Navidad", sources: redBallSources, link: "./unidades.html", heightRatio: 0.84, angleOffset: 4.1, radius: 22, orbitFactor: 0.86 }
-      ];
-
-      const redImgShared = loadWithFallbacks(redBallSources);
-      let redCutoutShared = null;
-      redImgShared.onload = () => {
-        redCutoutShared = createTransparentCutout(redImgShared, 180, 232);
+      const sourceSets = {
+        domo: ["./adorno-domo.JPG", "./adorno-domo.jpg", "./adorno-domo.PNG", "./adorno-domo.png", "./ref-07.JPG"],
+        tamal: ["./adorno-tamal.JPG", "./adorno-tamal.jpg", "./adorno-tamal.PNG", "./adorno-tamal.png", "./ref-02.JPG"],
+        pesebre: ["./adorno-pesebre.JPG", "./adorno-pesebre.jpg", "./adorno-pesebre.PNG", "./adorno-pesebre.png", "./ref-03.JPG"],
+        trio: ["./adorno-trio.JPG", "./adorno-trio.jpg", "./adorno-trio.PNG", "./adorno-trio.png", "./ref-06.JPG"],
+        bunuelos: ["./adorno-bunuelos.JPG", "./adorno-bunuelos.jpg", "./adorno-bunuelos.PNG", "./adorno-bunuelos.png", "./hero-bunuelos.JPG"],
+        natilla: ["./adorno-natilla.JPG", "./adorno-natilla.jpg", "./adorno-natilla.PNG", "./adorno-natilla.png", "./hero-natilla.JPG"],
+        roja: ["./adorno-extra.JPG", "./adorno-extra.jpg", "./adorno-07.JPG", "./adorno-07.PNG", "./ref-05.JPG"]
       };
 
-      const productNodes = items.map((prod) => {
-        const isRedShared = prod.sources === redBallSources;
-        const img = isRedShared ? redImgShared : loadWithFallbacks(prod.sources);
-        const node = {
-          ...prod,
-          img,
-          isRedShared,
-          cutout: null,
-          baseAngle: prod.angleOffset,
-          screenX: 0,
-          screenY: 0,
-          scale: 1,
-          z: 0
+      const sharedAssets = {};
+      Object.keys(sourceSets).forEach((key) => {
+        const img = loadWithFallbacks(sourceSets[key]);
+        sharedAssets[key] = { img, cutout: null };
+        img.onload = () => {
+          sharedAssets[key].cutout = createTransparentCutout(img, 180, 232);
         };
-        if (!isRedShared) {
-          img.onload = () => {
-            node.cutout = createTransparentCutout(img, 180, 232);
-          };
-        }
-        return node;
       });
+
+      // 12 esferas de producto + 12 bolas rojas de La Querendona = 24 adornos cubriendo todo el árbol
+      const items = [
+        // 12 Productos (cada uno aparece 2 veces en lados opuestos)
+        { key: "domo", name: "Domo Natilla & Mora", link: "./unidades.html", heightRatio: 0.24, angleOffset: 0.3, radius: 22, orbitFactor: 0.90 },
+        { key: "domo", name: "Domo Natilla & Mora", link: "./unidades.html", heightRatio: 0.54, angleOffset: 3.4, radius: 23, orbitFactor: 0.92 },
+        { key: "tamal", name: "Tamal Antojito", link: "./unidades.html", heightRatio: 0.34, angleOffset: 2.1, radius: 22, orbitFactor: 0.92 },
+        { key: "tamal", name: "Tamal Antojito", link: "./unidades.html", heightRatio: 0.68, angleOffset: 5.2, radius: 23, orbitFactor: 0.90 },
+        { key: "pesebre", name: "Cajita Tradición Pesebre", link: "./unidades.html", heightRatio: 0.44, angleOffset: 4.1, radius: 23, orbitFactor: 0.92 },
+        { key: "pesebre", name: "Cajita Tradición Pesebre", link: "./unidades.html", heightRatio: 0.77, angleOffset: 1.0, radius: 23, orbitFactor: 0.90 },
+        { key: "trio", name: "Combo Trío 3 en 1", link: "./corporativos.html", heightRatio: 0.58, angleOffset: 0.8, radius: 23, orbitFactor: 0.92 },
+        { key: "trio", name: "Combo Trío 3 en 1", link: "./corporativos.html", heightRatio: 0.30, angleOffset: 4.9, radius: 21, orbitFactor: 0.88 },
+        { key: "bunuelos", name: "Buñuelos Crocantes", link: "./unidades.html", heightRatio: 0.70, angleOffset: 2.8, radius: 23, orbitFactor: 0.92 },
+        { key: "bunuelos", name: "Buñuelos Crocantes", link: "./unidades.html", heightRatio: 0.48, angleOffset: 5.9, radius: 22, orbitFactor: 0.90 },
+        { key: "natilla", name: "Natilla Tradicional", link: "./unidades.html", heightRatio: 0.82, angleOffset: 4.6, radius: 23, orbitFactor: 0.90 },
+        { key: "natilla", name: "Natilla Tradicional", link: "./unidades.html", heightRatio: 0.63, angleOffset: 1.9, radius: 22, orbitFactor: 0.88 },
+
+        // 12 Bolas Rojas de La Querendona distribuidas de la punta a la base
+        { key: "roja", name: "La Querendona · Navidad", link: "./corporativos.html", heightRatio: 0.19, angleOffset: 1.5, radius: 18, orbitFactor: 0.80 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./unidades.html", heightRatio: 0.22, angleOffset: 4.4, radius: 18, orbitFactor: 0.82 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./corporativos.html", heightRatio: 0.29, angleOffset: 0.9, radius: 19, orbitFactor: 0.84 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./unidades.html", heightRatio: 0.36, angleOffset: 3.3, radius: 19, orbitFactor: 0.86 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./corporativos.html", heightRatio: 0.41, angleOffset: 5.5, radius: 20, orbitFactor: 0.86 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./unidades.html", heightRatio: 0.49, angleOffset: 2.4, radius: 20, orbitFactor: 0.88 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./corporativos.html", heightRatio: 0.55, angleOffset: 0.1, radius: 20, orbitFactor: 0.86 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./unidades.html", heightRatio: 0.62, angleOffset: 4.3, radius: 21, orbitFactor: 0.88 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./corporativos.html", heightRatio: 0.71, angleOffset: 1.4, radius: 21, orbitFactor: 0.86 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./unidades.html", heightRatio: 0.76, angleOffset: 3.7, radius: 21, orbitFactor: 0.88 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./corporativos.html", heightRatio: 0.83, angleOffset: 6.0, radius: 21, orbitFactor: 0.86 },
+        { key: "roja", name: "La Querendona · Navidad", link: "./unidades.html", heightRatio: 0.85, angleOffset: 2.2, radius: 21, orbitFactor: 0.86 }
+      ];
+
+      const productNodes = items.map((prod) => ({
+        ...prod,
+        asset: sharedAssets[prod.key],
+        baseAngle: prod.angleOffset,
+        screenX: 0,
+        screenY: 0,
+        scale: 1,
+        z: 0
+      }));
 
       function resize() {
         const rect = canvas.getBoundingClientRect();
@@ -448,8 +575,8 @@
           const imgH = (treeBottom - treeTop) + 34;
           const aspect = (source.width || treeImage.naturalWidth) / (source.height || treeImage.naturalHeight);
           const imgW = imgH * aspect;
-          const sway = Math.sin(tick * 0.022) * 0.012;
-          const breatheX = 1 + Math.sin(rotationAngle * 2) * 0.015;
+          const sway = Math.sin(tick * 0.015) * 0.01;
+          const breatheX = 1 + Math.sin(rotationAngle * 2) * 0.012;
           ctx.translate(centerX, treeBottom);
           ctx.rotate(sway);
           ctx.scale(breatheX, 1);
@@ -499,7 +626,7 @@
           if (!frontOnly && z >= 0) continue;
 
           const x = centerX + Math.cos(angle) * r;
-          const twinkle = 0.55 + 0.45 * Math.sin(tick * 0.08 + i * 0.7);
+          const twinkle = 0.55 + 0.45 * Math.sin(tick * 0.06 + i * 0.7);
           const size = (frontOnly ? 2.4 : 1.5) + (i % 5 === 0 ? 1.2 : 0);
 
           ctx.beginPath();
@@ -516,12 +643,13 @@
       function drawOrnament(node) {
         ctx.save();
         ctx.translate(node.screenX, node.screenY);
-        const swing = Math.sin(tick * 0.045 + node.baseAngle) * 0.065;
+        const swing = Math.sin(tick * 0.032 + node.baseAngle) * 0.055;
         ctx.rotate(swing);
         ctx.scale(node.scale, node.scale);
 
         const r = node.radius;
-        const cutout = node.isRedShared ? redCutoutShared : node.cutout;
+        const cutout = node.asset ? node.asset.cutout : null;
+        const img = node.asset ? node.asset.img : null;
 
         if (cutout) {
           ctx.shadowColor = hoverProduct === node ? "rgba(212, 175, 55, 0.8)" : "rgba(0, 0, 0, 0.25)";
@@ -537,8 +665,8 @@
           ctx.beginPath();
           ctx.arc(0, 0, r - 1, 0, Math.PI * 2);
           ctx.clip();
-          if (node.img.complete && node.img.naturalWidth > 0) {
-            ctx.drawImage(node.img, -r, -r, r * 2, r * 2);
+          if (img && img.complete && img.naturalWidth > 0) {
+            ctx.drawImage(img, -r, -r, r * 2, r * 2);
           } else {
             ctx.fillStyle = "#4A121A";
             ctx.fillRect(-r, -r, r * 2, r * 2);
@@ -581,7 +709,7 @@
       function loop() {
         tick++;
         if (!isDragging) {
-          rotationAngle += 0.009;
+          rotationAngle += 0.0038;
         }
         drawTree();
         requestAnimationFrame(loop);
@@ -593,7 +721,7 @@
       }
       function handleMove(x, y) {
         if (isDragging) {
-          const delta = (x - lastMouseX) * 0.01;
+          const delta = (x - lastMouseX) * 0.008;
           rotationAngle += delta;
           lastMouseX = x;
         } else {
