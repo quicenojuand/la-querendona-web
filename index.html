@@ -547,8 +547,10 @@
       });
 
       const items = [
-        { key: "domo", name: "Domo Natilla &amp; Mora", link: "./unidades.html", heightRatio: 0.24, angleOffset: 0.3, radius: 22, orbitFactor: 0.90 },
-        { key: "domo", name: "Domo Natilla &amp; Mora", link: "./unidades.html", heightRatio: 0.54, angleOffset: 3.4, radius: 23, orbitFactor: 0.92 },
+
+        { key: "domo", name: "Domo Natilla & Mora", link: "./unidades.html", heightRatio: 0.24, angleOffset: 0.3, radius: 22, orbitFactor: 0.90 },
+
+        { key: "domo", name: "Domo Natilla & Mora", link: "./unidades.html", heightRatio: 0.54, angleOffset: 3.4, radius: 23, orbitFactor: 0.92 },
         { key: "tamal", name: "Tamal Antojito", link: "./unidades.html", heightRatio: 0.34, angleOffset: 2.1, radius: 22, orbitFactor: 0.92 },
         { key: "tamal", name: "Tamal Antojito", link: "./unidades.html", heightRatio: 0.68, angleOffset: 5.2, radius: 23, orbitFactor: 0.90 },
         { key: "pesebre", name: "Cajita Tradición Pesebre", link: "./unidades.html", heightRatio: 0.44, angleOffset: 4.1, radius: 23, orbitFactor: 0.92 },
@@ -599,19 +601,15 @@
 
       function getTreeBounds() {
 
-
         const source = treeCutout || (treeImage.complete && treeImage.naturalWidth > 0 ? treeImage : null);
-
 
         const natW = source ? (source.width || treeImage.naturalWidth) : 3;
 
         const natH = source ? (source.height || treeImage.naturalHeight) : 4;
-        const natH = source ? (source.height || treeImage.naturalHeight) : 560;
 
         const aspect = natW / natH;
 
         const maxW = Math.max(180, width - 16);
-
 
         const maxH = Math.max(240, height - 20);
 
@@ -619,7 +617,7 @@
 
         let drawW = drawH * aspect;
 
-        if (drawW &gt; maxW) {
+        if (drawW > maxW) {
 
           drawW = maxW;
 
@@ -627,12 +625,12 @@
 
         }
 
-
         const treeBottom = height - 10;
 
         const treeTop = treeBottom - drawH;
 
         return { drawW, drawH, treeTop, treeBottom };
+
       }
 
       function drawLayeredPine(centerX, treeTop, treeBottom, maxHalfW, drawW, drawH) {
