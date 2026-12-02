@@ -78,7 +78,9 @@
   </script>
   <style>
 
-    html { overflow-x: hidden; max-width: 100%; }
+
+    html { overflow-x: clip; max-width: 100%; }
+
 
     body {
 
@@ -86,8 +88,11 @@
       max-width: 100%;
       color: #121211;
       font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
+
+      overflow-x: clip;
+
     }
+    button, a { touch-action: manipulation; }
     .hairline-b { border-bottom: 1px solid #E6E1DA; }
     .hairline-t { border-top: 1px solid #E6E1DA; }
     .hairline-box { border: 1px solid #E6E1DA; }
@@ -296,9 +301,11 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-          <a href="#calculador" class="px-6 py-3.5 rounded-full bg-panela-400 text-ink-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition shadow-xl">
+
+          <a href="#calculador" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-panela-400 text-ink-950 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:bg-white transition shadow-xl">
             Cotizar Novenas Ahora →</a>
-          <button type="button" onclick="openCatalogLeadModal()" class="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-panela-400/70 text-white font-mono text-xs font-semibold uppercase tracking-wider transition">
+
+          <button type="button" onclick="openCatalogLeadModal()" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-panela-400/70 text-white font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider transition">
             ⬇ Catálogo Navidad PDF
           </button>
         </div>
@@ -328,13 +335,14 @@
             </p>
 
             <div class="hero-anim flex flex-wrap items-center gap-3 pt-2">
-              <a href="#catalogo" class="px-6 py-3.5 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider hover:bg-ink-950 transition shadow-md">
+
+              <a href="#catalogo" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-querendona-700 text-white font-mono text-[11px] sm:text-xs uppercase tracking-wider hover:bg-ink-950 transition shadow-md">
                 Ver Portafolio Navidad →</a>
-              </a>
-              <a href="./unidades.html" class="px-6 py-3.5 rounded-full bg-bijao-100 border border-bijao-500/30 text-bijao-900 font-mono text-xs uppercase tracking-wider font-semibold hover:bg-bijao-700 hover:text-white transition">
+
+              <a href="./unidades.html" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-bijao-100 border border-bijao-500/30 text-bijao-900 font-mono text-[11px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-bijao-700 hover:text-white transition">
                 ¿Pides menos de 100? Ver Unidades →</a>
-              </a>
-              <button type="button" onclick="openCatalogLeadModal()" class="px-6 py-3.5 rounded-full bg-panela-100 border border-panela-400 text-ink-950 font-mono text-xs uppercase tracking-wider font-semibold hover:bg-panela-400 transition">
+
+              <button type="button" onclick="openCatalogLeadModal()" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-panela-100 border border-panela-400 text-ink-950 font-mono text-[11px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-panela-400 transition">
                 ⬇ Descargar Catálogo PDF
               </button>
             </div>
@@ -510,10 +518,12 @@
           </div>
 
           <div class="p-2 rounded-2xl bg-white hairline-box flex flex-wrap items-center gap-2 self-start lg:self-auto shadow-sm">
-            <button type="button" id="scale-btn-1" onclick="setCorporateScale(1)" class="px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider bg-querendona-700 text-white transition">
+
+            <button type="button" id="scale-btn-1" onclick="setCorporateScale(1)" class="px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider bg-querendona-700 text-white transition">
               Escala 1: 100 a 500 unds (Base)
             </button>
-            <button type="button" id="scale-btn-2" onclick="setCorporateScale(2)" class="px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition">
+
+            <button type="button" id="scale-btn-2" onclick="setCorporateScale(2)" class="px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition">
               ★ Escala 2: 501+ unds (-4% Dto.)
             </button>
           </div>
@@ -590,7 +600,8 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-7 rounded-[2rem] bg-white hairline-box p-5 sm:p-8 shadow-sm space-y-3">
+
+          <div class="lg:col-span-7 min-w-0 w-full rounded-[2rem] bg-white hairline-box p-4 sm:p-8 shadow-sm space-y-3">
             <div class="flex items-center justify-between pb-3 hairline-b">
               <span class="font-mono text-xs uppercase tracking-wider text-ink-600 font-semibold">1. Selecciona tus referencias y cantidades:</span>
               <button type="button" onclick="clearChecklist()" class="font-mono text-[11px] text-ink-400 hover:text-querendona-700 underline">Limpiar selección</button>
@@ -598,7 +609,8 @@
             <div id="checklist-products" class="space-y-3"></div>
           </div>
 
-          <div class="lg:col-span-5 lg:sticky lg:top-32 rounded-[2rem] bg-white hairline-box p-6 sm:p-8 shadow-xl space-y-5">
+
+          <div class="lg:col-span-5 min-w-0 w-full lg:sticky lg:top-32 rounded-[2rem] bg-white hairline-box p-4 sm:p-8 shadow-xl space-y-5">
             <div class="flex items-center justify-between pb-4 hairline-b">
               <div>
                 <span class="font-mono text-[10px] uppercase tracking-widest text-querendona-700">Resumen Corporativo</span>
@@ -638,10 +650,11 @@
             </div>
 
             <div class="flex flex-col gap-2.5">
-              <button type="button" onclick="addChecklistToCart()" class="w-full py-3.5 rounded-full bg-querendona-700 text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-ink-950 transition shadow-md">
+
+              <button type="button" onclick="addChecklistToCart()" class="w-full py-3 rounded-full bg-querendona-700 text-white font-mono text-[11px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-ink-950 transition shadow-md">
                 + Agregar Selección al Pedido</button>
-              </button>
-              <a id="calc-wa-direct" href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-ink-950 text-white font-mono text-xs uppercase tracking-wider hover:bg-bijao-700 transition text-center">
+
+              <a id="calc-wa-direct" href="https://wa.me/573116488685" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-ink-950 text-white font-mono text-[11px] sm:text-xs uppercase tracking-wider hover:bg-bijao-700 transition text-center">
                 📲 Cotizar esta Combinación por WhatsApp ↗
               </a>
             </div>
@@ -664,7 +677,6 @@
         </div>
         <a href="./unidades.html" class="shrink-0 inline-flex items-center gap-2 px-7 py-4 rounded-full bg-bijao-700 text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-ink-950 transition shadow-md">
           Ir a Catálogo por Unidades →</a>
-        </a>
       </div>
     </section>
   </main>
@@ -696,7 +708,6 @@
         <div class="flex flex-wrap justify-center sm:justify-end gap-2">
           <a href="./unidades.html" class="px-5 py-2.5 rounded-full bg-white/10 border border-panela-400/60 text-white font-semibold uppercase tracking-wider hover:bg-white hover:text-ink-950 transition">
             Ver Unidades →</a>
-          </a>
           <button type="button" onclick="openCatalogLeadModal()" class="px-5 py-2.5 rounded-full bg-panela-400 text-ink-950 font-bold uppercase tracking-wider hover:bg-white transition">
             ⬇ Descargar Catálogo PDF
           </button>
@@ -1026,10 +1037,14 @@
     function setCorporateScale(scale) {
       currentCorporateScale = scale;
       document.getElementById('scale-btn-1').className = scale === 1
-        ? 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider bg-querendona-700 text-white transition'
+
+        ? 'px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider bg-querendona-700 text-white transition'
+        : 'px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
         : 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
       document.getElementById('scale-btn-2').className = scale === 2
-        ? 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider bg-querendona-700 text-white transition'
+
+        ? 'px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider bg-querendona-700 text-white transition'
+        : 'px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
         : 'px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider text-ink-600 hover:text-ink-950 transition';
       renderCatalogs();
     }
@@ -1200,7 +1215,21 @@
             ${isSoldOut ? `
               <span class="font-mono text-[11px] text-ink-400 uppercase px-3">Sin stock</span>
             ` : `
-              <div class="flex items-center justify-between sm:justify-end gap-2 ${active ? '' : 'opacity-40 pointer-events-none'}">
+
+              <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-stoneborder/60 ${active ? '' : 'opacity-65'}">
+                <div class="inline-flex items-center bg-white border border-stoneborder rounded-full p-1">
+                  <button type="button" onclick="adjustChecklistQty('${item.sku}', -25)" class="w-8 h-8 rounded-full hover:bg-alabaster font-mono text-xs font-bold text-ink-800">−</button>
+                  <input
+                    type="number"
+                    min="10"
+                    step="10"
+                    inputmode="numeric"
+                    value="${st.qty}"
+                    oninput="onChecklistInput('${item.sku}', this.value)"
+                    onchange="setChecklistQty('${item.sku}', this.value)"
+                    class="w-14 text-center font-mono text-xs font-bold text-ink-950 focus:outline-none bg-transparent"
+                  />
+                  <button type="button" onclick="adjustChecklistQty('${item.sku}', 25)" class="w-8 h-8 rounded-full bg-querendona-700 text-white font-mono text-xs font-bold">+</button>
                 <div class="inline-flex items-center bg-white border border-stoneborder rounded-full p-1">
                   <button type="button" onclick="adjustChecklistQty('${item.sku}', -25)" class="w-7 h-7 rounded-full hover:bg-alabaster font-mono text-xs font-bold text-ink-800">−</button>
                   <input
@@ -1244,6 +1273,14 @@
       if (!checklistState[sku]) checklistState[sku] = { checked: true, qty: val };
       else checklistState[sku].qty = val;
       renderChecklist();
+    }
+
+    function onChecklistInput(sku, rawVal) {
+      const parsed = parseInt(rawVal, 10);
+      if (isNaN(parsed) || parsed < 1) return;
+      if (!checklistState[sku]) checklistState[sku] = { checked: true, qty: parsed };
+      else { checklistState[sku].checked = true; checklistState[sku].qty = parsed; }
+      updateChecklistSummary();
     }
 
     function clearChecklist() {
