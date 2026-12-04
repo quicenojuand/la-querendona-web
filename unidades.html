@@ -680,7 +680,8 @@
       { id: "REF-01", soldOut: true,  category: "navidad", badge: "Favorito Novenas", name: "Cono Gourmet Novena", price: 7600, shortDesc: "3 buñuelos artesanales de 15 g + 45 g de natilla con mora y coco en cono gourmet.", includes: "Incluye: 3 buñuelos (15 g c/u), porción de 45 g de natilla artesanal con mora y coco, y empaque cono gourmet." },
 
       { id: "REF-02", soldOut: false, category: "navidad", badge: "Antojo Rápido", name: "Tamal Antojito", price: 9500, shortDesc: "1 Tamal Antojito tradicional acompañado de 1 buñuelo artesanal de 15 g.", includes: "Incluye: 1 Tamal Antojito tradicional, 1 buñuelo artesanal (15 g) y empaque individual." },
-      { id: "REF-03", soldOut: false, category: "navidad", badge: "Edición Pesebre", name: "Cajita Tradición Pesebre", price: 8600, shortDesc: "3 buñuelos artesanales de 15 g + 60 g de natilla con mora y coco en cajita de regalo.", includes: "Incluye: 3 buñuelos (15 g c/u), 60 g de natilla artesanal con mora y coco, y cajita temática Pesebre." },
+
+      { id: "REF-03", soldOut: true,  category: "navidad", badge: "Edición Pesebre", name: "Cajita Tradición Pesebre", price: 8600, shortDesc: "3 buñuelos artesanales de 15 g + 60 g de natilla con mora y coco en cajita de regalo.", includes: "Incluye: 3 buñuelos (15 g c/u), 60 g de natilla artesanal con mora y coco, y cajita temática Pesebre." },
       { id: "REF-04", soldOut: true,  category: "navidad", badge: "Día de Velitas", name: "Cajita Farolito Día de Velitas", price: 11600, shortDesc: "3 buñuelos de 15 g + 60 g de natilla en cajita farolito con vela LED incluida.", includes: "Incluye: 3 buñuelos (15 g c/u), 60 g de natilla artesanal, cajita farolito iluminable y vela LED." },
       { id: "REF-05", soldOut: false, category: "navidad", badge: "Caja Térmica", name: "Tamal Mini Personal", price: 12700, shortDesc: "1 Tamal Mini Personal de receta tradicional servido en caja térmica conservadora.", includes: "Incluye: 1 Tamal Mini Personal en hoja de bijao y caja térmica para mantener temperatura." },
       { id: "REF-06", soldOut: false, category: "navidad", badge: "Más Completo", name: "Combo Trío Tradición 3 en 1", price: 13100, shortDesc: "1 Tamal Antojito + 2 buñuelos de 15 g + 60 g de natilla en caja térmica.", includes: "Incluye: 1 Tamal Antojito, 2 buñuelos (15 g c/u), 60 g de natilla artesanal y caja térmica." },
@@ -698,7 +699,8 @@
     let checklistTab = "navidad";
     let checklistState = {
       "REF-07": { checked: true, qty: 6 },
-      "REF-03": { checked: true, qty: 4 }
+
+      "REF-02": { checked: true, qty: 4 }
     };
     let cart = JSON.parse(localStorage.getItem("lq_unidades_cart_v2") || "{}");
 
@@ -724,10 +726,12 @@
         checklistState = { "REF-07": { checked: true, qty: 4 }, "REF-02": { checked: true, qty: 2 } };
         setChecklistTab("navidad");
       } else if (preset === "novena") {
-        checklistState = { "REF-07": { checked: true, qty: 10 }, "REF-03": { checked: true, qty: 5 } };
+
+        checklistState = { "REF-07": { checked: true, qty: 10 }, "REF-02": { checked: true, qty: 5 } };
         setChecklistTab("navidad");
       } else if (preset === "pack50") {
-        checklistState = { "REF-07": { checked: true, qty: 25 }, "REF-03": { checked: true, qty: 15 }, "REF-02": { checked: true, qty: 10 } };
+
+        checklistState = { "REF-07": { checked: true, qty: 30 }, "REF-02": { checked: true, qty: 20 } };
         setChecklistTab("navidad");
       }
     }
@@ -1061,7 +1065,8 @@
       const shipPct = Math.min(100, Math.round((total / FREE_SHIPPING_THRESHOLD) * 100));
       document.getElementById("shipping-progress-bar").style.width = shipPct + "%";
       document.getElementById("shipping-progress-pct").textContent = shipPct + "%";
-      document.getElementById("shipping-progress-[#5A4E47]").textContent = freeShipping ? "¡Tienes Domicilio Gratis en Pereira/Dosquebradas!" : `Te faltan ${fmt(FREE_SHIPPING_THRESHOLD - total)} para Domicilio Gratis`;
+
+      document.getElementById("shipping-progress-text").textContent = freeShipping ? "¡Tienes Domicilio Gratis en Pereira/Dosquebradas!" : `Te faltan ${fmt(FREE_SHIPPING_THRESHOLD - total)} para Domicilio Gratis`;
 
       document.getElementById("corp-bridge-alert").classList.toggle("hidden", totalUnits < 80);
       document.getElementById("cart-total-units").textContent = totalUnits;
@@ -1074,14 +1079,18 @@
 
     function openCart() {
       document.getElementById("cart-backdrop").classList.remove("hidden");
-      document.getElementById("cart-[#4A121A]").classList.remove("translate-x-full");
-      document.getElementById("cart-[#4A121A]").classList.remove("invisible");
+
+      document.getElementById("cart-drawer").classList.remove("translate-x-full");
+
+      document.getElementById("cart-drawer").classList.remove("invisible");
     }
 
     function closeCart() {
       document.getElementById("cart-backdrop").classList.add("hidden");
-      document.getElementById("cart-[#4A121A]").classList.add("translate-x-full");
-      setTimeout(() => document.getElementById("cart-[#4A121A]").classList.add("invisible"), 300);
+
+      document.getElementById("cart-drawer").classList.add("translate-x-full");
+
+      setTimeout(() => document.getElementById("cart-drawer").classList.add("invisible"), 300);
     }
 
     function sendWhatsAppOrder() {
