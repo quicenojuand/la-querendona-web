@@ -951,13 +951,16 @@
         shortName: 'Tamal Antojito Caliente',
         name: 'Producto 2 (REF-02): Tamal Antojito (Se Entrega Caliente)',
         specs: 'Tamal caliente (150 g) + 1 Buñuelo (15 g) + Tenedor de madera.',
-        scale1Price: 6500,
-        scale2Price: 6240,
+
+        scale1Price: 7200,
+
+        scale2Price: 6912,
         img: 'ref-02.JPG'
       },
       {
         sku: 'REF-03',
-        soldOut: false,
+
+        soldOut: true,
         shortName: 'Cajita Tradición Pesebre',
         name: 'Producto 3 (REF-03): Cajita Tradición Pesebre',
         specs: '3 Buñuelos (45 g) + Natilla (60 g) + Cucharita de madera.',
@@ -1023,7 +1026,8 @@
 
     let checklistState = {
       'REF-07': { checked: true, qty: 100 },
-      'REF-03': { checked: true, qty: 100 }
+
+      'REF-02': { checked: true, qty: 100 }
     };
 
     function formatCOP(n) {
